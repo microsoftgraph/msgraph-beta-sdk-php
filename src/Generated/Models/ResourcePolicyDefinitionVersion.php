@@ -71,7 +71,7 @@ class ResourcePolicyDefinitionVersion implements AdditionalDataHolder, BackedMod
     }
 
     /**
-     * Gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Gets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only.
      * @return DateTime|null
     */
     public function getLastModifiedDateTime(): ?DateTime {
@@ -95,7 +95,7 @@ class ResourcePolicyDefinitionVersion implements AdditionalDataHolder, BackedMod
     }
 
     /**
-     * Gets the policy property value. The policy property
+     * Gets the policy property value. The Rego policy for this version, represented as a JSON-escaped string in JSON responses. Read-only.
      * @return string|null
     */
     public function getPolicy(): ?string {
@@ -107,7 +107,7 @@ class ResourcePolicyDefinitionVersion implements AdditionalDataHolder, BackedMod
     }
 
     /**
-     * Gets the version property value. The version property
+     * Gets the version property value. The three-part semantic version extracted from this version's Rego package name and its primary key. Read-only.
      * @return string|null
     */
     public function getVersion(): ?string {
@@ -144,7 +144,7 @@ class ResourcePolicyDefinitionVersion implements AdditionalDataHolder, BackedMod
     }
 
     /**
-     * Sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Sets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only.
      * @param DateTime|null $value Value to set for the lastModifiedDateTime property.
     */
     public function setLastModifiedDateTime(?DateTime $value): void {
@@ -160,7 +160,7 @@ class ResourcePolicyDefinitionVersion implements AdditionalDataHolder, BackedMod
     }
 
     /**
-     * Sets the policy property value. The policy property
+     * Sets the policy property value. The Rego policy for this version, represented as a JSON-escaped string in JSON responses. Read-only.
      * @param string|null $value Value to set for the policy property.
     */
     public function setPolicy(?string $value): void {
@@ -168,7 +168,7 @@ class ResourcePolicyDefinitionVersion implements AdditionalDataHolder, BackedMod
     }
 
     /**
-     * Sets the version property value. The version property
+     * Sets the version property value. The three-part semantic version extracted from this version's Rego package name and its primary key. Read-only.
      * @param string|null $value Value to set for the version property.
     */
     public function setVersion(?string $value): void {

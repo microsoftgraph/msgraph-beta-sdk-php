@@ -8,6 +8,7 @@ use Microsoft\Graph\Beta\Generated\EscapedPrint\Connectors\ConnectorsRequestBuil
 use Microsoft\Graph\Beta\Generated\EscapedPrint\Operations\OperationsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\EscapedPrint\Printers\PrintersRequestBuilder;
 use Microsoft\Graph\Beta\Generated\EscapedPrint\PrinterShares\PrinterSharesRequestBuilder;
+use Microsoft\Graph\Beta\Generated\EscapedPrint\PullPrintPrinters\PullPrintPrintersRequestBuilder;
 use Microsoft\Graph\Beta\Generated\EscapedPrint\Services\ServicesRequestBuilder;
 use Microsoft\Graph\Beta\Generated\EscapedPrint\Shares\SharesRequestBuilder;
 use Microsoft\Graph\Beta\Generated\EscapedPrint\TaskDefinitions\TaskDefinitionsRequestBuilder;
@@ -49,6 +50,13 @@ class PrintRequestBuilder extends BaseRequestBuilder
     */
     public function printerShares(): PrinterSharesRequestBuilder {
         return new PrinterSharesRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to manage the pullPrintPrinters property of the microsoft.graph.print entity.
+    */
+    public function pullPrintPrinters(): PullPrintPrintersRequestBuilder {
+        return new PullPrintPrintersRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

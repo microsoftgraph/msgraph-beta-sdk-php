@@ -10,6 +10,7 @@ use Microsoft\Graph\Beta\Generated\Policies\AccessReviewPolicy\AccessReviewPolic
 use Microsoft\Graph\Beta\Generated\Policies\ActivityBasedTimeoutPolicies\ActivityBasedTimeoutPoliciesRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Policies\AdminConsentRequestPolicy\AdminConsentRequestPolicyRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Policies\AppManagementPolicies\AppManagementPoliciesRequestBuilder;
+use Microsoft\Graph\Beta\Generated\Policies\AuthenticationFeatureTogglePolicy\AuthenticationFeatureTogglePolicyRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Policies\AuthenticationFlowsPolicy\AuthenticationFlowsPolicyRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Policies\AuthenticationMethodsPolicy\AuthenticationMethodsPolicyRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Policies\AuthenticationStrengthPolicies\AuthenticationStrengthPoliciesRequestBuilder;
@@ -75,6 +76,13 @@ class PoliciesRequestBuilder extends BaseRequestBuilder
     */
     public function appManagementPolicies(): AppManagementPoliciesRequestBuilder {
         return new AppManagementPoliciesRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to manage the authenticationFeatureTogglePolicy property of the microsoft.graph.policyRoot entity.
+    */
+    public function authenticationFeatureTogglePolicy(): AuthenticationFeatureTogglePolicyRequestBuilder {
+        return new AuthenticationFeatureTogglePolicyRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

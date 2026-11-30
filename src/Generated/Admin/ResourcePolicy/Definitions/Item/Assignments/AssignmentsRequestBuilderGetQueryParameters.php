@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\Admin\ResourcePolicy\Definitions\Item\A
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Get assignments from admin
+ * The assignments for this definition. Read-only. Supports $expand.
 */
 class AssignmentsRequestBuilderGetQueryParameters 
 {

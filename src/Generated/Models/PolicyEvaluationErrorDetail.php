@@ -48,7 +48,7 @@ class PolicyEvaluationErrorDetail implements AdditionalDataHolder, BackedModel, 
     }
 
     /**
-     * Gets the applicabilityEvaluationError property value. The applicabilityEvaluationError property
+     * Gets the applicabilityEvaluationError property value. The error from evaluating policy applicability, or null when no applicability error occurred.
      * @return string|null
     */
     public function getApplicabilityEvaluationError(): ?string {
@@ -68,7 +68,7 @@ class PolicyEvaluationErrorDetail implements AdditionalDataHolder, BackedModel, 
     }
 
     /**
-     * Gets the effectEvaluationError property value. The effectEvaluationError property
+     * Gets the effectEvaluationError property value. The error from evaluating the policy effect, or null when no effect evaluation error occurred.
      * @return string|null
     */
     public function getEffectEvaluationError(): ?string {
@@ -106,7 +106,7 @@ class PolicyEvaluationErrorDetail implements AdditionalDataHolder, BackedModel, 
     }
 
     /**
-     * Gets the policyLoadingError property value. The policyLoadingError property
+     * Gets the policyLoadingError property value. The error from loading the policy, or null when no loading error occurred.
      * @return string|null
     */
     public function getPolicyLoadingError(): ?string {
@@ -138,7 +138,7 @@ class PolicyEvaluationErrorDetail implements AdditionalDataHolder, BackedModel, 
     }
 
     /**
-     * Sets the applicabilityEvaluationError property value. The applicabilityEvaluationError property
+     * Sets the applicabilityEvaluationError property value. The error from evaluating policy applicability, or null when no applicability error occurred.
      * @param string|null $value Value to set for the applicabilityEvaluationError property.
     */
     public function setApplicabilityEvaluationError(?string $value): void {
@@ -154,7 +154,7 @@ class PolicyEvaluationErrorDetail implements AdditionalDataHolder, BackedModel, 
     }
 
     /**
-     * Sets the effectEvaluationError property value. The effectEvaluationError property
+     * Sets the effectEvaluationError property value. The error from evaluating the policy effect, or null when no effect evaluation error occurred.
      * @param string|null $value Value to set for the effectEvaluationError property.
     */
     public function setEffectEvaluationError(?string $value): void {
@@ -170,7 +170,7 @@ class PolicyEvaluationErrorDetail implements AdditionalDataHolder, BackedModel, 
     }
 
     /**
-     * Sets the policyLoadingError property value. The policyLoadingError property
+     * Sets the policyLoadingError property value. The error from loading the policy, or null when no loading error occurred.
      * @param string|null $value Value to set for the policyLoadingError property.
     */
     public function setPolicyLoadingError(?string $value): void {

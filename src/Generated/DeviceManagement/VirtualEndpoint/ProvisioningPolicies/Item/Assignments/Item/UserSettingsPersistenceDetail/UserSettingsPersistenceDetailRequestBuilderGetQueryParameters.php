@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\DeviceManagement\VirtualEndpoint\Provis
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * The assignment targeted user settings persistence for the provisioning policy. It allows user application data and Windows settings to be saved and applied between sessions.
+ * Get a specific cloudPCUserSettingsPersistenceDetail under the selected policy assignment.
 */
 class UserSettingsPersistenceDetailRequestBuilderGetQueryParameters 
 {

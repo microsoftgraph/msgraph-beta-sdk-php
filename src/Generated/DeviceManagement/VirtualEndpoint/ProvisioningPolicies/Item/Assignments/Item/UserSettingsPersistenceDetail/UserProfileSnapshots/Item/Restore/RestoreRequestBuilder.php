@@ -30,11 +30,12 @@ class RestoreRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Invoke action restore
+     * Restore a user settings persistence profile from the bound snapshot as a long-running operation. This action is bound to a single cloudPcUserProfileSnapshot entity, identified by its id in the URL. This API overwrites the current profile data with the snapshot's data. Restore can happen within the same policy or across different policies.
      * @param RestorePostRequestBody $body The request body
      * @param RestoreRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<void|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/cloudpcuserprofilesnapshot-restore?view=graph-rest-beta Find more info here
     */
     public function post(RestorePostRequestBody $body, ?RestoreRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
@@ -45,7 +46,7 @@ class RestoreRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Invoke action restore
+     * Restore a user settings persistence profile from the bound snapshot as a long-running operation. This action is bound to a single cloudPcUserProfileSnapshot entity, identified by its id in the URL. This API overwrites the current profile data with the snapshot's data. Restore can happen within the same policy or across different policies.
      * @param RestorePostRequestBody $body The request body
      * @param RestoreRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

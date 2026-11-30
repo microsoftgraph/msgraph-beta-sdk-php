@@ -103,6 +103,30 @@ class WindowsUpdateForBusinessConfiguration extends DeviceConfiguration implemen
     }
 
     /**
+     * Gets the deadlineGracePeriodForFeatureUpdatesInDays property value. Number of days after the feature update deadline until restarts occur automatically, with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
+     * @return int|null
+    */
+    public function getDeadlineGracePeriodForFeatureUpdatesInDays(): ?int {
+        $val = $this->getBackingStore()->get('deadlineGracePeriodForFeatureUpdatesInDays');
+        if (is_null($val) || is_int($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'deadlineGracePeriodForFeatureUpdatesInDays'");
+    }
+
+    /**
+     * Gets the deadlineGracePeriodForQualityUpdatesInDays property value. Number of days after the quality update deadline until restarts occur automatically, with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
+     * @return int|null
+    */
+    public function getDeadlineGracePeriodForQualityUpdatesInDays(): ?int {
+        $val = $this->getBackingStore()->get('deadlineGracePeriodForQualityUpdatesInDays');
+        if (is_null($val) || is_int($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'deadlineGracePeriodForQualityUpdatesInDays'");
+    }
+
+    /**
      * Gets the deadlineGracePeriodInDays property value. Number of days after deadline until restarts occur automatically with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
      * @return int|null
     */
@@ -271,6 +295,8 @@ class WindowsUpdateForBusinessConfiguration extends DeviceConfiguration implemen
             'businessReadyUpdatesOnly' => fn(ParseNode $n) => $o->setBusinessReadyUpdatesOnly($n->getEnumValue(WindowsUpdateType::class)),
             'deadlineForFeatureUpdatesInDays' => fn(ParseNode $n) => $o->setDeadlineForFeatureUpdatesInDays($n->getIntegerValue()),
             'deadlineForQualityUpdatesInDays' => fn(ParseNode $n) => $o->setDeadlineForQualityUpdatesInDays($n->getIntegerValue()),
+            'deadlineGracePeriodForFeatureUpdatesInDays' => fn(ParseNode $n) => $o->setDeadlineGracePeriodForFeatureUpdatesInDays($n->getIntegerValue()),
+            'deadlineGracePeriodForQualityUpdatesInDays' => fn(ParseNode $n) => $o->setDeadlineGracePeriodForQualityUpdatesInDays($n->getIntegerValue()),
             'deadlineGracePeriodInDays' => fn(ParseNode $n) => $o->setDeadlineGracePeriodInDays($n->getIntegerValue()),
             'deliveryOptimizationMode' => fn(ParseNode $n) => $o->setDeliveryOptimizationMode($n->getEnumValue(WindowsDeliveryOptimizationMode::class)),
             'driversExcluded' => fn(ParseNode $n) => $o->setDriversExcluded($n->getBooleanValue()),
@@ -287,6 +313,8 @@ class WindowsUpdateForBusinessConfiguration extends DeviceConfiguration implemen
             'installationSchedule' => fn(ParseNode $n) => $o->setInstallationSchedule($n->getObjectValue([WindowsUpdateInstallScheduleType::class, 'createFromDiscriminatorValue'])),
             'microsoftUpdateServiceAllowed' => fn(ParseNode $n) => $o->setMicrosoftUpdateServiceAllowed($n->getBooleanValue()),
             'postponeRebootUntilAfterDeadline' => fn(ParseNode $n) => $o->setPostponeRebootUntilAfterDeadline($n->getBooleanValue()),
+            'postponeRebootUntilAfterDeadlineForFeatureUpdates' => fn(ParseNode $n) => $o->setPostponeRebootUntilAfterDeadlineForFeatureUpdates($n->getEnumValue(Enablement::class)),
+            'postponeRebootUntilAfterDeadlineForQualityUpdates' => fn(ParseNode $n) => $o->setPostponeRebootUntilAfterDeadlineForQualityUpdates($n->getEnumValue(Enablement::class)),
             'prereleaseFeatures' => fn(ParseNode $n) => $o->setPrereleaseFeatures($n->getEnumValue(PrereleaseFeatures::class)),
             'qualityUpdatesDeferralPeriodInDays' => fn(ParseNode $n) => $o->setQualityUpdatesDeferralPeriodInDays($n->getIntegerValue()),
             'qualityUpdatesPaused' => fn(ParseNode $n) => $o->setQualityUpdatesPaused($n->getBooleanValue()),
@@ -338,6 +366,30 @@ class WindowsUpdateForBusinessConfiguration extends DeviceConfiguration implemen
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'postponeRebootUntilAfterDeadline'");
+    }
+
+    /**
+     * Gets the postponeRebootUntilAfterDeadlineForFeatureUpdates property value. Possible values of a property
+     * @return Enablement|null
+    */
+    public function getPostponeRebootUntilAfterDeadlineForFeatureUpdates(): ?Enablement {
+        $val = $this->getBackingStore()->get('postponeRebootUntilAfterDeadlineForFeatureUpdates');
+        if (is_null($val) || $val instanceof Enablement) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'postponeRebootUntilAfterDeadlineForFeatureUpdates'");
+    }
+
+    /**
+     * Gets the postponeRebootUntilAfterDeadlineForQualityUpdates property value. Possible values of a property
+     * @return Enablement|null
+    */
+    public function getPostponeRebootUntilAfterDeadlineForQualityUpdates(): ?Enablement {
+        $val = $this->getBackingStore()->get('postponeRebootUntilAfterDeadlineForQualityUpdates');
+        if (is_null($val) || $val instanceof Enablement) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'postponeRebootUntilAfterDeadlineForQualityUpdates'");
     }
 
     /**
@@ -520,6 +572,8 @@ class WindowsUpdateForBusinessConfiguration extends DeviceConfiguration implemen
         $writer->writeEnumValue('businessReadyUpdatesOnly', $this->getBusinessReadyUpdatesOnly());
         $writer->writeIntegerValue('deadlineForFeatureUpdatesInDays', $this->getDeadlineForFeatureUpdatesInDays());
         $writer->writeIntegerValue('deadlineForQualityUpdatesInDays', $this->getDeadlineForQualityUpdatesInDays());
+        $writer->writeIntegerValue('deadlineGracePeriodForFeatureUpdatesInDays', $this->getDeadlineGracePeriodForFeatureUpdatesInDays());
+        $writer->writeIntegerValue('deadlineGracePeriodForQualityUpdatesInDays', $this->getDeadlineGracePeriodForQualityUpdatesInDays());
         $writer->writeIntegerValue('deadlineGracePeriodInDays', $this->getDeadlineGracePeriodInDays());
         $writer->writeEnumValue('deliveryOptimizationMode', $this->getDeliveryOptimizationMode());
         $writer->writeBooleanValue('driversExcluded', $this->getDriversExcluded());
@@ -535,6 +589,8 @@ class WindowsUpdateForBusinessConfiguration extends DeviceConfiguration implemen
         $writer->writeObjectValue('installationSchedule', $this->getInstallationSchedule());
         $writer->writeBooleanValue('microsoftUpdateServiceAllowed', $this->getMicrosoftUpdateServiceAllowed());
         $writer->writeBooleanValue('postponeRebootUntilAfterDeadline', $this->getPostponeRebootUntilAfterDeadline());
+        $writer->writeEnumValue('postponeRebootUntilAfterDeadlineForFeatureUpdates', $this->getPostponeRebootUntilAfterDeadlineForFeatureUpdates());
+        $writer->writeEnumValue('postponeRebootUntilAfterDeadlineForQualityUpdates', $this->getPostponeRebootUntilAfterDeadlineForQualityUpdates());
         $writer->writeEnumValue('prereleaseFeatures', $this->getPrereleaseFeatures());
         $writer->writeIntegerValue('qualityUpdatesDeferralPeriodInDays', $this->getQualityUpdatesDeferralPeriodInDays());
         $writer->writeBooleanValue('qualityUpdatesPaused', $this->getQualityUpdatesPaused());
@@ -596,6 +652,22 @@ class WindowsUpdateForBusinessConfiguration extends DeviceConfiguration implemen
     */
     public function setDeadlineForQualityUpdatesInDays(?int $value): void {
         $this->getBackingStore()->set('deadlineForQualityUpdatesInDays', $value);
+    }
+
+    /**
+     * Sets the deadlineGracePeriodForFeatureUpdatesInDays property value. Number of days after the feature update deadline until restarts occur automatically, with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
+     * @param int|null $value Value to set for the deadlineGracePeriodForFeatureUpdatesInDays property.
+    */
+    public function setDeadlineGracePeriodForFeatureUpdatesInDays(?int $value): void {
+        $this->getBackingStore()->set('deadlineGracePeriodForFeatureUpdatesInDays', $value);
+    }
+
+    /**
+     * Sets the deadlineGracePeriodForQualityUpdatesInDays property value. Number of days after the quality update deadline until restarts occur automatically, with valid range from 0 to 7 days. Returned by default. Query parameters are not supported.
+     * @param int|null $value Value to set for the deadlineGracePeriodForQualityUpdatesInDays property.
+    */
+    public function setDeadlineGracePeriodForQualityUpdatesInDays(?int $value): void {
+        $this->getBackingStore()->set('deadlineGracePeriodForQualityUpdatesInDays', $value);
     }
 
     /**
@@ -724,6 +796,22 @@ class WindowsUpdateForBusinessConfiguration extends DeviceConfiguration implemen
     */
     public function setPostponeRebootUntilAfterDeadline(?bool $value): void {
         $this->getBackingStore()->set('postponeRebootUntilAfterDeadline', $value);
+    }
+
+    /**
+     * Sets the postponeRebootUntilAfterDeadlineForFeatureUpdates property value. Possible values of a property
+     * @param Enablement|null $value Value to set for the postponeRebootUntilAfterDeadlineForFeatureUpdates property.
+    */
+    public function setPostponeRebootUntilAfterDeadlineForFeatureUpdates(?Enablement $value): void {
+        $this->getBackingStore()->set('postponeRebootUntilAfterDeadlineForFeatureUpdates', $value);
+    }
+
+    /**
+     * Sets the postponeRebootUntilAfterDeadlineForQualityUpdates property value. Possible values of a property
+     * @param Enablement|null $value Value to set for the postponeRebootUntilAfterDeadlineForQualityUpdates property.
+    */
+    public function setPostponeRebootUntilAfterDeadlineForQualityUpdates(?Enablement $value): void {
+        $this->getBackingStore()->set('postponeRebootUntilAfterDeadlineForQualityUpdates', $value);
     }
 
     /**

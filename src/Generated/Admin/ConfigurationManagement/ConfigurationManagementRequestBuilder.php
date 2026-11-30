@@ -7,6 +7,7 @@ use Microsoft\Graph\Beta\Generated\Admin\ConfigurationManagement\ConfigurationMo
 use Microsoft\Graph\Beta\Generated\Admin\ConfigurationManagement\ConfigurationMonitors\ConfigurationMonitorsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Admin\ConfigurationManagement\ConfigurationSnapshotJobs\ConfigurationSnapshotJobsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Admin\ConfigurationManagement\ConfigurationSnapshots\ConfigurationSnapshotsRequestBuilder;
+use Microsoft\Graph\Beta\Generated\Admin\ConfigurationManagement\ConfigurationTemplates\ConfigurationTemplatesRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 
@@ -48,6 +49,13 @@ class ConfigurationManagementRequestBuilder extends BaseRequestBuilder
     */
     public function configurationSnapshots(): ConfigurationSnapshotsRequestBuilder {
         return new ConfigurationSnapshotsRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to manage the configurationTemplates property of the microsoft.graph.configurationManagement entity.
+    */
+    public function configurationTemplates(): ConfigurationTemplatesRequestBuilder {
+        return new ConfigurationTemplatesRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

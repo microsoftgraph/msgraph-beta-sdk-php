@@ -151,6 +151,7 @@ class AccessPackageAssignmentRequest extends Entity implements Parsable
             'requestState' => fn(ParseNode $n) => $o->setRequestState($n->getStringValue()),
             'requestStatus' => fn(ParseNode $n) => $o->setRequestStatus($n->getStringValue()),
             'requestType' => fn(ParseNode $n) => $o->setRequestType($n->getStringValue()),
+            'resourceRoleRiskAnalysisResults' => fn(ParseNode $n) => $o->setResourceRoleRiskAnalysisResults($n->getCollectionOfObjectValues([ResourceRoleRiskAnalysisResult::class, 'createFromDiscriminatorValue'])),
             'schedule' => fn(ParseNode $n) => $o->setSchedule($n->getObjectValue([RequestSchedule::class, 'createFromDiscriminatorValue'])),
             'verifiedCredentialsData' => fn(ParseNode $n) => $o->setVerifiedCredentialsData($n->getCollectionOfObjectValues([VerifiedCredentialData::class, 'createFromDiscriminatorValue'])),
         ]);
@@ -255,6 +256,20 @@ class AccessPackageAssignmentRequest extends Entity implements Parsable
     }
 
     /**
+     * Gets the resourceRoleRiskAnalysisResults property value. Risk analysis results grouped by resource role for this request. Inclusion depends on the caller and read operation. Read-only. Not nullable when included.
+     * @return array<ResourceRoleRiskAnalysisResult>|null
+    */
+    public function getResourceRoleRiskAnalysisResults(): ?array {
+        $val = $this->getBackingStore()->get('resourceRoleRiskAnalysisResults');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, ResourceRoleRiskAnalysisResult::class);
+            /** @var array<ResourceRoleRiskAnalysisResult>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'resourceRoleRiskAnalysisResults'");
+    }
+
+    /**
      * Gets the schedule property value. The range of dates that access is to be assigned to the requestor. Read-only.
      * @return RequestSchedule|null
     */
@@ -302,6 +317,7 @@ class AccessPackageAssignmentRequest extends Entity implements Parsable
         $writer->writeStringValue('requestState', $this->getRequestState());
         $writer->writeStringValue('requestStatus', $this->getRequestStatus());
         $writer->writeStringValue('requestType', $this->getRequestType());
+        $writer->writeCollectionOfObjectValues('resourceRoleRiskAnalysisResults', $this->getResourceRoleRiskAnalysisResults());
         $writer->writeObjectValue('schedule', $this->getSchedule());
         $writer->writeCollectionOfObjectValues('verifiedCredentialsData', $this->getVerifiedCredentialsData());
     }
@@ -432,6 +448,14 @@ class AccessPackageAssignmentRequest extends Entity implements Parsable
     */
     public function setRequestType(?string $value): void {
         $this->getBackingStore()->set('requestType', $value);
+    }
+
+    /**
+     * Sets the resourceRoleRiskAnalysisResults property value. Risk analysis results grouped by resource role for this request. Inclusion depends on the caller and read operation. Read-only. Not nullable when included.
+     * @param array<ResourceRoleRiskAnalysisResult>|null $value Value to set for the resourceRoleRiskAnalysisResults property.
+    */
+    public function setResourceRoleRiskAnalysisResults(?array $value): void {
+        $this->getBackingStore()->set('resourceRoleRiskAnalysisResults', $value);
     }
 
     /**

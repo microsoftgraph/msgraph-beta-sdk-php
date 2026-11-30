@@ -103,7 +103,10 @@ class ConfigurationMonitor extends Entity implements Parsable
             'mode' => fn(ParseNode $n) => $o->setMode($n->getEnumValue(MonitorMode::class)),
             'monitorRunFrequencyInHours' => fn(ParseNode $n) => $o->setMonitorRunFrequencyInHours($n->getIntegerValue()),
             'parameters' => fn(ParseNode $n) => $o->setParameters($n->getObjectValue([OpenComplexDictionaryType::class, 'createFromDiscriminatorValue'])),
+            'runningOnBehalfOf' => fn(ParseNode $n) => $o->setRunningOnBehalfOf($n->getObjectValue([IdentitySet::class, 'createFromDiscriminatorValue'])),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(MonitorStatus::class)),
+            'template' => fn(ParseNode $n) => $o->setTemplate($n->getObjectValue([ConfigurationTemplateVersion::class, 'createFromDiscriminatorValue'])),
+            'templateOwnerTenantId' => fn(ParseNode $n) => $o->setTemplateOwnerTenantId($n->getStringValue()),
             'tenantId' => fn(ParseNode $n) => $o->setTenantId($n->getStringValue()),
         ]);
     }
@@ -181,6 +184,18 @@ class ConfigurationMonitor extends Entity implements Parsable
     }
 
     /**
+     * Gets the runningOnBehalfOf property value. The runningOnBehalfOf property
+     * @return IdentitySet|null
+    */
+    public function getRunningOnBehalfOf(): ?IdentitySet {
+        $val = $this->getBackingStore()->get('runningOnBehalfOf');
+        if (is_null($val) || $val instanceof IdentitySet) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'runningOnBehalfOf'");
+    }
+
+    /**
      * Gets the status property value. The status property
      * @return MonitorStatus|null
     */
@@ -190,6 +205,30 @@ class ConfigurationMonitor extends Entity implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'status'");
+    }
+
+    /**
+     * Gets the template property value. The template version referenced by the monitor. Supply templateId and version inline when creating a template-linked monitor. Supports $expand; cross-tenant expansion requires $select=version,templateId. Direct writes to the /template navigation endpoint aren't supported.
+     * @return ConfigurationTemplateVersion|null
+    */
+    public function getTemplate(): ?ConfigurationTemplateVersion {
+        $val = $this->getBackingStore()->get('template');
+        if (is_null($val) || $val instanceof ConfigurationTemplateVersion) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'template'");
+    }
+
+    /**
+     * Gets the templateOwnerTenantId property value. The identifier of the tenant that owns the referenced template. For a template in the same tenant, the service populates this property automatically. Supports $filter.
+     * @return string|null
+    */
+    public function getTemplateOwnerTenantId(): ?string {
+        $val = $this->getBackingStore()->get('templateOwnerTenantId');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'templateOwnerTenantId'");
     }
 
     /**
@@ -217,7 +256,10 @@ class ConfigurationMonitor extends Entity implements Parsable
         $writer->writeObjectValue('lastModifiedBy', $this->getLastModifiedBy());
         $writer->writeEnumValue('mode', $this->getMode());
         $writer->writeObjectValue('parameters', $this->getParameters());
+        $writer->writeObjectValue('runningOnBehalfOf', $this->getRunningOnBehalfOf());
         $writer->writeEnumValue('status', $this->getStatus());
+        $writer->writeObjectValue('template', $this->getTemplate());
+        $writer->writeStringValue('templateOwnerTenantId', $this->getTemplateOwnerTenantId());
     }
 
     /**
@@ -309,11 +351,35 @@ class ConfigurationMonitor extends Entity implements Parsable
     }
 
     /**
+     * Sets the runningOnBehalfOf property value. The runningOnBehalfOf property
+     * @param IdentitySet|null $value Value to set for the runningOnBehalfOf property.
+    */
+    public function setRunningOnBehalfOf(?IdentitySet $value): void {
+        $this->getBackingStore()->set('runningOnBehalfOf', $value);
+    }
+
+    /**
      * Sets the status property value. The status property
      * @param MonitorStatus|null $value Value to set for the status property.
     */
     public function setStatus(?MonitorStatus $value): void {
         $this->getBackingStore()->set('status', $value);
+    }
+
+    /**
+     * Sets the template property value. The template version referenced by the monitor. Supply templateId and version inline when creating a template-linked monitor. Supports $expand; cross-tenant expansion requires $select=version,templateId. Direct writes to the /template navigation endpoint aren't supported.
+     * @param ConfigurationTemplateVersion|null $value Value to set for the template property.
+    */
+    public function setTemplate(?ConfigurationTemplateVersion $value): void {
+        $this->getBackingStore()->set('template', $value);
+    }
+
+    /**
+     * Sets the templateOwnerTenantId property value. The identifier of the tenant that owns the referenced template. For a template in the same tenant, the service populates this property automatically. Supports $filter.
+     * @param string|null $value Value to set for the templateOwnerTenantId property.
+    */
+    public function setTemplateOwnerTenantId(?string $value): void {
+        $this->getBackingStore()->set('templateOwnerTenantId', $value);
     }
 
     /**

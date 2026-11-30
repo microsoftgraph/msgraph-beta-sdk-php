@@ -27,12 +27,25 @@ class Recovery extends Entity implements Parsable
     }
 
     /**
+     * Gets the configuration property value. The configuration property
+     * @return RecoveryConfiguration|null
+    */
+    public function getConfiguration(): ?RecoveryConfiguration {
+        $val = $this->getBackingStore()->get('configuration');
+        if (is_null($val) || $val instanceof RecoveryConfiguration) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'configuration'");
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return array_merge(parent::getFieldDeserializers(), [
+            'configuration' => fn(ParseNode $n) => $o->setConfiguration($n->getObjectValue([RecoveryConfiguration::class, 'createFromDiscriminatorValue'])),
             'jobs' => fn(ParseNode $n) => $o->setJobs($n->getCollectionOfObjectValues([RecoveryJobBase::class, 'createFromDiscriminatorValue'])),
             'snapshots' => fn(ParseNode $n) => $o->setSnapshots($n->getCollectionOfObjectValues([Snapshot::class, 'createFromDiscriminatorValue'])),
         ]);
@@ -72,8 +85,17 @@ class Recovery extends Entity implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         parent::serialize($writer);
+        $writer->writeObjectValue('configuration', $this->getConfiguration());
         $writer->writeCollectionOfObjectValues('jobs', $this->getJobs());
         $writer->writeCollectionOfObjectValues('snapshots', $this->getSnapshots());
+    }
+
+    /**
+     * Sets the configuration property value. The configuration property
+     * @param RecoveryConfiguration|null $value Value to set for the configuration property.
+    */
+    public function setConfiguration(?RecoveryConfiguration $value): void {
+        $this->getBackingStore()->set('configuration', $value);
     }
 
     /**

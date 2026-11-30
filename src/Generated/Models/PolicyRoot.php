@@ -78,6 +78,18 @@ class PolicyRoot extends Entity implements Parsable
     }
 
     /**
+     * Gets the authenticationFeatureTogglePolicy property value. The authenticationFeatureTogglePolicy property
+     * @return AuthenticationFeatureTogglePolicy|null
+    */
+    public function getAuthenticationFeatureTogglePolicy(): ?AuthenticationFeatureTogglePolicy {
+        $val = $this->getBackingStore()->get('authenticationFeatureTogglePolicy');
+        if (is_null($val) || $val instanceof AuthenticationFeatureTogglePolicy) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'authenticationFeatureTogglePolicy'");
+    }
+
+    /**
      * Gets the authenticationFlowsPolicy property value. The policy configuration of the self-service sign-up experience of guests.
      * @return AuthenticationFlowsPolicy|null
     */
@@ -292,6 +304,7 @@ class PolicyRoot extends Entity implements Parsable
             'activityBasedTimeoutPolicies' => fn(ParseNode $n) => $o->setActivityBasedTimeoutPolicies($n->getCollectionOfObjectValues([ActivityBasedTimeoutPolicy::class, 'createFromDiscriminatorValue'])),
             'adminConsentRequestPolicy' => fn(ParseNode $n) => $o->setAdminConsentRequestPolicy($n->getObjectValue([AdminConsentRequestPolicy::class, 'createFromDiscriminatorValue'])),
             'appManagementPolicies' => fn(ParseNode $n) => $o->setAppManagementPolicies($n->getCollectionOfObjectValues([AppManagementPolicy::class, 'createFromDiscriminatorValue'])),
+            'authenticationFeatureTogglePolicy' => fn(ParseNode $n) => $o->setAuthenticationFeatureTogglePolicy($n->getObjectValue([AuthenticationFeatureTogglePolicy::class, 'createFromDiscriminatorValue'])),
             'authenticationFlowsPolicy' => fn(ParseNode $n) => $o->setAuthenticationFlowsPolicy($n->getObjectValue([AuthenticationFlowsPolicy::class, 'createFromDiscriminatorValue'])),
             'authenticationMethodsPolicy' => fn(ParseNode $n) => $o->setAuthenticationMethodsPolicy($n->getObjectValue([AuthenticationMethodsPolicy::class, 'createFromDiscriminatorValue'])),
             'authenticationStrengthPolicies' => fn(ParseNode $n) => $o->setAuthenticationStrengthPolicies($n->getCollectionOfObjectValues([AuthenticationStrengthPolicy::class, 'createFromDiscriminatorValue'])),
@@ -512,6 +525,7 @@ class PolicyRoot extends Entity implements Parsable
         $writer->writeCollectionOfObjectValues('activityBasedTimeoutPolicies', $this->getActivityBasedTimeoutPolicies());
         $writer->writeObjectValue('adminConsentRequestPolicy', $this->getAdminConsentRequestPolicy());
         $writer->writeCollectionOfObjectValues('appManagementPolicies', $this->getAppManagementPolicies());
+        $writer->writeObjectValue('authenticationFeatureTogglePolicy', $this->getAuthenticationFeatureTogglePolicy());
         $writer->writeObjectValue('authenticationFlowsPolicy', $this->getAuthenticationFlowsPolicy());
         $writer->writeObjectValue('authenticationMethodsPolicy', $this->getAuthenticationMethodsPolicy());
         $writer->writeCollectionOfObjectValues('authenticationStrengthPolicies', $this->getAuthenticationStrengthPolicies());
@@ -573,6 +587,14 @@ class PolicyRoot extends Entity implements Parsable
     */
     public function setAppManagementPolicies(?array $value): void {
         $this->getBackingStore()->set('appManagementPolicies', $value);
+    }
+
+    /**
+     * Sets the authenticationFeatureTogglePolicy property value. The authenticationFeatureTogglePolicy property
+     * @param AuthenticationFeatureTogglePolicy|null $value Value to set for the authenticationFeatureTogglePolicy property.
+    */
+    public function setAuthenticationFeatureTogglePolicy(?AuthenticationFeatureTogglePolicy $value): void {
+        $this->getBackingStore()->set('authenticationFeatureTogglePolicy', $value);
     }
 
     /**

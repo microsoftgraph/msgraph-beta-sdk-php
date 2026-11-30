@@ -31,7 +31,7 @@ class ResourcePolicyAssignmentUniqueNameItemRequestBuilder extends BaseRequestBu
     }
 
     /**
-     * Get assignments from admin
+     * The assignments for this definition. Read-only. Supports $expand.
      * @param ResourcePolicyAssignmentUniqueNameItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ResourcePolicyAssignment|null>
      * @throws Exception
@@ -45,7 +45,7 @@ class ResourcePolicyAssignmentUniqueNameItemRequestBuilder extends BaseRequestBu
     }
 
     /**
-     * Get assignments from admin
+     * The assignments for this definition. Read-only. Supports $expand.
      * @param ResourcePolicyAssignmentUniqueNameItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

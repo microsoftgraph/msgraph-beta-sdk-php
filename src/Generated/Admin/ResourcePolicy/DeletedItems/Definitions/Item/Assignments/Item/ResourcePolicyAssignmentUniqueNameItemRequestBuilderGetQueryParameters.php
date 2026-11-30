@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\Admin\ResourcePolicy\DeletedItems\Defin
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Get assignments from admin
+ * The assignments for this definition. Read-only. Supports $expand.
 */
 class ResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters 
 {

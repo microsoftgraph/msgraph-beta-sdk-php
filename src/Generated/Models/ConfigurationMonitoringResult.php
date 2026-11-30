@@ -39,6 +39,18 @@ class ConfigurationMonitoringResult extends Entity implements Parsable
     }
 
     /**
+     * Gets the driftsFixed property value. The number of drifts fixed during a monitor run. Read-only.
+     * @return int|null
+    */
+    public function getDriftsFixed(): ?int {
+        $val = $this->getBackingStore()->get('driftsFixed');
+        if (is_null($val) || is_int($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'driftsFixed'");
+    }
+
+    /**
      * Gets the errorDetails property value. All the error details that prevent the monitor from running successfully. The error details are a contained entity. Requires $select to retrieve.
      * @return array<ErrorDetail>|null
     */
@@ -60,6 +72,7 @@ class ConfigurationMonitoringResult extends Entity implements Parsable
         $o = $this;
         return array_merge(parent::getFieldDeserializers(), [
             'driftsCount' => fn(ParseNode $n) => $o->setDriftsCount($n->getIntegerValue()),
+            'driftsFixed' => fn(ParseNode $n) => $o->setDriftsFixed($n->getIntegerValue()),
             'errorDetails' => fn(ParseNode $n) => $o->setErrorDetails($n->getCollectionOfObjectValues([ErrorDetail::class, 'createFromDiscriminatorValue'])),
             'monitorId' => fn(ParseNode $n) => $o->setMonitorId($n->getStringValue()),
             'runCompletionDateTime' => fn(ParseNode $n) => $o->setRunCompletionDateTime($n->getDateTimeValue()),
@@ -144,6 +157,14 @@ class ConfigurationMonitoringResult extends Entity implements Parsable
     */
     public function setDriftsCount(?int $value): void {
         $this->getBackingStore()->set('driftsCount', $value);
+    }
+
+    /**
+     * Sets the driftsFixed property value. The number of drifts fixed during a monitor run. Read-only.
+     * @param int|null $value Value to set for the driftsFixed property.
+    */
+    public function setDriftsFixed(?int $value): void {
+        $this->getBackingStore()->set('driftsFixed', $value);
     }
 
     /**

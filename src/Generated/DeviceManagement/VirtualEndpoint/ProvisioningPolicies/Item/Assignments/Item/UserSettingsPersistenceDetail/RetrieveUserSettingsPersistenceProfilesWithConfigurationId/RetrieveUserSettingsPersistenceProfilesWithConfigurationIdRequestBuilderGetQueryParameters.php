@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\DeviceManagement\VirtualEndpoint\Provis
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Invoke function retrieveUserSettingsPersistenceProfiles
+ * Retrieve the user storage list for Cloud PC user settings persistence under the selected Cloud PC policy assignment.
 */
 class RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilderGetQueryParameters 
 {

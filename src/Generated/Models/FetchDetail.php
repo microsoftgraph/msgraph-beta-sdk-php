@@ -56,7 +56,7 @@ class FetchDetail implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the durationMs property value. The durationMs property
+     * Gets the durationMs property value. The duration of the read, in milliseconds.
      * @return int|null
     */
     public function getDurationMs(): ?int {
@@ -93,7 +93,7 @@ class FetchDetail implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the path property value. The path property
+     * Gets the path property value. The Microsoft Graph path of the side-channel read.
      * @return string|null
     */
     public function getPath(): ?string {
@@ -132,7 +132,7 @@ class FetchDetail implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the durationMs property value. The durationMs property
+     * Sets the durationMs property value. The duration of the read, in milliseconds.
      * @param int|null $value Value to set for the durationMs property.
     */
     public function setDurationMs(?int $value): void {
@@ -148,7 +148,7 @@ class FetchDetail implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the path property value. The path property
+     * Sets the path property value. The Microsoft Graph path of the side-channel read.
      * @param string|null $value Value to set for the path property.
     */
     public function setPath(?string $value): void {

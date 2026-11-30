@@ -27,7 +27,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the apiVersion property value. The apiVersion property
+     * Gets the apiVersion property value. The Microsoft Graph API version of the request: v1.0 or beta. Supports $filter (eq).
      * @return string|null
     */
     public function getApiVersion(): ?string {
@@ -39,7 +39,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the appDisplayName property value. The appDisplayName property
+     * Gets the appDisplayName property value. The display name of the calling application, resolved when the event is read rather than stored in the raw event.
      * @return string|null
     */
     public function getAppDisplayName(): ?string {
@@ -51,7 +51,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the appId property value. The appId property
+     * Gets the appId property value. The application (client) ID of the caller. Supports $filter (eq).
      * @return string|null
     */
     public function getAppId(): ?string {
@@ -63,7 +63,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the applicablePoliciesCount property value. The applicablePoliciesCount property
+     * Gets the applicablePoliciesCount property value. The number of policies that applied to the request.
      * @return int|null
     */
     public function getApplicablePoliciesCount(): ?int {
@@ -75,7 +75,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the auditPoliciesCount property value. The auditPoliciesCount property
+     * Gets the auditPoliciesCount property value. The number of policies that triggered an audit.
      * @return int|null
     */
     public function getAuditPoliciesCount(): ?int {
@@ -87,7 +87,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the clientRequestId property value. The clientRequestId property
+     * Gets the clientRequestId property value. The optional client-provided correlation ID from the client-request-id header, expressed as a GUID. Supports $filter (eq).
      * @return string|null
     */
     public function getClientRequestId(): ?string {
@@ -99,7 +99,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the denyPoliciesCount property value. The denyPoliciesCount property
+     * Gets the denyPoliciesCount property value. The number of policies that triggered a deny decision.
      * @return int|null
     */
     public function getDenyPoliciesCount(): ?int {
@@ -111,7 +111,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the durationMs property value. The durationMs property
+     * Gets the durationMs property value. The total request duration, in milliseconds.
      * @return int|null
     */
     public function getDurationMs(): ?int {
@@ -123,7 +123,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the errorPoliciesCount property value. The errorPoliciesCount property
+     * Gets the errorPoliciesCount property value. The number of policies with evaluation, applicability, or loading errors.
      * @return int|null
     */
     public function getErrorPoliciesCount(): ?int {
@@ -135,7 +135,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the evaluatedDateTime property value. The evaluatedDateTime property
+     * Gets the evaluatedDateTime property value. The date and time of policy evaluation, in UTC. Supports $filter (eq, ge, le) and $orderby. The default sort order is descending.
      * @return DateTime|null
     */
     public function getEvaluatedDateTime(): ?DateTime {
@@ -147,7 +147,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the evaluatedPoliciesCount property value. The evaluatedPoliciesCount property
+     * Gets the evaluatedPoliciesCount property value. The number of policies evaluated.
      * @return int|null
     */
     public function getEvaluatedPoliciesCount(): ?int {
@@ -194,7 +194,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the location property value. The location property
+     * Gets the location property value. The Azure region or datacenter of the Microsoft Graph instance that served the request.
      * @return string|null
     */
     public function getLocation(): ?string {
@@ -206,7 +206,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the operationId property value. The operationId property
+     * Gets the operationId property value. The parent operation ID for request correlation, expressed as a GUID. Shared across all child operations of a $batch request. Supports $filter (eq).
      * @return string|null
     */
     public function getOperationId(): ?string {
@@ -230,7 +230,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the policyDetails property value. The policyDetails property
+     * Gets the policyDetails property value. The per-policy evaluation results. Not returned by default; request with $select=policyDetails or include policyDetails with other selected properties.
      * @return array<PolicyEvaluationDetail>|null
     */
     public function getPolicyDetails(): ?array {
@@ -244,7 +244,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the requestId property value. The requestId property
+     * Gets the requestId property value. The server-generated Microsoft Graph request ID, expressed as a GUID, for correlation with directory audit logs and support logs. Supports $filter (eq).
      * @return string|null
     */
     public function getRequestId(): ?string {
@@ -256,7 +256,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the requestMethod property value. The requestMethod property
+     * Gets the requestMethod property value. The HTTP method of the request, such as GET, POST, PATCH, or DELETE. Supports $filter (eq).
      * @return string|null
     */
     public function getRequestMethod(): ?string {
@@ -268,7 +268,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the requestUri property value. The requestUri property
+     * Gets the requestUri property value. The Microsoft Graph request URI with personal data redacted. User identifiers, email addresses, and query parameter values are replaced with {redacted}.
      * @return string|null
     */
     public function getRequestUri(): ?string {
@@ -280,7 +280,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the servicePrincipalId property value. The servicePrincipalId property
+     * Gets the servicePrincipalId property value. The service principal object ID for an app-only request. Supports $filter (eq).
      * @return string|null
     */
     public function getServicePrincipalId(): ?string {
@@ -292,7 +292,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the targetResourceId property value. The targetResourceId property
+     * Gets the targetResourceId property value. The target resource identifier from the request URI key segment, expressed as a GUID or key=value for an alternate key. Not set when targetResourceName identifies an OData action. Supports $filter (eq).
      * @return string|null
     */
     public function getTargetResourceId(): ?string {
@@ -304,7 +304,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the targetResourceName property value. The targetResourceName property
+     * Gets the targetResourceName property value. The resource type short name for a CRUD operation, such as user or application, or the binding type and action name for a bound action, such as application/addKey. Supports $filter (eq).
      * @return string|null
     */
     public function getTargetResourceName(): ?string {
@@ -316,7 +316,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the tenantId property value. The tenantId property
+     * Gets the tenantId property value. The Microsoft Entra tenant ID of the organization that owns the resource, expressed as a GUID.
      * @return string|null
     */
     public function getTenantId(): ?string {
@@ -328,7 +328,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the totalFetchDurationMs property value. The totalFetchDurationMs property
+     * Gets the totalFetchDurationMs property value. The time spent on side-channel Microsoft Graph reads during evaluation, in milliseconds. This metric isn't currently populated.
      * @return int|null
     */
     public function getTotalFetchDurationMs(): ?int {
@@ -340,7 +340,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the totalPolicyEvaluationDurationMs property value. The totalPolicyEvaluationDurationMs property
+     * Gets the totalPolicyEvaluationDurationMs property value. The end-to-end policy evaluation time, including side-channel reads, in milliseconds.
      * @return int|null
     */
     public function getTotalPolicyEvaluationDurationMs(): ?int {
@@ -352,7 +352,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Gets the userId property value. The userId property
+     * Gets the userId property value. The user object ID for a delegated request. Supports $filter (eq).
      * @return string|null
     */
     public function getUserId(): ?string {
@@ -397,7 +397,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the apiVersion property value. The apiVersion property
+     * Sets the apiVersion property value. The Microsoft Graph API version of the request: v1.0 or beta. Supports $filter (eq).
      * @param string|null $value Value to set for the apiVersion property.
     */
     public function setApiVersion(?string $value): void {
@@ -405,7 +405,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the appDisplayName property value. The appDisplayName property
+     * Sets the appDisplayName property value. The display name of the calling application, resolved when the event is read rather than stored in the raw event.
      * @param string|null $value Value to set for the appDisplayName property.
     */
     public function setAppDisplayName(?string $value): void {
@@ -413,7 +413,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the appId property value. The appId property
+     * Sets the appId property value. The application (client) ID of the caller. Supports $filter (eq).
      * @param string|null $value Value to set for the appId property.
     */
     public function setAppId(?string $value): void {
@@ -421,7 +421,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the applicablePoliciesCount property value. The applicablePoliciesCount property
+     * Sets the applicablePoliciesCount property value. The number of policies that applied to the request.
      * @param int|null $value Value to set for the applicablePoliciesCount property.
     */
     public function setApplicablePoliciesCount(?int $value): void {
@@ -429,7 +429,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the auditPoliciesCount property value. The auditPoliciesCount property
+     * Sets the auditPoliciesCount property value. The number of policies that triggered an audit.
      * @param int|null $value Value to set for the auditPoliciesCount property.
     */
     public function setAuditPoliciesCount(?int $value): void {
@@ -437,7 +437,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the clientRequestId property value. The clientRequestId property
+     * Sets the clientRequestId property value. The optional client-provided correlation ID from the client-request-id header, expressed as a GUID. Supports $filter (eq).
      * @param string|null $value Value to set for the clientRequestId property.
     */
     public function setClientRequestId(?string $value): void {
@@ -445,7 +445,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the denyPoliciesCount property value. The denyPoliciesCount property
+     * Sets the denyPoliciesCount property value. The number of policies that triggered a deny decision.
      * @param int|null $value Value to set for the denyPoliciesCount property.
     */
     public function setDenyPoliciesCount(?int $value): void {
@@ -453,7 +453,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the durationMs property value. The durationMs property
+     * Sets the durationMs property value. The total request duration, in milliseconds.
      * @param int|null $value Value to set for the durationMs property.
     */
     public function setDurationMs(?int $value): void {
@@ -461,7 +461,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the errorPoliciesCount property value. The errorPoliciesCount property
+     * Sets the errorPoliciesCount property value. The number of policies with evaluation, applicability, or loading errors.
      * @param int|null $value Value to set for the errorPoliciesCount property.
     */
     public function setErrorPoliciesCount(?int $value): void {
@@ -469,7 +469,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the evaluatedDateTime property value. The evaluatedDateTime property
+     * Sets the evaluatedDateTime property value. The date and time of policy evaluation, in UTC. Supports $filter (eq, ge, le) and $orderby. The default sort order is descending.
      * @param DateTime|null $value Value to set for the evaluatedDateTime property.
     */
     public function setEvaluatedDateTime(?DateTime $value): void {
@@ -477,7 +477,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the evaluatedPoliciesCount property value. The evaluatedPoliciesCount property
+     * Sets the evaluatedPoliciesCount property value. The number of policies evaluated.
      * @param int|null $value Value to set for the evaluatedPoliciesCount property.
     */
     public function setEvaluatedPoliciesCount(?int $value): void {
@@ -485,7 +485,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the location property value. The location property
+     * Sets the location property value. The Azure region or datacenter of the Microsoft Graph instance that served the request.
      * @param string|null $value Value to set for the location property.
     */
     public function setLocation(?string $value): void {
@@ -493,7 +493,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the operationId property value. The operationId property
+     * Sets the operationId property value. The parent operation ID for request correlation, expressed as a GUID. Shared across all child operations of a $batch request. Supports $filter (eq).
      * @param string|null $value Value to set for the operationId property.
     */
     public function setOperationId(?string $value): void {
@@ -509,7 +509,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the policyDetails property value. The policyDetails property
+     * Sets the policyDetails property value. The per-policy evaluation results. Not returned by default; request with $select=policyDetails or include policyDetails with other selected properties.
      * @param array<PolicyEvaluationDetail>|null $value Value to set for the policyDetails property.
     */
     public function setPolicyDetails(?array $value): void {
@@ -517,7 +517,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the requestId property value. The requestId property
+     * Sets the requestId property value. The server-generated Microsoft Graph request ID, expressed as a GUID, for correlation with directory audit logs and support logs. Supports $filter (eq).
      * @param string|null $value Value to set for the requestId property.
     */
     public function setRequestId(?string $value): void {
@@ -525,7 +525,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the requestMethod property value. The requestMethod property
+     * Sets the requestMethod property value. The HTTP method of the request, such as GET, POST, PATCH, or DELETE. Supports $filter (eq).
      * @param string|null $value Value to set for the requestMethod property.
     */
     public function setRequestMethod(?string $value): void {
@@ -533,7 +533,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the requestUri property value. The requestUri property
+     * Sets the requestUri property value. The Microsoft Graph request URI with personal data redacted. User identifiers, email addresses, and query parameter values are replaced with {redacted}.
      * @param string|null $value Value to set for the requestUri property.
     */
     public function setRequestUri(?string $value): void {
@@ -541,7 +541,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the servicePrincipalId property value. The servicePrincipalId property
+     * Sets the servicePrincipalId property value. The service principal object ID for an app-only request. Supports $filter (eq).
      * @param string|null $value Value to set for the servicePrincipalId property.
     */
     public function setServicePrincipalId(?string $value): void {
@@ -549,7 +549,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the targetResourceId property value. The targetResourceId property
+     * Sets the targetResourceId property value. The target resource identifier from the request URI key segment, expressed as a GUID or key=value for an alternate key. Not set when targetResourceName identifies an OData action. Supports $filter (eq).
      * @param string|null $value Value to set for the targetResourceId property.
     */
     public function setTargetResourceId(?string $value): void {
@@ -557,7 +557,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the targetResourceName property value. The targetResourceName property
+     * Sets the targetResourceName property value. The resource type short name for a CRUD operation, such as user or application, or the binding type and action name for a bound action, such as application/addKey. Supports $filter (eq).
      * @param string|null $value Value to set for the targetResourceName property.
     */
     public function setTargetResourceName(?string $value): void {
@@ -565,7 +565,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the tenantId property value. The tenantId property
+     * Sets the tenantId property value. The Microsoft Entra tenant ID of the organization that owns the resource, expressed as a GUID.
      * @param string|null $value Value to set for the tenantId property.
     */
     public function setTenantId(?string $value): void {
@@ -573,7 +573,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the totalFetchDurationMs property value. The totalFetchDurationMs property
+     * Sets the totalFetchDurationMs property value. The time spent on side-channel Microsoft Graph reads during evaluation, in milliseconds. This metric isn't currently populated.
      * @param int|null $value Value to set for the totalFetchDurationMs property.
     */
     public function setTotalFetchDurationMs(?int $value): void {
@@ -581,7 +581,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the totalPolicyEvaluationDurationMs property value. The totalPolicyEvaluationDurationMs property
+     * Sets the totalPolicyEvaluationDurationMs property value. The end-to-end policy evaluation time, including side-channel reads, in milliseconds.
      * @param int|null $value Value to set for the totalPolicyEvaluationDurationMs property.
     */
     public function setTotalPolicyEvaluationDurationMs(?int $value): void {
@@ -589,7 +589,7 @@ class ResourcePolicyEvaluationEvent extends Entity implements Parsable
     }
 
     /**
-     * Sets the userId property value. The userId property
+     * Sets the userId property value. The user object ID for a delegated request. Supports $filter (eq).
      * @param string|null $value Value to set for the userId property.
     */
     public function setUserId(?string $value): void {

@@ -61,7 +61,7 @@ class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the assignedPolicyDisplayName property value. The assignedPolicyDisplayName property
+     * Gets the assignedPolicyDisplayName property value. The display name of the evaluated policy definition. Read-only.
      * @return string|null
     */
     public function getAssignedPolicyDisplayName(): ?string {
@@ -73,7 +73,7 @@ class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the assignmentUniqueName property value. The assignmentUniqueName property
+     * Gets the assignmentUniqueName property value. The unique name of the evaluated assignment. Read-only.
      * @return string|null
     */
     public function getAssignmentUniqueName(): ?string {
@@ -93,7 +93,7 @@ class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the enforcementMode property value. The enforcementMode property
+     * Gets the enforcementMode property value. The enforcement mode of the evaluated assignment. Null for inline policy evaluations. Read-only. The possible values are: doNotEnforce, enforce, unknownFutureValue.
      * @return EnforcementMode|null
     */
     public function getEnforcementMode(): ?EnforcementMode {
@@ -105,7 +105,7 @@ class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the errorDetails property value. The errorDetails property
+     * Gets the errorDetails property value. The loading or evaluation errors for this policy, or null when there are no errors. Read-only.
      * @return PolicyEvaluationErrorDetail|null
     */
     public function getErrorDetails(): ?PolicyEvaluationErrorDetail {
@@ -153,7 +153,7 @@ class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the reasons property value. The reasons property
+     * Gets the reasons property value. The client-facing reasons supplied by a successfully evaluated noncompliant policy. Returned only when detailed results are requested and the policy supplies reasons. Read-only.
      * @return array<string>|null
     */
     public function getReasons(): ?array {
@@ -193,7 +193,7 @@ class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the assignedPolicyDisplayName property value. The assignedPolicyDisplayName property
+     * Sets the assignedPolicyDisplayName property value. The display name of the evaluated policy definition. Read-only.
      * @param string|null $value Value to set for the assignedPolicyDisplayName property.
     */
     public function setAssignedPolicyDisplayName(?string $value): void {
@@ -201,7 +201,7 @@ class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the assignmentUniqueName property value. The assignmentUniqueName property
+     * Sets the assignmentUniqueName property value. The unique name of the evaluated assignment. Read-only.
      * @param string|null $value Value to set for the assignmentUniqueName property.
     */
     public function setAssignmentUniqueName(?string $value): void {
@@ -217,7 +217,7 @@ class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the enforcementMode property value. The enforcementMode property
+     * Sets the enforcementMode property value. The enforcement mode of the evaluated assignment. Null for inline policy evaluations. Read-only. The possible values are: doNotEnforce, enforce, unknownFutureValue.
      * @param EnforcementMode|null $value Value to set for the enforcementMode property.
     */
     public function setEnforcementMode(?EnforcementMode $value): void {
@@ -225,7 +225,7 @@ class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the errorDetails property value. The errorDetails property
+     * Sets the errorDetails property value. The loading or evaluation errors for this policy, or null when there are no errors. Read-only.
      * @param PolicyEvaluationErrorDetail|null $value Value to set for the errorDetails property.
     */
     public function setErrorDetails(?PolicyEvaluationErrorDetail $value): void {
@@ -241,7 +241,7 @@ class PoliciesEvaluationDetail implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the reasons property value. The reasons property
+     * Sets the reasons property value. The client-facing reasons supplied by a successfully evaluated noncompliant policy. Returned only when detailed results are requested and the policy supplies reasons. Read-only.
      * @param array<string>|null $value Value to set for the reasons property.
     */
     public function setReasons(?array $value): void {

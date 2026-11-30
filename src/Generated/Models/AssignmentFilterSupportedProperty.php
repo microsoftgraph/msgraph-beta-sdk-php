@@ -60,6 +60,30 @@ class AssignmentFilterSupportedProperty implements AdditionalDataHolder, BackedM
     }
 
     /**
+     * Gets the dataSourceEntity property value. The data platform entity used to source the property.
+     * @return string|null
+    */
+    public function getDataSourceEntity(): ?string {
+        $val = $this->getBackingStore()->get('dataSourceEntity');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'dataSourceEntity'");
+    }
+
+    /**
+     * Gets the dataSourceProperty property value. The data platform property or expression used to source the property.
+     * @return string|null
+    */
+    public function getDataSourceProperty(): ?string {
+        $val = $this->getBackingStore()->get('dataSourceProperty');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'dataSourceProperty'");
+    }
+
+    /**
      * Gets the dataType property value. The data type of the property.
      * @return string|null
     */
@@ -90,6 +114,8 @@ class AssignmentFilterSupportedProperty implements AdditionalDataHolder, BackedM
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'dataSourceEntity' => fn(ParseNode $n) => $o->setDataSourceEntity($n->getStringValue()),
+            'dataSourceProperty' => fn(ParseNode $n) => $o->setDataSourceProperty($n->getStringValue()),
             'dataType' => fn(ParseNode $n) => $o->setDataType($n->getStringValue()),
             'evaluationSource' => fn(ParseNode $n) => $o->setEvaluationSource($n->getEnumValue(AssignmentFilterPropertyEvaluationSource::class)),
             'isCollection' => fn(ParseNode $n) => $o->setIsCollection($n->getBooleanValue()),
@@ -214,6 +240,22 @@ class AssignmentFilterSupportedProperty implements AdditionalDataHolder, BackedM
     */
     public function setBackingStore(BackingStore $value): void {
         $this->backingStore = $value;
+    }
+
+    /**
+     * Sets the dataSourceEntity property value. The data platform entity used to source the property.
+     * @param string|null $value Value to set for the dataSourceEntity property.
+    */
+    public function setDataSourceEntity(?string $value): void {
+        $this->getBackingStore()->set('dataSourceEntity', $value);
+    }
+
+    /**
+     * Sets the dataSourceProperty property value. The data platform property or expression used to source the property.
+     * @param string|null $value Value to set for the dataSourceProperty property.
+    */
+    public function setDataSourceProperty(?string $value): void {
+        $this->getBackingStore()->set('dataSourceProperty', $value);
     }
 
     /**

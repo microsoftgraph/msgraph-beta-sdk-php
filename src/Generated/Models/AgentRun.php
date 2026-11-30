@@ -6,7 +6,6 @@ use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
-use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 /**
  * An agent's contribution to a session. Read this resource to observe the agent's processing status.
@@ -103,7 +102,6 @@ class AgentRun extends Entity implements Parsable
             'failureInfo' => fn(ParseNode $n) => $o->setFailureInfo($n->getObjectValue([AgentRunFailureInfo::class, 'createFromDiscriminatorValue'])),
             'initiatedBy' => fn(ParseNode $n) => $o->setInitiatedBy($n->getObjectValue([InvestigationIdentitySet::class, 'createFromDiscriminatorValue'])),
             'lastModifiedDateTime' => fn(ParseNode $n) => $o->setLastModifiedDateTime($n->getDateTimeValue()),
-            'messages' => fn(ParseNode $n) => $o->setMessages($n->getCollectionOfObjectValues([InvestigationMessage::class, 'createFromDiscriminatorValue'])),
             'startedDateTime' => fn(ParseNode $n) => $o->setStartedDateTime($n->getDateTimeValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(LongRunningOperationStatus::class)),
             'statusDetail' => fn(ParseNode $n) => $o->setStatusDetail($n->getStringValue()),
@@ -132,20 +130,6 @@ class AgentRun extends Entity implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'lastModifiedDateTime'");
-    }
-
-    /**
-     * Gets the messages property value. Read-only investigation messages contained by this run; id maps backend messageId. Supports collection and keyed reads. Message creation is not supported. Collection overflow requires an @odata.nextLink preserving tenant, caller, parent and query context; this schema requirement does not attest runtime implementation.
-     * @return array<InvestigationMessage>|null
-    */
-    public function getMessages(): ?array {
-        $val = $this->getBackingStore()->get('messages');
-        if (is_array($val) || is_null($val)) {
-            TypeUtils::validateCollectionValues($val, InvestigationMessage::class);
-            /** @var array<InvestigationMessage>|null $val */
-            return $val;
-        }
-        throw new \UnexpectedValueException("Invalid type found in backing store for 'messages'");
     }
 
     /**
@@ -191,7 +175,6 @@ class AgentRun extends Entity implements Parsable
     public function serialize(SerializationWriter $writer): void {
         parent::serialize($writer);
         $writer->writeObjectValue('agent', $this->getAgent());
-        $writer->writeCollectionOfObjectValues('messages', $this->getMessages());
         $writer->writeEnumValue('status', $this->getStatus());
     }
 
@@ -249,14 +232,6 @@ class AgentRun extends Entity implements Parsable
     */
     public function setLastModifiedDateTime(?DateTime $value): void {
         $this->getBackingStore()->set('lastModifiedDateTime', $value);
-    }
-
-    /**
-     * Sets the messages property value. Read-only investigation messages contained by this run; id maps backend messageId. Supports collection and keyed reads. Message creation is not supported. Collection overflow requires an @odata.nextLink preserving tenant, caller, parent and query context; this schema requirement does not attest runtime implementation.
-     * @param array<InvestigationMessage>|null $value Value to set for the messages property.
-    */
-    public function setMessages(?array $value): void {
-        $this->getBackingStore()->set('messages', $value);
     }
 
     /**

@@ -10,4 +10,5 @@ class Severity extends Enum {
     public const MEDIUM = "medium";
     public const HIGH = "high";
     public const UNKNOWN_FUTURE_VALUE = "unknownFutureValue";
+    public const INFORMATIONAL = "informational";
 }

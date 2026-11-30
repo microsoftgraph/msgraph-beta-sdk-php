@@ -24,4 +24,5 @@ class DeviceManagementConfigurationTemplateFamily extends Enum {
     public const COMPANY_PORTAL = "companyPortal";
     public const WINDOWS_RECOVERY_AND_REMEDIATION_CONFIGURATION = "windowsRecoveryAndRemediationConfiguration";
     public const MAINTENANCE_WINDOWS = "maintenanceWindows";
+    public const ENDPOINT_SECURITY_SHIELDING_EXCLUSIONS = "endpointSecurityShieldingExclusions";
 }

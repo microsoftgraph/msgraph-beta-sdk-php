@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\EscapedPrint\Shares\Item\Printer;
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * The printer that this printer share is related to.
+ * The printer associated with this printer share.
 */
 class PrinterRequestBuilderGetQueryParameters 
 {

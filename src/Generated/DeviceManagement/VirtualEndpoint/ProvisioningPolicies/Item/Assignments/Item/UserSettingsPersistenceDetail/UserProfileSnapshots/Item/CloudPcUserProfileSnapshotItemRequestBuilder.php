@@ -53,7 +53,7 @@ class CloudPcUserProfileSnapshotItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get userProfileSnapshots from deviceManagement
+     * The collection of point-in-time snapshots of user settings persistence cloud profiles for this assignment. Snapshots are created either automatically by the background service based on snapshotConfiguration, or manually triggered by an IT admin via the bulkCreateUserProfileSnapshot action.
      * @param CloudPcUserProfileSnapshotItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<CloudPcUserProfileSnapshot|null>
      * @throws Exception
@@ -100,7 +100,7 @@ class CloudPcUserProfileSnapshotItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get userProfileSnapshots from deviceManagement
+     * The collection of point-in-time snapshots of user settings persistence cloud profiles for this assignment. Snapshots are created either automatically by the background service based on snapshotConfiguration, or manually triggered by an IT admin via the bulkCreateUserProfileSnapshot action.
      * @param CloudPcUserProfileSnapshotItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

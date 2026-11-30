@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\Admin\ResourcePolicy\DeletedItems\Assig
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Get assignments from admin
+ * The deleted assignments retained for 30 days, during which they can be restored.
 */
 class ResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters 
 {

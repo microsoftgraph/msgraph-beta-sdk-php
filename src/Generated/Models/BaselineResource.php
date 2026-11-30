@@ -78,6 +78,7 @@ class BaselineResource implements AdditionalDataHolder, BackedModel, Parsable
             '@odata.type' => fn(ParseNode $n) => $o->setOdataType($n->getStringValue()),
             'properties' => fn(ParseNode $n) => $o->setProperties($n->getObjectValue([OpenComplexDictionaryType::class, 'createFromDiscriminatorValue'])),
             'resourceType' => fn(ParseNode $n) => $o->setResourceType($n->getStringValue()),
+            'resourceVersion' => fn(ParseNode $n) => $o->setResourceVersion($n->getIntegerValue()),
         ];
     }
 
@@ -118,6 +119,18 @@ class BaselineResource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the resourceVersion property value. The processing framework for this resource. A missing value or 0 identifies a DSC-based resource; 1 identifies a V2-framework resource. Set this property to 1 for resources that require the V2 framework.
+     * @return int|null
+    */
+    public function getResourceVersion(): ?int {
+        $val = $this->getBackingStore()->get('resourceVersion');
+        if (is_null($val) || is_int($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'resourceVersion'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -126,6 +139,7 @@ class BaselineResource implements AdditionalDataHolder, BackedModel, Parsable
         $writer->writeStringValue('@odata.type', $this->getOdataType());
         $writer->writeObjectValue('properties', $this->getProperties());
         $writer->writeStringValue('resourceType', $this->getResourceType());
+        $writer->writeIntegerValue('resourceVersion', $this->getResourceVersion());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -175,6 +189,14 @@ class BaselineResource implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setResourceType(?string $value): void {
         $this->getBackingStore()->set('resourceType', $value);
+    }
+
+    /**
+     * Sets the resourceVersion property value. The processing framework for this resource. A missing value or 0 identifies a DSC-based resource; 1 identifies a V2-framework resource. Set this property to 1 for resources that require the V2 framework.
+     * @param int|null $value Value to set for the resourceVersion property.
+    */
+    public function setResourceVersion(?int $value): void {
+        $this->getBackingStore()->set('resourceVersion', $value);
     }
 
 }

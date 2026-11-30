@@ -50,7 +50,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the assignments property value. The assignments property
+     * Gets the assignments property value. The assignments for this definition. Read-only. Supports $expand.
      * @return array<ResourcePolicyAssignment>|null
     */
     public function getAssignments(): ?array {
@@ -84,7 +84,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the createdDateTime property value. The createdDateTime property
+     * Gets the createdDateTime property value. The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
      * @return DateTime|null
     */
     public function getCreatedDateTime(): ?DateTime {
@@ -96,7 +96,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the deletedDateTime property value. The deletedDateTime property
+     * Gets the deletedDateTime property value. The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.
      * @return DateTime|null
     */
     public function getDeletedDateTime(): ?DateTime {
@@ -108,7 +108,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the description property value. The description property
+     * Gets the description property value. The description extracted from the Rego policy metadata. Maximum length is 1,024 characters. Read-only.
      * @return string|null
     */
     public function getDescription(): ?string {
@@ -120,7 +120,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the displayName property value. The displayName property
+     * Gets the displayName property value. The display name extracted from the Rego policy's metadata.title. Maximum length is 128 characters. Read-only.
      * @return string|null
     */
     public function getDisplayName(): ?string {
@@ -154,7 +154,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Gets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
      * @return DateTime|null
     */
     public function getLastModifiedDateTime(): ?DateTime {
@@ -178,7 +178,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the previousVersions property value. The previousVersions property
+     * Gets the previousVersions property value. The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      * @return array<ResourcePolicyDefinitionVersion>|null
     */
     public function getPreviousVersions(): ?array {
@@ -192,7 +192,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the rule property value. The rule property
+     * Gets the rule property value. The Rego policy and its computed applicability information.
      * @return ResourcePolicyRule|null
     */
     public function getRule(): ?ResourcePolicyRule {
@@ -204,7 +204,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the uniqueName property value. The uniqueName property
+     * Gets the uniqueName property value. The immutable unique name and primary key, matching the name in the Rego package. Required in a JSON create request; derived from the package name in a plain-text create request. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) and the exact names utils and input are reserved, regardless of case. Hyphens and non-ASCII characters aren't allowed.
      * @return string|null
     */
     public function getUniqueName(): ?string {
@@ -216,7 +216,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the version property value. The version property
+     * Gets the version property value. The three-part semantic version extracted from the Rego package name, such as 1.0.0 in package graph.requireapplicationname['1.0.0']. Read-only.
      * @return string|null
     */
     public function getVersion(): ?string {
@@ -250,7 +250,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the assignments property value. The assignments property
+     * Sets the assignments property value. The assignments for this definition. Read-only. Supports $expand.
      * @param array<ResourcePolicyAssignment>|null $value Value to set for the assignments property.
     */
     public function setAssignments(?array $value): void {
@@ -274,7 +274,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the createdDateTime property value. The createdDateTime property
+     * Sets the createdDateTime property value. The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
      * @param DateTime|null $value Value to set for the createdDateTime property.
     */
     public function setCreatedDateTime(?DateTime $value): void {
@@ -282,7 +282,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the deletedDateTime property value. The deletedDateTime property
+     * Sets the deletedDateTime property value. The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.
      * @param DateTime|null $value Value to set for the deletedDateTime property.
     */
     public function setDeletedDateTime(?DateTime $value): void {
@@ -290,7 +290,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the description property value. The description property
+     * Sets the description property value. The description extracted from the Rego policy metadata. Maximum length is 1,024 characters. Read-only.
      * @param string|null $value Value to set for the description property.
     */
     public function setDescription(?string $value): void {
@@ -298,7 +298,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the displayName property value. The displayName property
+     * Sets the displayName property value. The display name extracted from the Rego policy's metadata.title. Maximum length is 128 characters. Read-only.
      * @param string|null $value Value to set for the displayName property.
     */
     public function setDisplayName(?string $value): void {
@@ -306,7 +306,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Sets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
      * @param DateTime|null $value Value to set for the lastModifiedDateTime property.
     */
     public function setLastModifiedDateTime(?DateTime $value): void {
@@ -322,7 +322,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the previousVersions property value. The previousVersions property
+     * Sets the previousVersions property value. The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      * @param array<ResourcePolicyDefinitionVersion>|null $value Value to set for the previousVersions property.
     */
     public function setPreviousVersions(?array $value): void {
@@ -330,7 +330,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the rule property value. The rule property
+     * Sets the rule property value. The Rego policy and its computed applicability information.
      * @param ResourcePolicyRule|null $value Value to set for the rule property.
     */
     public function setRule(?ResourcePolicyRule $value): void {
@@ -338,7 +338,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the uniqueName property value. The uniqueName property
+     * Sets the uniqueName property value. The immutable unique name and primary key, matching the name in the Rego package. Required in a JSON create request; derived from the package name in a plain-text create request. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) and the exact names utils and input are reserved, regardless of case. Hyphens and non-ASCII characters aren't allowed.
      * @param string|null $value Value to set for the uniqueName property.
     */
     public function setUniqueName(?string $value): void {
@@ -346,7 +346,7 @@ class ResourcePolicyDefinition implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the version property value. The version property
+     * Sets the version property value. The three-part semantic version extracted from the Rego package name, such as 1.0.0 in package graph.requireapplicationname['1.0.0']. Read-only.
      * @param string|null $value Value to set for the version property.
     */
     public function setVersion(?string $value): void {

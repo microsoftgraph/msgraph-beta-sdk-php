@@ -45,7 +45,7 @@ class ResourcePolicyDefinitionVersionVersionItemRequestBuilder extends BaseReque
     }
 
     /**
-     * Get previousVersions from admin
+     * The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      * @param ResourcePolicyDefinitionVersionVersionItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ResourcePolicyDefinitionVersion|null>
      * @throws Exception
@@ -92,7 +92,7 @@ class ResourcePolicyDefinitionVersionVersionItemRequestBuilder extends BaseReque
     }
 
     /**
-     * Get previousVersions from admin
+     * The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      * @param ResourcePolicyDefinitionVersionVersionItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
