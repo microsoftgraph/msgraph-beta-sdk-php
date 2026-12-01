@@ -17,4 +17,5 @@ class AppliedConditionalAccessPolicyResult extends Enum {
     public const REPORT_ONLY_INTERRUPTED = "reportOnlyInterrupted";
     public const NOT_APPLIED_ALL_APPS_EXCLUSION = "notAppliedAllAppsExclusion";
     public const REPORT_ONLY_NOT_APPLIED_ALL_APPS_EXCLUSION = "reportOnlyNotAppliedAllAppsExclusion";
+    public const NOT_ENOUGH_INFORMATION = "notEnoughInformation";
 }

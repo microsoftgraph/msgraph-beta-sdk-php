@@ -44,6 +44,7 @@ class RecoveryJobBase extends Entity implements Parsable
             'filteringCriteria' => fn(ParseNode $n) => $o->setFilteringCriteria($n->getObjectValue([RecoveryJobFilteringCriteriaBase::class, 'createFromDiscriminatorValue'])),
             'jobCompletionDateTime' => fn(ParseNode $n) => $o->setJobCompletionDateTime($n->getDateTimeValue()),
             'jobStartDateTime' => fn(ParseNode $n) => $o->setJobStartDateTime($n->getDateTimeValue()),
+            'servicePlan' => fn(ParseNode $n) => $o->setServicePlan($n->getEnumValue(SnapshotTier::class)),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(RecoveryStatus::class)),
             'targetStateDateTime' => fn(ParseNode $n) => $o->setTargetStateDateTime($n->getDateTimeValue()),
             'totalChangedLinksCalculated' => fn(ParseNode $n) => $o->setTotalChangedLinksCalculated($n->getIntegerValue()),
@@ -85,6 +86,18 @@ class RecoveryJobBase extends Entity implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'jobStartDateTime'");
+    }
+
+    /**
+     * Gets the servicePlan property value. The servicePlan property
+     * @return SnapshotTier|null
+    */
+    public function getServicePlan(): ?SnapshotTier {
+        $val = $this->getBackingStore()->get('servicePlan');
+        if (is_null($val) || $val instanceof SnapshotTier) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'servicePlan'");
     }
 
     /**
@@ -144,6 +157,7 @@ class RecoveryJobBase extends Entity implements Parsable
         $writer->writeObjectValue('filteringCriteria', $this->getFilteringCriteria());
         $writer->writeDateTimeValue('jobCompletionDateTime', $this->getJobCompletionDateTime());
         $writer->writeDateTimeValue('jobStartDateTime', $this->getJobStartDateTime());
+        $writer->writeEnumValue('servicePlan', $this->getServicePlan());
         $writer->writeEnumValue('status', $this->getStatus());
         $writer->writeDateTimeValue('targetStateDateTime', $this->getTargetStateDateTime());
         $writer->writeIntegerValue('totalChangedLinksCalculated', $this->getTotalChangedLinksCalculated());
@@ -172,6 +186,14 @@ class RecoveryJobBase extends Entity implements Parsable
     */
     public function setJobStartDateTime(?DateTime $value): void {
         $this->getBackingStore()->set('jobStartDateTime', $value);
+    }
+
+    /**
+     * Sets the servicePlan property value. The servicePlan property
+     * @param SnapshotTier|null $value Value to set for the servicePlan property.
+    */
+    public function setServicePlan(?SnapshotTier $value): void {
+        $this->getBackingStore()->set('servicePlan', $value);
     }
 
     /**

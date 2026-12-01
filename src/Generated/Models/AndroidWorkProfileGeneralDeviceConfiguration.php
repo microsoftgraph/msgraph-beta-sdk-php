@@ -85,6 +85,7 @@ class AndroidWorkProfileGeneralDeviceConfiguration extends DeviceConfiguration i
             'securityRequireVerifyApps' => fn(ParseNode $n) => $o->setSecurityRequireVerifyApps($n->getBooleanValue()),
             'vpnAlwaysOnPackageIdentifier' => fn(ParseNode $n) => $o->setVpnAlwaysOnPackageIdentifier($n->getStringValue()),
             'vpnEnableAlwaysOnLockdownMode' => fn(ParseNode $n) => $o->setVpnEnableAlwaysOnLockdownMode($n->getBooleanValue()),
+            'workAccountSetupConfigAuthenticationType' => fn(ParseNode $n) => $o->setWorkAccountSetupConfigAuthenticationType($n->getEnumValue(AndroidWorkProfileWorkAccountSetupConfigAuthenticationType::class)),
             'workProfileAccountUse' => fn(ParseNode $n) => $o->setWorkProfileAccountUse($n->getEnumValue(AndroidWorkProfileAccountUse::class)),
             'workProfileAllowAppInstallsFromUnknownSources' => fn(ParseNode $n) => $o->setWorkProfileAllowAppInstallsFromUnknownSources($n->getBooleanValue()),
             'workProfileAllowWidgets' => fn(ParseNode $n) => $o->setWorkProfileAllowWidgets($n->getBooleanValue()),
@@ -286,6 +287,18 @@ class AndroidWorkProfileGeneralDeviceConfiguration extends DeviceConfiguration i
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'vpnEnableAlwaysOnLockdownMode'");
+    }
+
+    /**
+     * Gets the workAccountSetupConfigAuthenticationType property value. Indicates the authentication requirement for the user's Google Workspace account on an Android Work Profile device.
+     * @return AndroidWorkProfileWorkAccountSetupConfigAuthenticationType|null
+    */
+    public function getWorkAccountSetupConfigAuthenticationType(): ?AndroidWorkProfileWorkAccountSetupConfigAuthenticationType {
+        $val = $this->getBackingStore()->get('workAccountSetupConfigAuthenticationType');
+        if (is_null($val) || $val instanceof AndroidWorkProfileWorkAccountSetupConfigAuthenticationType) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'workAccountSetupConfigAuthenticationType'");
     }
 
     /**
@@ -694,6 +707,7 @@ class AndroidWorkProfileGeneralDeviceConfiguration extends DeviceConfiguration i
         $writer->writeBooleanValue('securityRequireVerifyApps', $this->getSecurityRequireVerifyApps());
         $writer->writeStringValue('vpnAlwaysOnPackageIdentifier', $this->getVpnAlwaysOnPackageIdentifier());
         $writer->writeBooleanValue('vpnEnableAlwaysOnLockdownMode', $this->getVpnEnableAlwaysOnLockdownMode());
+        $writer->writeEnumValue('workAccountSetupConfigAuthenticationType', $this->getWorkAccountSetupConfigAuthenticationType());
         $writer->writeEnumValue('workProfileAccountUse', $this->getWorkProfileAccountUse());
         $writer->writeBooleanValue('workProfileAllowAppInstallsFromUnknownSources', $this->getWorkProfileAllowAppInstallsFromUnknownSources());
         $writer->writeBooleanValue('workProfileAllowWidgets', $this->getWorkProfileAllowWidgets());
@@ -854,6 +868,14 @@ class AndroidWorkProfileGeneralDeviceConfiguration extends DeviceConfiguration i
     */
     public function setVpnEnableAlwaysOnLockdownMode(?bool $value): void {
         $this->getBackingStore()->set('vpnEnableAlwaysOnLockdownMode', $value);
+    }
+
+    /**
+     * Sets the workAccountSetupConfigAuthenticationType property value. Indicates the authentication requirement for the user's Google Workspace account on an Android Work Profile device.
+     * @param AndroidWorkProfileWorkAccountSetupConfigAuthenticationType|null $value Value to set for the workAccountSetupConfigAuthenticationType property.
+    */
+    public function setWorkAccountSetupConfigAuthenticationType(?AndroidWorkProfileWorkAccountSetupConfigAuthenticationType $value): void {
+        $this->getBackingStore()->set('workAccountSetupConfigAuthenticationType', $value);
     }
 
     /**

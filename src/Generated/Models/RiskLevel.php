@@ -11,4 +11,5 @@ class RiskLevel extends Enum {
     public const HIDDEN = "hidden";
     public const NONE = "none";
     public const UNKNOWN_FUTURE_VALUE = "unknownFutureValue";
+    public const NOT_EVALUATED = "notEvaluated";
 }

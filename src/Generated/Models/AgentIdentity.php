@@ -28,7 +28,7 @@ class AgentIdentity extends ServicePrincipal implements Parsable
     }
 
     /**
-     * Gets the agentIdentityBlueprintId property value. The appId of the agent identity blueprint that defines the configuration for this agent identity.
+     * Gets the agentIdentityBlueprintId property value. The appId of the agent identity blueprint that defines the configuration for this agent identity. For a CIMD-backed identity, this value is derived from the CIMD URL; creating the identity doesn't create a separate agent identity blueprint object.
      * @return string|null
     */
     public function getAgentIdentityBlueprintId(): ?string {
@@ -37,6 +37,18 @@ class AgentIdentity extends ServicePrincipal implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'agentIdentityBlueprintId'");
+    }
+
+    /**
+     * Gets the clientIdMetadataDocumentUrl property value. The canonical HTTPS URL of the client ID metadata document (CIMD) that identifies this agent identity. Set when creating a CIMD-backed agent identity; can't be changed afterward. The URL must be absolute, include a host and a path with no . or .. segments, and contain no user information, query, or fragment. An explicit port is allowed and preserved; URLs that differ only by an explicit port are distinct. Microsoft Entra ID validates and canonicalizes the URL but doesn't retrieve the document. Supports $filter (eq) with $count=true and the ConsistencyLevel header set to eventual.
+     * @return string|null
+    */
+    public function getClientIdMetadataDocumentUrl(): ?string {
+        $val = $this->getBackingStore()->get('clientIdMetadataDocumentUrl');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'clientIdMetadataDocumentUrl'");
     }
 
     /**
@@ -71,10 +83,13 @@ class AgentIdentity extends ServicePrincipal implements Parsable
         $o = $this;
         return array_merge(parent::getFieldDeserializers(), [
             'agentIdentityBlueprintId' => fn(ParseNode $n) => $o->setAgentIdentityBlueprintId($n->getStringValue()),
+            'clientIdMetadataDocumentUrl' => fn(ParseNode $n) => $o->setClientIdMetadataDocumentUrl($n->getStringValue()),
             'communicationConfiguration' => fn(ParseNode $n) => $o->setCommunicationConfiguration($n->getObjectValue([AgentCommunicationConfiguration::class, 'createFromDiscriminatorValue'])),
             'createdDateTime' => fn(ParseNode $n) => $o->setCreatedDateTime($n->getDateTimeValue()),
+            'hasClientIdMetadataDocument' => fn(ParseNode $n) => $o->setHasClientIdMetadataDocument($n->getBooleanValue()),
             'inheritedAppRoleAssignments' => fn(ParseNode $n) => $o->setInheritedAppRoleAssignments($n->getCollectionOfObjectValues([AppRoleAssignment::class, 'createFromDiscriminatorValue'])),
             'inheritedOauth2PermissionGrants' => fn(ParseNode $n) => $o->setInheritedOauth2PermissionGrants($n->getCollectionOfObjectValues([OAuth2PermissionGrant::class, 'createFromDiscriminatorValue'])),
+            'instanceMode' => fn(ParseNode $n) => $o->setInstanceMode($n->getEnumValue(InstanceMode::class)),
             'lifecyclePolicyComplianceState' => fn(ParseNode $n) => $o->setLifecyclePolicyComplianceState($n->getEnumValue(LifecyclePolicyComplianceState::class)),
             'lifecyclePolicyComplianceStateLastModifiedDateTime' => fn(ParseNode $n) => $o->setLifecyclePolicyComplianceStateLastModifiedDateTime($n->getDateTimeValue()),
             'lifecyclePolicyComplianceStateReason' => fn(ParseNode $n) => $o->setLifecyclePolicyComplianceStateReason($n->getStringValue()),
@@ -89,6 +104,18 @@ class AgentIdentity extends ServicePrincipal implements Parsable
             },
             'sponsors' => fn(ParseNode $n) => $o->setSponsors($n->getCollectionOfObjectValues([DirectoryObject::class, 'createFromDiscriminatorValue'])),
         ]);
+    }
+
+    /**
+     * Gets the hasClientIdMetadataDocument property value. true if this agent identity is backed by a client ID metadata document (CIMD); otherwise, false. Read-only. Not nullable. If the service returns null, Microsoft Graph returns false. Supports $filter (eq) with $count=true and the ConsistencyLevel header set to eventual.
+     * @return bool|null
+    */
+    public function getHasClientIdMetadataDocument(): ?bool {
+        $val = $this->getBackingStore()->get('hasClientIdMetadataDocument');
+        if (is_null($val) || is_bool($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'hasClientIdMetadataDocument'");
     }
 
     /**
@@ -120,7 +147,19 @@ class AgentIdentity extends ServicePrincipal implements Parsable
     }
 
     /**
-     * Gets the lifecyclePolicyComplianceState property value. The lifecyclePolicyComplianceState property
+     * Gets the instanceMode property value. The instanceMode property
+     * @return InstanceMode|null
+    */
+    public function getInstanceMode(): ?InstanceMode {
+        $val = $this->getBackingStore()->get('instanceMode');
+        if (is_null($val) || $val instanceof InstanceMode) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'instanceMode'");
+    }
+
+    /**
+     * Gets the lifecyclePolicyComplianceState property value. The current lifecycle policy compliance state of the agent identity. Read-only. Returned only on $select.
      * @return LifecyclePolicyComplianceState|null
     */
     public function getLifecyclePolicyComplianceState(): ?LifecyclePolicyComplianceState {
@@ -132,7 +171,7 @@ class AgentIdentity extends ServicePrincipal implements Parsable
     }
 
     /**
-     * Gets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The lifecyclePolicyComplianceStateLastModifiedDateTime property
+     * Gets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The date and time when the lifecycle policy compliance state was last updated. Read-only. Returned only on $select.
      * @return DateTime|null
     */
     public function getLifecyclePolicyComplianceStateLastModifiedDateTime(): ?DateTime {
@@ -144,7 +183,7 @@ class AgentIdentity extends ServicePrincipal implements Parsable
     }
 
     /**
-     * Gets the lifecyclePolicyComplianceStateReason property value. The lifecyclePolicyComplianceStateReason property
+     * Gets the lifecyclePolicyComplianceStateReason property value. The reason for the current lifecycle policy compliance state. Read-only. Returned only on $select.
      * @return string|null
     */
     public function getLifecyclePolicyComplianceStateReason(): ?string {
@@ -156,7 +195,7 @@ class AgentIdentity extends ServicePrincipal implements Parsable
     }
 
     /**
-     * Gets the lifecyclePolicyNonComplianceDisablementDateTime property value. The lifecyclePolicyNonComplianceDisablementDateTime property
+     * Gets the lifecyclePolicyNonComplianceDisablementDateTime property value. The date and time when the agent identity was disabled because it was noncompliant with a lifecycle policy. Nullable. Read-only. Returned only on $select.
      * @return DateTime|null
     */
     public function getLifecyclePolicyNonComplianceDisablementDateTime(): ?DateTime {
@@ -202,10 +241,12 @@ class AgentIdentity extends ServicePrincipal implements Parsable
     public function serialize(SerializationWriter $writer): void {
         parent::serialize($writer);
         $writer->writeStringValue('agentIdentityBlueprintId', $this->getAgentIdentityBlueprintId());
+        $writer->writeStringValue('clientIdMetadataDocumentUrl', $this->getClientIdMetadataDocumentUrl());
         $writer->writeObjectValue('communicationConfiguration', $this->getCommunicationConfiguration());
         $writer->writeDateTimeValue('createdDateTime', $this->getCreatedDateTime());
         $writer->writeCollectionOfObjectValues('inheritedAppRoleAssignments', $this->getInheritedAppRoleAssignments());
         $writer->writeCollectionOfObjectValues('inheritedOauth2PermissionGrants', $this->getInheritedOauth2PermissionGrants());
+        $writer->writeEnumValue('instanceMode', $this->getInstanceMode());
         $writer->writeEnumValue('lifecyclePolicyComplianceState', $this->getLifecyclePolicyComplianceState());
         $writer->writeDateTimeValue('lifecyclePolicyComplianceStateLastModifiedDateTime', $this->getLifecyclePolicyComplianceStateLastModifiedDateTime());
         $writer->writeStringValue('lifecyclePolicyComplianceStateReason', $this->getLifecyclePolicyComplianceStateReason());
@@ -214,11 +255,19 @@ class AgentIdentity extends ServicePrincipal implements Parsable
     }
 
     /**
-     * Sets the agentIdentityBlueprintId property value. The appId of the agent identity blueprint that defines the configuration for this agent identity.
+     * Sets the agentIdentityBlueprintId property value. The appId of the agent identity blueprint that defines the configuration for this agent identity. For a CIMD-backed identity, this value is derived from the CIMD URL; creating the identity doesn't create a separate agent identity blueprint object.
      * @param string|null $value Value to set for the agentIdentityBlueprintId property.
     */
     public function setAgentIdentityBlueprintId(?string $value): void {
         $this->getBackingStore()->set('agentIdentityBlueprintId', $value);
+    }
+
+    /**
+     * Sets the clientIdMetadataDocumentUrl property value. The canonical HTTPS URL of the client ID metadata document (CIMD) that identifies this agent identity. Set when creating a CIMD-backed agent identity; can't be changed afterward. The URL must be absolute, include a host and a path with no . or .. segments, and contain no user information, query, or fragment. An explicit port is allowed and preserved; URLs that differ only by an explicit port are distinct. Microsoft Entra ID validates and canonicalizes the URL but doesn't retrieve the document. Supports $filter (eq) with $count=true and the ConsistencyLevel header set to eventual.
+     * @param string|null $value Value to set for the clientIdMetadataDocumentUrl property.
+    */
+    public function setClientIdMetadataDocumentUrl(?string $value): void {
+        $this->getBackingStore()->set('clientIdMetadataDocumentUrl', $value);
     }
 
     /**
@@ -238,6 +287,14 @@ class AgentIdentity extends ServicePrincipal implements Parsable
     }
 
     /**
+     * Sets the hasClientIdMetadataDocument property value. true if this agent identity is backed by a client ID metadata document (CIMD); otherwise, false. Read-only. Not nullable. If the service returns null, Microsoft Graph returns false. Supports $filter (eq) with $count=true and the ConsistencyLevel header set to eventual.
+     * @param bool|null $value Value to set for the hasClientIdMetadataDocument property.
+    */
+    public function setHasClientIdMetadataDocument(?bool $value): void {
+        $this->getBackingStore()->set('hasClientIdMetadataDocument', $value);
+    }
+
+    /**
      * Sets the inheritedAppRoleAssignments property value. Application role assignments that this agent identity inherits from its parent Agent Identity Blueprint service principal. Read-only. Nullable.
      * @param array<AppRoleAssignment>|null $value Value to set for the inheritedAppRoleAssignments property.
     */
@@ -254,7 +311,15 @@ class AgentIdentity extends ServicePrincipal implements Parsable
     }
 
     /**
-     * Sets the lifecyclePolicyComplianceState property value. The lifecyclePolicyComplianceState property
+     * Sets the instanceMode property value. The instanceMode property
+     * @param InstanceMode|null $value Value to set for the instanceMode property.
+    */
+    public function setInstanceMode(?InstanceMode $value): void {
+        $this->getBackingStore()->set('instanceMode', $value);
+    }
+
+    /**
+     * Sets the lifecyclePolicyComplianceState property value. The current lifecycle policy compliance state of the agent identity. Read-only. Returned only on $select.
      * @param LifecyclePolicyComplianceState|null $value Value to set for the lifecyclePolicyComplianceState property.
     */
     public function setLifecyclePolicyComplianceState(?LifecyclePolicyComplianceState $value): void {
@@ -262,7 +327,7 @@ class AgentIdentity extends ServicePrincipal implements Parsable
     }
 
     /**
-     * Sets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The lifecyclePolicyComplianceStateLastModifiedDateTime property
+     * Sets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The date and time when the lifecycle policy compliance state was last updated. Read-only. Returned only on $select.
      * @param DateTime|null $value Value to set for the lifecyclePolicyComplianceStateLastModifiedDateTime property.
     */
     public function setLifecyclePolicyComplianceStateLastModifiedDateTime(?DateTime $value): void {
@@ -270,7 +335,7 @@ class AgentIdentity extends ServicePrincipal implements Parsable
     }
 
     /**
-     * Sets the lifecyclePolicyComplianceStateReason property value. The lifecyclePolicyComplianceStateReason property
+     * Sets the lifecyclePolicyComplianceStateReason property value. The reason for the current lifecycle policy compliance state. Read-only. Returned only on $select.
      * @param string|null $value Value to set for the lifecyclePolicyComplianceStateReason property.
     */
     public function setLifecyclePolicyComplianceStateReason(?string $value): void {
@@ -278,7 +343,7 @@ class AgentIdentity extends ServicePrincipal implements Parsable
     }
 
     /**
-     * Sets the lifecyclePolicyNonComplianceDisablementDateTime property value. The lifecyclePolicyNonComplianceDisablementDateTime property
+     * Sets the lifecyclePolicyNonComplianceDisablementDateTime property value. The date and time when the agent identity was disabled because it was noncompliant with a lifecycle policy. Nullable. Read-only. Returned only on $select.
      * @param DateTime|null $value Value to set for the lifecyclePolicyNonComplianceDisablementDateTime property.
     */
     public function setLifecyclePolicyNonComplianceDisablementDateTime(?DateTime $value): void {

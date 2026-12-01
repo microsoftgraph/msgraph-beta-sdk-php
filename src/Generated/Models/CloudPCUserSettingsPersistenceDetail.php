@@ -27,7 +27,7 @@ class CloudPCUserSettingsPersistenceDetail extends Entity implements Parsable
     }
 
     /**
-     * Gets the autoCleanupDetail property value. The autoCleanupDetail property
+     * Gets the autoCleanupDetail property value. The specific settings which enables auto cleanup inactive detached profiles for user settings persistence. The default value is null
      * @return CloudPCUserSettingsPersistenceAutoCleanupDetail|null
     */
     public function getAutoCleanupDetail(): ?CloudPCUserSettingsPersistenceAutoCleanupDetail {
@@ -66,7 +66,7 @@ class CloudPCUserSettingsPersistenceDetail extends Entity implements Parsable
     }
 
     /**
-     * Gets the snapshotConfiguration property value. The snapshotConfiguration property
+     * Gets the snapshotConfiguration property value. The specific settings for automatic snapshots of user settings persistence profiles. The default value is null.
      * @return CloudPcUserSettingsPersistenceSnapshotConfiguration|null
     */
     public function getSnapshotConfiguration(): ?CloudPcUserSettingsPersistenceSnapshotConfiguration {
@@ -78,7 +78,7 @@ class CloudPCUserSettingsPersistenceDetail extends Entity implements Parsable
     }
 
     /**
-     * Gets the storageConfiguration property value. The storageConfiguration property
+     * Gets the storageConfiguration property value. Configures the storage behavior for persisted user settings. When storageSizingType is fixed, allocatedStorageSizeCategory determines the hard storage cap. When dynamic, allocatedStorageSizeCategory represents the maximum the profile can grow to based on usage. Only applicable for sharedByEntraGroup provisioning policies.
      * @return CloudPcStorageConfiguration|null
     */
     public function getStorageConfiguration(): ?CloudPcStorageConfiguration {
@@ -90,7 +90,7 @@ class CloudPCUserSettingsPersistenceDetail extends Entity implements Parsable
     }
 
     /**
-     * Gets the userProfileSnapshots property value. The userProfileSnapshots property
+     * Gets the userProfileSnapshots property value. The collection of point-in-time snapshots of user settings persistence cloud profiles for this assignment. Snapshots are created either automatically by the background service based on snapshotConfiguration, or manually triggered by an IT admin via the bulkCreateUserProfileSnapshot action.
      * @return array<CloudPcUserProfileSnapshot>|null
     */
     public function getUserProfileSnapshots(): ?array {
@@ -117,7 +117,7 @@ class CloudPCUserSettingsPersistenceDetail extends Entity implements Parsable
     }
 
     /**
-     * Sets the autoCleanupDetail property value. The autoCleanupDetail property
+     * Sets the autoCleanupDetail property value. The specific settings which enables auto cleanup inactive detached profiles for user settings persistence. The default value is null
      * @param CloudPCUserSettingsPersistenceAutoCleanupDetail|null $value Value to set for the autoCleanupDetail property.
     */
     public function setAutoCleanupDetail(?CloudPCUserSettingsPersistenceAutoCleanupDetail $value): void {
@@ -133,7 +133,7 @@ class CloudPCUserSettingsPersistenceDetail extends Entity implements Parsable
     }
 
     /**
-     * Sets the snapshotConfiguration property value. The snapshotConfiguration property
+     * Sets the snapshotConfiguration property value. The specific settings for automatic snapshots of user settings persistence profiles. The default value is null.
      * @param CloudPcUserSettingsPersistenceSnapshotConfiguration|null $value Value to set for the snapshotConfiguration property.
     */
     public function setSnapshotConfiguration(?CloudPcUserSettingsPersistenceSnapshotConfiguration $value): void {
@@ -141,7 +141,7 @@ class CloudPCUserSettingsPersistenceDetail extends Entity implements Parsable
     }
 
     /**
-     * Sets the storageConfiguration property value. The storageConfiguration property
+     * Sets the storageConfiguration property value. Configures the storage behavior for persisted user settings. When storageSizingType is fixed, allocatedStorageSizeCategory determines the hard storage cap. When dynamic, allocatedStorageSizeCategory represents the maximum the profile can grow to based on usage. Only applicable for sharedByEntraGroup provisioning policies.
      * @param CloudPcStorageConfiguration|null $value Value to set for the storageConfiguration property.
     */
     public function setStorageConfiguration(?CloudPcStorageConfiguration $value): void {
@@ -149,7 +149,7 @@ class CloudPCUserSettingsPersistenceDetail extends Entity implements Parsable
     }
 
     /**
-     * Sets the userProfileSnapshots property value. The userProfileSnapshots property
+     * Sets the userProfileSnapshots property value. The collection of point-in-time snapshots of user settings persistence cloud profiles for this assignment. Snapshots are created either automatically by the background service based on snapshotConfiguration, or manually triggered by an IT admin via the bulkCreateUserProfileSnapshot action.
      * @param array<CloudPcUserProfileSnapshot>|null $value Value to set for the userProfileSnapshots property.
     */
     public function setUserProfileSnapshots(?array $value): void {

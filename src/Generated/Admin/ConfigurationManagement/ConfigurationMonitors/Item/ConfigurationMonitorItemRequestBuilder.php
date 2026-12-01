@@ -5,6 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\Admin\ConfigurationManagement\Configura
 use Exception;
 use Http\Promise\Promise;
 use Microsoft\Graph\Beta\Generated\Admin\ConfigurationManagement\ConfigurationMonitors\Item\Baseline\BaselineRequestBuilder;
+use Microsoft\Graph\Beta\Generated\Admin\ConfigurationManagement\ConfigurationMonitors\Item\Template\TemplateRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Models\ConfigurationMonitor;
 use Microsoft\Graph\Beta\Generated\Models\ODataErrors\ODataError;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
@@ -22,6 +23,13 @@ class ConfigurationMonitorItemRequestBuilder extends BaseRequestBuilder
     */
     public function baseline(): BaselineRequestBuilder {
         return new BaselineRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to manage the template property of the microsoft.graph.configurationMonitor entity.
+    */
+    public function template(): TemplateRequestBuilder {
+        return new TemplateRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

@@ -192,6 +192,7 @@ class Calendar extends Entity implements Parsable
             'multiValueExtendedProperties' => fn(ParseNode $n) => $o->setMultiValueExtendedProperties($n->getCollectionOfObjectValues([MultiValueLegacyExtendedProperty::class, 'createFromDiscriminatorValue'])),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'owner' => fn(ParseNode $n) => $o->setOwner($n->getObjectValue([EmailAddress::class, 'createFromDiscriminatorValue'])),
+            'sharingLevel' => fn(ParseNode $n) => $o->setSharingLevel($n->getEnumValue(SharingLevelOfDetails::class)),
             'singleValueExtendedProperties' => fn(ParseNode $n) => $o->setSingleValueExtendedProperties($n->getCollectionOfObjectValues([SingleValueLegacyExtendedProperty::class, 'createFromDiscriminatorValue'])),
         ]);
     }
@@ -307,6 +308,18 @@ class Calendar extends Entity implements Parsable
     }
 
     /**
+     * Gets the sharingLevel property value. The effective level of calendar event information visible to the current share recipient. This value doesn't indicate edit or delegate rights. The canViewPrivateItems property controls visibility of private event details separately. Read-only.
+     * @return SharingLevelOfDetails|null
+    */
+    public function getSharingLevel(): ?SharingLevelOfDetails {
+        $val = $this->getBackingStore()->get('sharingLevel');
+        if (is_null($val) || $val instanceof SharingLevelOfDetails) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'sharingLevel'");
+    }
+
+    /**
      * Gets the singleValueExtendedProperties property value. The collection of single-value extended properties defined for the calendar. Read-only. Nullable.
      * @return array<SingleValueLegacyExtendedProperty>|null
     */
@@ -346,6 +359,7 @@ class Calendar extends Entity implements Parsable
         $writer->writeCollectionOfObjectValues('multiValueExtendedProperties', $this->getMultiValueExtendedProperties());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeObjectValue('owner', $this->getOwner());
+        $writer->writeEnumValue('sharingLevel', $this->getSharingLevel());
         $writer->writeCollectionOfObjectValues('singleValueExtendedProperties', $this->getSingleValueExtendedProperties());
     }
 
@@ -507,6 +521,14 @@ class Calendar extends Entity implements Parsable
     */
     public function setOwner(?EmailAddress $value): void {
         $this->getBackingStore()->set('owner', $value);
+    }
+
+    /**
+     * Sets the sharingLevel property value. The effective level of calendar event information visible to the current share recipient. This value doesn't indicate edit or delegate rights. The canViewPrivateItems property controls visibility of private event details separately. Read-only.
+     * @param SharingLevelOfDetails|null $value Value to set for the sharingLevel property.
+    */
+    public function setSharingLevel(?SharingLevelOfDetails $value): void {
+        $this->getBackingStore()->set('sharingLevel', $value);
     }
 
     /**

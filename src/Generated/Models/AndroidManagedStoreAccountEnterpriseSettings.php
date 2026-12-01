@@ -103,6 +103,7 @@ class AndroidManagedStoreAccountEnterpriseSettings extends Entity implements Par
             'companyCodes' => fn(ParseNode $n) => $o->setCompanyCodes($n->getCollectionOfObjectValues([AndroidEnrollmentCompanyCode::class, 'createFromDiscriminatorValue'])),
             'deviceOwnerManagementEnabled' => fn(ParseNode $n) => $o->setDeviceOwnerManagementEnabled($n->getBooleanValue()),
             'enrollmentTarget' => fn(ParseNode $n) => $o->setEnrollmentTarget($n->getEnumValue(AndroidManagedStoreAccountEnrollmentTarget::class)),
+            'googleEnterpriseId' => fn(ParseNode $n) => $o->setGoogleEnterpriseId($n->getStringValue()),
             'lastAppSyncDateTime' => fn(ParseNode $n) => $o->setLastAppSyncDateTime($n->getDateTimeValue()),
             'lastAppSyncStatus' => fn(ParseNode $n) => $o->setLastAppSyncStatus($n->getEnumValue(AndroidManagedStoreAccountAppSyncStatus::class)),
             'lastModifiedDateTime' => fn(ParseNode $n) => $o->setLastModifiedDateTime($n->getDateTimeValue()),
@@ -126,6 +127,18 @@ class AndroidManagedStoreAccountEnterpriseSettings extends Entity implements Par
                 $this->setTargetGroupIds($val);
             },
         ]);
+    }
+
+    /**
+     * Gets the googleEnterpriseId property value. The Google enterprise identifier associated with the tenant's Managed Google Play binding. Read-only.
+     * @return string|null
+    */
+    public function getGoogleEnterpriseId(): ?string {
+        $val = $this->getBackingStore()->get('googleEnterpriseId');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'googleEnterpriseId'");
     }
 
     /**
@@ -287,6 +300,14 @@ class AndroidManagedStoreAccountEnterpriseSettings extends Entity implements Par
     */
     public function setEnrollmentTarget(?AndroidManagedStoreAccountEnrollmentTarget $value): void {
         $this->getBackingStore()->set('enrollmentTarget', $value);
+    }
+
+    /**
+     * Sets the googleEnterpriseId property value. The Google enterprise identifier associated with the tenant's Managed Google Play binding. Read-only.
+     * @param string|null $value Value to set for the googleEnterpriseId property.
+    */
+    public function setGoogleEnterpriseId(?string $value): void {
+        $this->getBackingStore()->set('googleEnterpriseId', $value);
     }
 
     /**

@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\Admin\ResourcePolicy\Configuration;
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Get configuration from admin
+ * Read the tenant-wide resourcePolicyConfiguration singleton.
 */
 class ConfigurationRequestBuilderGetQueryParameters 
 {

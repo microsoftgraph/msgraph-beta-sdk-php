@@ -101,7 +101,7 @@ class ResourcePolicyRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get resourcePolicy from admin
+     * The resource policy definitions, assignments, configuration, and evaluation functionality.
      * @param ResourcePolicyRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ResourcePolicyRoot|null>
      * @throws Exception
@@ -148,7 +148,7 @@ class ResourcePolicyRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get resourcePolicy from admin
+     * The resource policy definitions, assignments, configuration, and evaluation functionality.
      * @param ResourcePolicyRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

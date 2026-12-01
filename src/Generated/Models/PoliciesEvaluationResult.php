@@ -69,7 +69,7 @@ class PoliciesEvaluationResult implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the details property value. The details property
+     * Gets the details property value. The per-policy evaluation results. Entries with errorDetails can be returned even when detailed successful results weren't requested. Read-only.
      * @return array<PoliciesEvaluationDetail>|null
     */
     public function getDetails(): ?array {
@@ -112,7 +112,7 @@ class PoliciesEvaluationResult implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the isBlocked property value. The isBlocked property
+     * Gets the isBlocked property value. Indicates whether the resource policy service would block the simulated request. Evaluation actions don't perform the simulated request. Read-only.
      * @return bool|null
     */
     public function getIsBlocked(): ?bool {
@@ -124,7 +124,7 @@ class PoliciesEvaluationResult implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the message property value. The message property
+     * Gets the message property value. A human-readable evaluation outcome or reason evaluation was skipped. A noncompliance message names at most four policy assignments and can append 'and others'. Read-only.
      * @return string|null
     */
     public function getMessage(): ?string {
@@ -148,7 +148,7 @@ class PoliciesEvaluationResult implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the resourceUri property value. The resourceUri property
+     * Gets the resourceUri property value. The URI of the request or resource that was evaluated. Read-only.
      * @return string|null
     */
     public function getResourceUri(): ?string {
@@ -195,7 +195,7 @@ class PoliciesEvaluationResult implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the details property value. The details property
+     * Sets the details property value. The per-policy evaluation results. Entries with errorDetails can be returned even when detailed successful results weren't requested. Read-only.
      * @param array<PoliciesEvaluationDetail>|null $value Value to set for the details property.
     */
     public function setDetails(?array $value): void {
@@ -211,7 +211,7 @@ class PoliciesEvaluationResult implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the isBlocked property value. The isBlocked property
+     * Sets the isBlocked property value. Indicates whether the resource policy service would block the simulated request. Evaluation actions don't perform the simulated request. Read-only.
      * @param bool|null $value Value to set for the isBlocked property.
     */
     public function setIsBlocked(?bool $value): void {
@@ -219,7 +219,7 @@ class PoliciesEvaluationResult implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the message property value. The message property
+     * Sets the message property value. A human-readable evaluation outcome or reason evaluation was skipped. A noncompliance message names at most four policy assignments and can append 'and others'. Read-only.
      * @param string|null $value Value to set for the message property.
     */
     public function setMessage(?string $value): void {
@@ -235,7 +235,7 @@ class PoliciesEvaluationResult implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the resourceUri property value. The resourceUri property
+     * Sets the resourceUri property value. The URI of the request or resource that was evaluated. Read-only.
      * @param string|null $value Value to set for the resourceUri property.
     */
     public function setResourceUri(?string $value): void {

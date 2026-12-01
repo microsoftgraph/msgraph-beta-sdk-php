@@ -51,7 +51,7 @@ class AgentIdentityBlueprintPrincipal extends ServicePrincipal implements Parsab
     }
 
     /**
-     * Gets the lifecyclePolicyComplianceState property value. The lifecyclePolicyComplianceState property
+     * Gets the lifecyclePolicyComplianceState property value. The current lifecycle policy compliance state of the agent identity blueprint principal. Read-only. Returned only on $select.
      * @return LifecyclePolicyComplianceState|null
     */
     public function getLifecyclePolicyComplianceState(): ?LifecyclePolicyComplianceState {
@@ -63,7 +63,7 @@ class AgentIdentityBlueprintPrincipal extends ServicePrincipal implements Parsab
     }
 
     /**
-     * Gets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The lifecyclePolicyComplianceStateLastModifiedDateTime property
+     * Gets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The date and time when the lifecycle policy compliance state was last updated. Read-only. Returned only on $select.
      * @return DateTime|null
     */
     public function getLifecyclePolicyComplianceStateLastModifiedDateTime(): ?DateTime {
@@ -75,7 +75,7 @@ class AgentIdentityBlueprintPrincipal extends ServicePrincipal implements Parsab
     }
 
     /**
-     * Gets the lifecyclePolicyComplianceStateReason property value. The lifecyclePolicyComplianceStateReason property
+     * Gets the lifecyclePolicyComplianceStateReason property value. The reason for the current lifecycle policy compliance state. Read-only. Returned only on $select.
      * @return string|null
     */
     public function getLifecyclePolicyComplianceStateReason(): ?string {
@@ -87,7 +87,7 @@ class AgentIdentityBlueprintPrincipal extends ServicePrincipal implements Parsab
     }
 
     /**
-     * Gets the lifecyclePolicyNonComplianceDisablementDateTime property value. The lifecyclePolicyNonComplianceDisablementDateTime property
+     * Gets the lifecyclePolicyNonComplianceDisablementDateTime property value. The date and time when the agent identity blueprint principal was disabled because it was noncompliant with a lifecycle policy. Nullable. Read-only. Returned only on $select.
      * @return DateTime|null
     */
     public function getLifecyclePolicyNonComplianceDisablementDateTime(): ?DateTime {
@@ -140,7 +140,7 @@ class AgentIdentityBlueprintPrincipal extends ServicePrincipal implements Parsab
     }
 
     /**
-     * Sets the lifecyclePolicyComplianceState property value. The lifecyclePolicyComplianceState property
+     * Sets the lifecyclePolicyComplianceState property value. The current lifecycle policy compliance state of the agent identity blueprint principal. Read-only. Returned only on $select.
      * @param LifecyclePolicyComplianceState|null $value Value to set for the lifecyclePolicyComplianceState property.
     */
     public function setLifecyclePolicyComplianceState(?LifecyclePolicyComplianceState $value): void {
@@ -148,7 +148,7 @@ class AgentIdentityBlueprintPrincipal extends ServicePrincipal implements Parsab
     }
 
     /**
-     * Sets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The lifecyclePolicyComplianceStateLastModifiedDateTime property
+     * Sets the lifecyclePolicyComplianceStateLastModifiedDateTime property value. The date and time when the lifecycle policy compliance state was last updated. Read-only. Returned only on $select.
      * @param DateTime|null $value Value to set for the lifecyclePolicyComplianceStateLastModifiedDateTime property.
     */
     public function setLifecyclePolicyComplianceStateLastModifiedDateTime(?DateTime $value): void {
@@ -156,7 +156,7 @@ class AgentIdentityBlueprintPrincipal extends ServicePrincipal implements Parsab
     }
 
     /**
-     * Sets the lifecyclePolicyComplianceStateReason property value. The lifecyclePolicyComplianceStateReason property
+     * Sets the lifecyclePolicyComplianceStateReason property value. The reason for the current lifecycle policy compliance state. Read-only. Returned only on $select.
      * @param string|null $value Value to set for the lifecyclePolicyComplianceStateReason property.
     */
     public function setLifecyclePolicyComplianceStateReason(?string $value): void {
@@ -164,7 +164,7 @@ class AgentIdentityBlueprintPrincipal extends ServicePrincipal implements Parsab
     }
 
     /**
-     * Sets the lifecyclePolicyNonComplianceDisablementDateTime property value. The lifecyclePolicyNonComplianceDisablementDateTime property
+     * Sets the lifecyclePolicyNonComplianceDisablementDateTime property value. The date and time when the agent identity blueprint principal was disabled because it was noncompliant with a lifecycle policy. Nullable. Read-only. Returned only on $select.
      * @param DateTime|null $value Value to set for the lifecyclePolicyNonComplianceDisablementDateTime property.
     */
     public function setLifecyclePolicyNonComplianceDisablementDateTime(?DateTime $value): void {

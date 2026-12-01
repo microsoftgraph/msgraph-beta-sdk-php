@@ -52,10 +52,11 @@ class UserProfileSnapshotsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get userProfileSnapshots from deviceManagement
+     * List all snapshots for a cloudPCUserSettingsPersistenceDetail resource through the userProfileSnapshots navigation property.
      * @param UserProfileSnapshotsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<CloudPcUserProfileSnapshotCollectionResponse|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-list-userprofilesnapshots?view=graph-rest-beta Find more info here
     */
     public function get(?UserProfileSnapshotsRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
@@ -81,7 +82,7 @@ class UserProfileSnapshotsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get userProfileSnapshots from deviceManagement
+     * List all snapshots for a cloudPCUserSettingsPersistenceDetail resource through the userProfileSnapshots navigation property.
      * @param UserProfileSnapshotsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

@@ -76,7 +76,7 @@ class RepliesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * List all the replies to a message in a channel of a team. This method lists only the replies of the specified message, if any. To get the message itself, call get channel message.
+     * List all the replies to a message in a channel of a team or in a chat. This method lists only the replies of the specified message, if any. To get the message itself, call Get chatMessage.
      * @param RepliesRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ChatMessageCollectionResponse|null>
      * @throws Exception
@@ -91,7 +91,7 @@ class RepliesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Send a new reply to a chatMessage in a specified channel.
+     * Send a new reply to a chatMessage in a specified channel or chat.
      * @param ChatMessage $body The request body
      * @param RepliesRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ChatMessage|null>
@@ -107,7 +107,7 @@ class RepliesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * List all the replies to a message in a channel of a team. This method lists only the replies of the specified message, if any. To get the message itself, call get channel message.
+     * List all the replies to a message in a channel of a team or in a chat. This method lists only the replies of the specified message, if any. To get the message itself, call Get chatMessage.
      * @param RepliesRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
@@ -128,7 +128,7 @@ class RepliesRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Send a new reply to a chatMessage in a specified channel.
+     * Send a new reply to a chatMessage in a specified channel or chat.
      * @param ChatMessage $body The request body
      * @param RepliesRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

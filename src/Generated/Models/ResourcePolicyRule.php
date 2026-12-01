@@ -48,7 +48,7 @@ class ResourcePolicyRule implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the appliesTo property value. The appliesTo property
+     * Gets the appliesTo property value. The resource or action and operations that the policy applies to, extracted from the Rego policy's metadata.selector. Read-only.
      * @return PolicyAppliesTo|null
     */
     public function getAppliesTo(): ?PolicyAppliesTo {
@@ -93,7 +93,7 @@ class ResourcePolicyRule implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the policy property value. The policy property
+     * Gets the policy property value. The Rego policy, represented as a JSON-escaped string in JSON requests and responses. Its package name supplies the definition's unique name and version.
      * @return string|null
     */
     public function getPolicy(): ?string {
@@ -123,7 +123,7 @@ class ResourcePolicyRule implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the appliesTo property value. The appliesTo property
+     * Sets the appliesTo property value. The resource or action and operations that the policy applies to, extracted from the Rego policy's metadata.selector. Read-only.
      * @param PolicyAppliesTo|null $value Value to set for the appliesTo property.
     */
     public function setAppliesTo(?PolicyAppliesTo $value): void {
@@ -147,7 +147,7 @@ class ResourcePolicyRule implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the policy property value. The policy property
+     * Sets the policy property value. The Rego policy, represented as a JSON-escaped string in JSON requests and responses. Its package name supplies the definition's unique name and version.
      * @param string|null $value Value to set for the policy property.
     */
     public function setPolicy(?string $value): void {

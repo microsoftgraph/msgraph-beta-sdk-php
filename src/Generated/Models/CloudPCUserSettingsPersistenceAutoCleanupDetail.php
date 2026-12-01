@@ -48,7 +48,7 @@ class CloudPCUserSettingsPersistenceAutoCleanupDetail implements AdditionalDataH
     }
 
     /**
-     * Gets the autoCleanupMode property value. The autoCleanupMode property
+     * Gets the autoCleanupMode property value. Specifies the cleanup mode for detached cloud profiles. This property is a flags enum that supports bitwise combination. Possible values are: none (no automatic cleanup), scheduled (cleanup inactive profiles on a regular schedule), onQuotaExceeded (cleanup only when storage quota is exceeded), unknownFutureValue. The default value is none.
      * @return CloudPcAutoCleanupMode|null
     */
     public function getAutoCleanupMode(): ?CloudPcAutoCleanupMode {
@@ -81,7 +81,7 @@ class CloudPCUserSettingsPersistenceAutoCleanupDetail implements AdditionalDataH
     }
 
     /**
-     * Gets the inactiveProfileRetentionDays property value. The inactiveProfileRetentionDays property
+     * Gets the inactiveProfileRetentionDays property value. Specifies the number of inactivity days before a detached cloud profile becomes eligible for cleanup. Only applies when autoCleanupMode includes scheduled or onQuotaExceeded. Valid values range from 5 to 365 days. Default value is null. For example, when set to 45, detached profiles inactive for more than 45 days are eligible for cleanup based on the configured mode.
      * @return int|null
     */
     public function getInactiveProfileRetentionDays(): ?int {
@@ -124,7 +124,7 @@ class CloudPCUserSettingsPersistenceAutoCleanupDetail implements AdditionalDataH
     }
 
     /**
-     * Sets the autoCleanupMode property value. The autoCleanupMode property
+     * Sets the autoCleanupMode property value. Specifies the cleanup mode for detached cloud profiles. This property is a flags enum that supports bitwise combination. Possible values are: none (no automatic cleanup), scheduled (cleanup inactive profiles on a regular schedule), onQuotaExceeded (cleanup only when storage quota is exceeded), unknownFutureValue. The default value is none.
      * @param CloudPcAutoCleanupMode|null $value Value to set for the autoCleanupMode property.
     */
     public function setAutoCleanupMode(?CloudPcAutoCleanupMode $value): void {
@@ -140,7 +140,7 @@ class CloudPCUserSettingsPersistenceAutoCleanupDetail implements AdditionalDataH
     }
 
     /**
-     * Sets the inactiveProfileRetentionDays property value. The inactiveProfileRetentionDays property
+     * Sets the inactiveProfileRetentionDays property value. Specifies the number of inactivity days before a detached cloud profile becomes eligible for cleanup. Only applies when autoCleanupMode includes scheduled or onQuotaExceeded. Valid values range from 5 to 365 days. Default value is null. For example, when set to 45, detached profiles inactive for more than 45 days are eligible for cleanup based on the configured mode.
      * @param int|null $value Value to set for the inactiveProfileRetentionDays property.
     */
     public function setInactiveProfileRetentionDays(?int $value): void {

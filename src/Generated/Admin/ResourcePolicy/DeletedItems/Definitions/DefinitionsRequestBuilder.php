@@ -52,10 +52,11 @@ class DefinitionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get definitions from admin
+     * Get the deleted resourcePolicyDefinition objects retained in the tenant.
      * @param DefinitionsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ResourcePolicyDefinitionCollectionResponse|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/resourcepolicydeletableroot-list-definitions?view=graph-rest-beta Find more info here
     */
     public function get(?DefinitionsRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
@@ -81,7 +82,7 @@ class DefinitionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get definitions from admin
+     * Get the deleted resourcePolicyDefinition objects retained in the tenant.
      * @param DefinitionsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

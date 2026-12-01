@@ -51,7 +51,7 @@ class PolicyDefinitionReference extends AssignedPolicyReference implements Parsa
     }
 
     /**
-     * Gets the policyUniqueName property value. The policyUniqueName property
+     * Gets the policyUniqueName property value. The unique name of the referenced policy definition.
      * @return string|null
     */
     public function getPolicyUniqueName(): ?string {
@@ -63,7 +63,7 @@ class PolicyDefinitionReference extends AssignedPolicyReference implements Parsa
     }
 
     /**
-     * Gets the version property value. The version property
+     * Gets the version property value. The semantic version of the policy definition to assign.
      * @return string|null
     */
     public function getVersion(): ?string {
@@ -94,7 +94,7 @@ class PolicyDefinitionReference extends AssignedPolicyReference implements Parsa
     }
 
     /**
-     * Sets the policyUniqueName property value. The policyUniqueName property
+     * Sets the policyUniqueName property value. The unique name of the referenced policy definition.
      * @param string|null $value Value to set for the policyUniqueName property.
     */
     public function setPolicyUniqueName(?string $value): void {
@@ -102,7 +102,7 @@ class PolicyDefinitionReference extends AssignedPolicyReference implements Parsa
     }
 
     /**
-     * Sets the version property value. The version property
+     * Sets the version property value. The semantic version of the policy definition to assign.
      * @param string|null $value Value to set for the version property.
     */
     public function setVersion(?string $value): void {

@@ -65,6 +65,7 @@ class ConfigurationDrift extends Entity implements Parsable
             'monitorId' => fn(ParseNode $n) => $o->setMonitorId($n->getStringValue()),
             'resourceInstanceIdentifier' => fn(ParseNode $n) => $o->setResourceInstanceIdentifier($n->getObjectValue([OpenComplexDictionaryType::class, 'createFromDiscriminatorValue'])),
             'resourceType' => fn(ParseNode $n) => $o->setResourceType($n->getStringValue()),
+            'resourceVersion' => fn(ParseNode $n) => $o->setResourceVersion($n->getIntegerValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(DriftStatus::class)),
             'tenantId' => fn(ParseNode $n) => $o->setTenantId($n->getStringValue()),
         ]);
@@ -116,6 +117,18 @@ class ConfigurationDrift extends Entity implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'resourceType'");
+    }
+
+    /**
+     * Gets the resourceVersion property value. The processing framework for the baseline resource. A missing value or 0 identifies a DSC-based resource; 1 identifies a V2-framework resource.
+     * @return int|null
+    */
+    public function getResourceVersion(): ?int {
+        $val = $this->getBackingStore()->get('resourceVersion');
+        if (is_null($val) || is_int($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'resourceVersion'");
     }
 
     /**
@@ -198,6 +211,14 @@ class ConfigurationDrift extends Entity implements Parsable
     */
     public function setResourceType(?string $value): void {
         $this->getBackingStore()->set('resourceType', $value);
+    }
+
+    /**
+     * Sets the resourceVersion property value. The processing framework for the baseline resource. A missing value or 0 identifies a DSC-based resource; 1 identifies a V2-framework resource.
+     * @param int|null $value Value to set for the resourceVersion property.
+    */
+    public function setResourceVersion(?int $value): void {
+        $this->getBackingStore()->set('resourceVersion', $value);
     }
 
     /**

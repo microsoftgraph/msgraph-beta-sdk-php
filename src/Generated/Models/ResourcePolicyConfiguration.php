@@ -38,7 +38,7 @@ class ResourcePolicyConfiguration extends Entity implements Parsable
     }
 
     /**
-     * Gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Gets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only.
      * @return DateTime|null
     */
     public function getLastModifiedDateTime(): ?DateTime {
@@ -50,7 +50,7 @@ class ResourcePolicyConfiguration extends Entity implements Parsable
     }
 
     /**
-     * Gets the privilegedReadSetting property value. The privilegedReadSetting property
+     * Gets the privilegedReadSetting property value. The customer-owned application configuration for fetchAsPolicy().
      * @return PrivilegedReadSetting|null
     */
     public function getPrivilegedReadSetting(): ?PrivilegedReadSetting {
@@ -71,7 +71,7 @@ class ResourcePolicyConfiguration extends Entity implements Parsable
     }
 
     /**
-     * Sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Sets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only.
      * @param DateTime|null $value Value to set for the lastModifiedDateTime property.
     */
     public function setLastModifiedDateTime(?DateTime $value): void {
@@ -79,7 +79,7 @@ class ResourcePolicyConfiguration extends Entity implements Parsable
     }
 
     /**
-     * Sets the privilegedReadSetting property value. The privilegedReadSetting property
+     * Sets the privilegedReadSetting property value. The customer-owned application configuration for fetchAsPolicy().
      * @param PrivilegedReadSetting|null $value Value to set for the privilegedReadSetting property.
     */
     public function setPrivilegedReadSetting(?PrivilegedReadSetting $value): void {

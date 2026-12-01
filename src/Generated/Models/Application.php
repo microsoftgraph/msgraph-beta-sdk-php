@@ -275,6 +275,7 @@ class Application extends DirectoryObject implements Parsable
             'isDisabled' => fn(ParseNode $n) => $o->setIsDisabled($n->getBooleanValue()),
             'isFallbackPublicClient' => fn(ParseNode $n) => $o->setIsFallbackPublicClient($n->getBooleanValue()),
             'isHardDeleteProtectionEnabled' => fn(ParseNode $n) => $o->setIsHardDeleteProtectionEnabled($n->getBooleanValue()),
+            'isSingleInstance' => fn(ParseNode $n) => $o->setIsSingleInstance($n->getBooleanValue()),
             'keyCredentials' => fn(ParseNode $n) => $o->setKeyCredentials($n->getCollectionOfObjectValues([KeyCredential::class, 'createFromDiscriminatorValue'])),
             'logo' => fn(ParseNode $n) => $o->setLogo($n->getBinaryContent()),
             'managerApplications' => function (ParseNode $n) {
@@ -443,6 +444,18 @@ class Application extends DirectoryObject implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'isHardDeleteProtectionEnabled'");
+    }
+
+    /**
+     * Gets the isSingleInstance property value. Specifies whether an agentIdentityBlueprint supports a single agent identity per tenant without an agent identity blueprint principal. Defaults to false. Immutable after creation, whether set to true or false. Not nullable. Supports $filter (eq) with the ConsistencyLevel: eventual header and $count=true.
+     * @return bool|null
+    */
+    public function getIsSingleInstance(): ?bool {
+        $val = $this->getBackingStore()->get('isSingleInstance');
+        if (is_null($val) || is_bool($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'isSingleInstance'");
     }
 
     /**
@@ -672,7 +685,7 @@ class Application extends DirectoryObject implements Parsable
     }
 
     /**
-     * Gets the signInAudienceRestrictions property value. The signInAudienceRestrictions property
+     * Gets the signInAudienceRestrictions property value. Specifies restrictions on the supported account types where signInAudience is AzureADMultipleOrgs. The value type determines the restrictions that can be applied:unrestrictedAudience: There are no additional restrictions on the supported account types allowed by signInAudience.allowedTenantsAudience: The application can only be used in the specified Entra tenants. Only supported when signInAudience is AzureADMultipleOrgs. Default is a value of type unrestrictedAudience. Requires $select to retrieve.
      * @return SignInAudienceRestrictionsBase|null
     */
     public function getSignInAudienceRestrictions(): ?SignInAudienceRestrictionsBase {
@@ -841,6 +854,7 @@ class Application extends DirectoryObject implements Parsable
         $writer->writeBooleanValue('isDisabled', $this->getIsDisabled());
         $writer->writeBooleanValue('isFallbackPublicClient', $this->getIsFallbackPublicClient());
         $writer->writeBooleanValue('isHardDeleteProtectionEnabled', $this->getIsHardDeleteProtectionEnabled());
+        $writer->writeBooleanValue('isSingleInstance', $this->getIsSingleInstance());
         $writer->writeCollectionOfObjectValues('keyCredentials', $this->getKeyCredentials());
         $writer->writeBinaryContent('logo', $this->getLogo());
         $writer->writeCollectionOfPrimitiveValues('managerApplications', $this->getManagerApplications());
@@ -1081,6 +1095,14 @@ class Application extends DirectoryObject implements Parsable
     }
 
     /**
+     * Sets the isSingleInstance property value. Specifies whether an agentIdentityBlueprint supports a single agent identity per tenant without an agent identity blueprint principal. Defaults to false. Immutable after creation, whether set to true or false. Not nullable. Supports $filter (eq) with the ConsistencyLevel: eventual header and $count=true.
+     * @param bool|null $value Value to set for the isSingleInstance property.
+    */
+    public function setIsSingleInstance(?bool $value): void {
+        $this->getBackingStore()->set('isSingleInstance', $value);
+    }
+
+    /**
      * Sets the keyCredentials property value. The collection of key credentials associated with the application. Not nullable. Supports $filter (eq, not, ge, le).
      * @param array<KeyCredential>|null $value Value to set for the keyCredentials property.
     */
@@ -1225,7 +1247,7 @@ class Application extends DirectoryObject implements Parsable
     }
 
     /**
-     * Sets the signInAudienceRestrictions property value. The signInAudienceRestrictions property
+     * Sets the signInAudienceRestrictions property value. Specifies restrictions on the supported account types where signInAudience is AzureADMultipleOrgs. The value type determines the restrictions that can be applied:unrestrictedAudience: There are no additional restrictions on the supported account types allowed by signInAudience.allowedTenantsAudience: The application can only be used in the specified Entra tenants. Only supported when signInAudience is AzureADMultipleOrgs. Default is a value of type unrestrictedAudience. Requires $select to retrieve.
      * @param SignInAudienceRestrictionsBase|null $value Value to set for the signInAudienceRestrictions property.
     */
     public function setSignInAudienceRestrictions(?SignInAudienceRestrictionsBase $value): void {

@@ -160,7 +160,7 @@ class AuditLogRoot implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the resourcePolicy property value. The resourcePolicy property
+     * Gets the resourcePolicy property value. Represents Entra Resource Policy evaluation audit events for Microsoft Graph requests. Read-only.
      * @return array<ResourcePolicyEvaluationEvent>|null
     */
     public function getResourcePolicy(): ?array {
@@ -313,7 +313,7 @@ class AuditLogRoot implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the resourcePolicy property value. The resourcePolicy property
+     * Sets the resourcePolicy property value. Represents Entra Resource Policy evaluation audit events for Microsoft Graph requests. Read-only.
      * @param array<ResourcePolicyEvaluationEvent>|null $value Value to set for the resourcePolicy property.
     */
     public function setResourcePolicy(?array $value): void {

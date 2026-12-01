@@ -31,11 +31,12 @@ class EvaluatePolicyRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Invoke action evaluatePolicy
+     * Evaluate an inline Rego policy for a supplied API request using resourcePolicyRoot. This action doesn't perform the simulated API request. The reported effect and whether the request would be blocked are returned separately. Policy loading or evaluation errors can appear in the errorDetails property of entries in the details collection even when isResultDetailed is false.
      * @param EvaluatePolicyPostRequestBody $body The request body
      * @param EvaluatePolicyRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<PoliciesEvaluationResult|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/resourcepolicyroot-evaluatepolicy?view=graph-rest-beta Find more info here
     */
     public function post(EvaluatePolicyPostRequestBody $body, ?EvaluatePolicyRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
@@ -46,7 +47,7 @@ class EvaluatePolicyRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Invoke action evaluatePolicy
+     * Evaluate an inline Rego policy for a supplied API request using resourcePolicyRoot. This action doesn't perform the simulated API request. The reported effect and whether the request would be blocked are returned separately. Policy loading or evaluation errors can appear in the errorDetails property of entries in the details collection even when isResultDetailed is false.
      * @param EvaluatePolicyPostRequestBody $body The request body
      * @param EvaluatePolicyRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
