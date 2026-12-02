@@ -69,7 +69,7 @@ class ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends BaseRequestBu
     }
 
     /**
-     * Get definitions from admin
+     * The deleted definitions retained for 30 days, during which they can be restored.
      * @param ResourcePolicyDefinitionUniqueNameItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ResourcePolicyDefinition|null>
      * @throws Exception
@@ -116,7 +116,7 @@ class ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends BaseRequestBu
     }
 
     /**
-     * Get definitions from admin
+     * The deleted definitions retained for 30 days, during which they can be restored.
      * @param ResourcePolicyDefinitionUniqueNameItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

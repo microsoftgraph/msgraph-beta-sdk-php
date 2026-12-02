@@ -31,11 +31,12 @@ class BulkCreateUserProfileSnapshotRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Invoke action bulkCreateUserProfileSnapshot
+     * Trigger a manual snapshot for selected user settings persistence profiles as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. The created snapshots have snapshotType set to manual.
      * @param BulkCreateUserProfileSnapshotPostRequestBody $body The request body
      * @param BulkCreateUserProfileSnapshotRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<CloudPcUserProfileBulkActionResult|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-bulkcreateuserprofilesnapshot?view=graph-rest-beta Find more info here
     */
     public function post(BulkCreateUserProfileSnapshotPostRequestBody $body, ?BulkCreateUserProfileSnapshotRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
@@ -46,7 +47,7 @@ class BulkCreateUserProfileSnapshotRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Invoke action bulkCreateUserProfileSnapshot
+     * Trigger a manual snapshot for selected user settings persistence profiles as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. The created snapshots have snapshotType set to manual.
      * @param BulkCreateUserProfileSnapshotPostRequestBody $body The request body
      * @param BulkCreateUserProfileSnapshotRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

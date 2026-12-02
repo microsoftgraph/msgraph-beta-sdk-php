@@ -8,4 +8,5 @@ class ApplicationPermissionType extends Enum {
     public const ROLE = "role";
     public const SCOPE = "scope";
     public const UNKNOWN_FUTURE_VALUE = "unknownFutureValue";
+    public const ENTRA_ROLE = "entraRole";
 }

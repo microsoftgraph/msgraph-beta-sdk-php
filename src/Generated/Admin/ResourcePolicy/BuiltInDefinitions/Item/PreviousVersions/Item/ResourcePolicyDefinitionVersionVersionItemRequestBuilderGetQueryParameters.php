@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\Admin\ResourcePolicy\BuiltInDefinitions
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Get previousVersions from admin
+ * The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
 */
 class ResourcePolicyDefinitionVersionVersionItemRequestBuilderGetQueryParameters 
 {

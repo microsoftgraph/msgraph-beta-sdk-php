@@ -33,10 +33,11 @@ class GetFederatedIdentityCredentialSubjectWithAppIdRequestBuilder extends BaseR
     }
 
     /**
-     * Invoke function getFederatedIdentityCredentialSubject
+     * Compute the federated identity credential subject for a candidate application. This function is side-effect-free. It doesn't set the configured application ID, activate privileged reads, or persist or enumerate applications. Configure the application's federated identity credential with the returned subject, then update privilegedReadSetting.appId separately to activate it.
      * @param GetFederatedIdentityCredentialSubjectWithAppIdRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<GetFederatedIdentityCredentialSubjectWithAppIdGetResponse|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-getfederatedidentitycredentialsubject?view=graph-rest-beta Find more info here
     */
     public function get(?GetFederatedIdentityCredentialSubjectWithAppIdRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
@@ -47,7 +48,7 @@ class GetFederatedIdentityCredentialSubjectWithAppIdRequestBuilder extends BaseR
     }
 
     /**
-     * Invoke function getFederatedIdentityCredentialSubject
+     * Compute the federated identity credential subject for a candidate application. This function is side-effect-free. It doesn't set the configured application ID, activate privileged reads, or persist or enumerate applications. Configure the application's federated identity credential with the returned subject, then update privilegedReadSetting.appId separately to activate it.
      * @param GetFederatedIdentityCredentialSubjectWithAppIdRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

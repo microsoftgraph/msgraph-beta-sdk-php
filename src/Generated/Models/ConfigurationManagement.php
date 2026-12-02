@@ -96,6 +96,20 @@ class ConfigurationManagement extends Entity implements Parsable
     }
 
     /**
+     * Gets the configurationTemplates property value. A container for reusable, versioned configuration templates.
+     * @return array<ConfigurationTemplate>|null
+    */
+    public function getConfigurationTemplates(): ?array {
+        $val = $this->getBackingStore()->get('configurationTemplates');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, ConfigurationTemplate::class);
+            /** @var array<ConfigurationTemplate>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'configurationTemplates'");
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -107,6 +121,7 @@ class ConfigurationManagement extends Entity implements Parsable
             'configurationMonitors' => fn(ParseNode $n) => $o->setConfigurationMonitors($n->getCollectionOfObjectValues([ConfigurationMonitor::class, 'createFromDiscriminatorValue'])),
             'configurationSnapshotJobs' => fn(ParseNode $n) => $o->setConfigurationSnapshotJobs($n->getCollectionOfObjectValues([ConfigurationSnapshotJob::class, 'createFromDiscriminatorValue'])),
             'configurationSnapshots' => fn(ParseNode $n) => $o->setConfigurationSnapshots($n->getCollectionOfObjectValues([ConfigurationBaseline::class, 'createFromDiscriminatorValue'])),
+            'configurationTemplates' => fn(ParseNode $n) => $o->setConfigurationTemplates($n->getCollectionOfObjectValues([ConfigurationTemplate::class, 'createFromDiscriminatorValue'])),
         ]);
     }
 
@@ -121,6 +136,7 @@ class ConfigurationManagement extends Entity implements Parsable
         $writer->writeCollectionOfObjectValues('configurationMonitors', $this->getConfigurationMonitors());
         $writer->writeCollectionOfObjectValues('configurationSnapshotJobs', $this->getConfigurationSnapshotJobs());
         $writer->writeCollectionOfObjectValues('configurationSnapshots', $this->getConfigurationSnapshots());
+        $writer->writeCollectionOfObjectValues('configurationTemplates', $this->getConfigurationTemplates());
     }
 
     /**
@@ -161,6 +177,14 @@ class ConfigurationManagement extends Entity implements Parsable
     */
     public function setConfigurationSnapshots(?array $value): void {
         $this->getBackingStore()->set('configurationSnapshots', $value);
+    }
+
+    /**
+     * Sets the configurationTemplates property value. A container for reusable, versioned configuration templates.
+     * @param array<ConfigurationTemplate>|null $value Value to set for the configurationTemplates property.
+    */
+    public function setConfigurationTemplates(?array $value): void {
+        $this->getBackingStore()->set('configurationTemplates', $value);
     }
 
 }

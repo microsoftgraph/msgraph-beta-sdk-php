@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\Admin\ResourcePolicy\DeletedItems\Defin
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Get definitions from admin
+ * Get the deleted resourcePolicyDefinition objects retained in the tenant.
 */
 class DefinitionsRequestBuilderGetQueryParameters 
 {

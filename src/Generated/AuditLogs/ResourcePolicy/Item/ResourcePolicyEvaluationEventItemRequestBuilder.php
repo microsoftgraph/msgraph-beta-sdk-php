@@ -31,10 +31,11 @@ class ResourcePolicyEvaluationEventItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get resourcePolicy from auditLogs
+     * Get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
      * @param ResourcePolicyEvaluationEventItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ResourcePolicyEvaluationEvent|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/resourcepolicyevaluationevent-get?view=graph-rest-beta Find more info here
     */
     public function get(?ResourcePolicyEvaluationEventItemRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
@@ -45,7 +46,7 @@ class ResourcePolicyEvaluationEventItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get resourcePolicy from auditLogs
+     * Get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
      * @param ResourcePolicyEvaluationEventItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

@@ -99,7 +99,7 @@ class CloudPCUserSettingsPersistenceProfile implements AdditionalDataHolder, Bac
     }
 
     /**
-     * Gets the profileDiskEncryptionType property value. The profileDiskEncryptionType property
+     * Gets the profileDiskEncryptionType property value. The cloud profile disk encryption type of this cloud profile. Possible values: platformManagedKey, customerManagedKey. Default: platformManagedKey. Read-Only.
      * @return CloudPcDiskEncryptionType|null
     */
     public function getProfileDiskEncryptionType(): ?CloudPcDiskEncryptionType {
@@ -147,7 +147,7 @@ class CloudPCUserSettingsPersistenceProfile implements AdditionalDataHolder, Bac
     }
 
     /**
-     * Gets the usageDetail property value. The usageDetail property
+     * Gets the usageDetail property value. The usage detail of the cloud profile for a specific user, including the current used size and the last sync time. Read-Only.
      * @return CloudPCUserSettingsPersistenceProfileUsageDetail|null
     */
     public function getUsageDetail(): ?CloudPCUserSettingsPersistenceProfileUsageDetail {
@@ -219,7 +219,7 @@ class CloudPCUserSettingsPersistenceProfile implements AdditionalDataHolder, Bac
     }
 
     /**
-     * Sets the profileDiskEncryptionType property value. The profileDiskEncryptionType property
+     * Sets the profileDiskEncryptionType property value. The cloud profile disk encryption type of this cloud profile. Possible values: platformManagedKey, customerManagedKey. Default: platformManagedKey. Read-Only.
      * @param CloudPcDiskEncryptionType|null $value Value to set for the profileDiskEncryptionType property.
     */
     public function setProfileDiskEncryptionType(?CloudPcDiskEncryptionType $value): void {
@@ -251,7 +251,7 @@ class CloudPCUserSettingsPersistenceProfile implements AdditionalDataHolder, Bac
     }
 
     /**
-     * Sets the usageDetail property value. The usageDetail property
+     * Sets the usageDetail property value. The usage detail of the cloud profile for a specific user, including the current used size and the last sync time. Read-Only.
      * @param CloudPCUserSettingsPersistenceProfileUsageDetail|null $value Value to set for the usageDetail property.
     */
     public function setUsageDetail(?CloudPCUserSettingsPersistenceProfileUsageDetail $value): void {

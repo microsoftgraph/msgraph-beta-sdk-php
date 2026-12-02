@@ -65,6 +65,8 @@ class Printer extends PrinterBase implements Parsable
             'hasPhysicalDevice' => fn(ParseNode $n) => $o->setHasPhysicalDevice($n->getBooleanValue()),
             'isShared' => fn(ParseNode $n) => $o->setIsShared($n->getBooleanValue()),
             'lastSeenDateTime' => fn(ParseNode $n) => $o->setLastSeenDateTime($n->getDateTimeValue()),
+            'printerProvidedReleaseSupport' => fn(ParseNode $n) => $o->setPrinterProvidedReleaseSupport($n->getObjectValue([PrinterProvidedReleaseSupport::class, 'createFromDiscriminatorValue'])),
+            'pullPrintPrinters' => fn(ParseNode $n) => $o->setPullPrintPrinters($n->getCollectionOfObjectValues([PullPrintPrinter::class, 'createFromDiscriminatorValue'])),
             'registeredDateTime' => fn(ParseNode $n) => $o->setRegisteredDateTime($n->getDateTimeValue()),
             'share' => fn(ParseNode $n) => $o->setShare($n->getObjectValue([PrinterShare::class, 'createFromDiscriminatorValue'])),
             'shares' => fn(ParseNode $n) => $o->setShares($n->getCollectionOfObjectValues([PrinterShare::class, 'createFromDiscriminatorValue'])),
@@ -106,6 +108,32 @@ class Printer extends PrinterBase implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'lastSeenDateTime'");
+    }
+
+    /**
+     * Gets the printerProvidedReleaseSupport property value. The printerProvidedReleaseSupport property
+     * @return PrinterProvidedReleaseSupport|null
+    */
+    public function getPrinterProvidedReleaseSupport(): ?PrinterProvidedReleaseSupport {
+        $val = $this->getBackingStore()->get('printerProvidedReleaseSupport');
+        if (is_null($val) || $val instanceof PrinterProvidedReleaseSupport) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'printerProvidedReleaseSupport'");
+    }
+
+    /**
+     * Gets the pullPrintPrinters property value. The pull print printers that this printer is a member of.
+     * @return array<PullPrintPrinter>|null
+    */
+    public function getPullPrintPrinters(): ?array {
+        $val = $this->getBackingStore()->get('pullPrintPrinters');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, PullPrintPrinter::class);
+            /** @var array<PullPrintPrinter>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'pullPrintPrinters'");
     }
 
     /**
@@ -171,6 +199,8 @@ class Printer extends PrinterBase implements Parsable
         $writer->writeBooleanValue('hasPhysicalDevice', $this->getHasPhysicalDevice());
         $writer->writeBooleanValue('isShared', $this->getIsShared());
         $writer->writeDateTimeValue('lastSeenDateTime', $this->getLastSeenDateTime());
+        $writer->writeObjectValue('printerProvidedReleaseSupport', $this->getPrinterProvidedReleaseSupport());
+        $writer->writeCollectionOfObjectValues('pullPrintPrinters', $this->getPullPrintPrinters());
         $writer->writeDateTimeValue('registeredDateTime', $this->getRegisteredDateTime());
         $writer->writeObjectValue('share', $this->getShare());
         $writer->writeCollectionOfObjectValues('shares', $this->getShares());
@@ -215,6 +245,22 @@ class Printer extends PrinterBase implements Parsable
     */
     public function setLastSeenDateTime(?DateTime $value): void {
         $this->getBackingStore()->set('lastSeenDateTime', $value);
+    }
+
+    /**
+     * Sets the printerProvidedReleaseSupport property value. The printerProvidedReleaseSupport property
+     * @param PrinterProvidedReleaseSupport|null $value Value to set for the printerProvidedReleaseSupport property.
+    */
+    public function setPrinterProvidedReleaseSupport(?PrinterProvidedReleaseSupport $value): void {
+        $this->getBackingStore()->set('printerProvidedReleaseSupport', $value);
+    }
+
+    /**
+     * Sets the pullPrintPrinters property value. The pull print printers that this printer is a member of.
+     * @param array<PullPrintPrinter>|null $value Value to set for the pullPrintPrinters property.
+    */
+    public function setPullPrintPrinters(?array $value): void {
+        $this->getBackingStore()->set('pullPrintPrinters', $value);
     }
 
     /**

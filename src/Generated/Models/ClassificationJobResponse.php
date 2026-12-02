@@ -21,6 +21,13 @@ class ClassificationJobResponse extends JobResponseBase implements Parsable
      * @return ClassificationJobResponse
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): ClassificationJobResponse {
+        $mappingValueNode = $parseNode->getChildNode("@odata.type");
+        if ($mappingValueNode !== null) {
+            $mappingValue = $mappingValueNode->getStringValue();
+            switch ($mappingValue) {
+                case '#microsoft.graph.classificationGradingJobResponse': return new ClassificationGradingJobResponse();
+            }
+        }
         return new ClassificationJobResponse();
     }
 

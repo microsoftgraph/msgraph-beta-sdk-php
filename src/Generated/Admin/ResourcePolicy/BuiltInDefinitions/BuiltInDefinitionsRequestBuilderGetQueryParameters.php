@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\Admin\ResourcePolicy\BuiltInDefinitions
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Get builtInDefinitions from admin
+ * Get the read-only, Microsoft-authored built-in resourcePolicyDefinition objects available to the tenant.
 */
 class BuiltInDefinitionsRequestBuilderGetQueryParameters 
 {

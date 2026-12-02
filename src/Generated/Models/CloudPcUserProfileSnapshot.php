@@ -26,7 +26,7 @@ class CloudPcUserProfileSnapshot extends Entity implements Parsable
     }
 
     /**
-     * Gets the cloudProfileId property value. The cloudProfileId property
+     * Gets the cloudProfileId property value. Indicates the unique identifier of the user settings persistence profile that this snapshot belongs to. Used to associate a snapshot with its parent profile. Read-only. Not nullable.
      * @return string|null
     */
     public function getCloudProfileId(): ?string {
@@ -38,7 +38,7 @@ class CloudPcUserProfileSnapshot extends Entity implements Parsable
     }
 
     /**
-     * Gets the createdDateTime property value. The createdDateTime property
+     * Gets the createdDateTime property value. Indicates the date and time at which the snapshot was taken. The value can't be modified and is automatically populated when the snapshot is created. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Not nullable.
      * @return DateTime|null
     */
     public function getCreatedDateTime(): ?DateTime {
@@ -50,7 +50,7 @@ class CloudPcUserProfileSnapshot extends Entity implements Parsable
     }
 
     /**
-     * Gets the expirationDateTime property value. The expirationDateTime property
+     * Gets the expirationDateTime property value. Indicates the date and time when the snapshot expires and is no longer available for restore or export. The value is automatically calculated by the system. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Nullable.
      * @return DateTime|null
     */
     public function getExpirationDateTime(): ?DateTime {
@@ -79,7 +79,7 @@ class CloudPcUserProfileSnapshot extends Entity implements Parsable
     }
 
     /**
-     * Gets the lastRestoredDateTime property value. The lastRestoredDateTime property
+     * Gets the lastRestoredDateTime property value. Indicates the date and time when this snapshot was last used for a restore operation. The value is null if the snapshot was never restored. The timestamp type represents date and time information using ISO 8601 format and is always in UTC time. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Nullable.
      * @return DateTime|null
     */
     public function getLastRestoredDateTime(): ?DateTime {
@@ -91,7 +91,7 @@ class CloudPcUserProfileSnapshot extends Entity implements Parsable
     }
 
     /**
-     * Gets the snapshotSizeInGB property value. The snapshotSizeInGB property
+     * Gets the snapshotSizeInGB property value. Indicates the size of the snapshot in gigabytes (GB). Read-only. Nullable.
      * @return int|null
     */
     public function getSnapshotSizeInGB(): ?int {
@@ -115,7 +115,7 @@ class CloudPcUserProfileSnapshot extends Entity implements Parsable
     }
 
     /**
-     * Gets the userPrincipalName property value. The userPrincipalName property
+     * Gets the userPrincipalName property value. Indicates the user principal name (UPN) of the user who owns the profile. Example: json@contoso.com. Read-only. Not nullable.
      * @return string|null
     */
     public function getUserPrincipalName(): ?string {
@@ -142,7 +142,7 @@ class CloudPcUserProfileSnapshot extends Entity implements Parsable
     }
 
     /**
-     * Sets the cloudProfileId property value. The cloudProfileId property
+     * Sets the cloudProfileId property value. Indicates the unique identifier of the user settings persistence profile that this snapshot belongs to. Used to associate a snapshot with its parent profile. Read-only. Not nullable.
      * @param string|null $value Value to set for the cloudProfileId property.
     */
     public function setCloudProfileId(?string $value): void {
@@ -150,7 +150,7 @@ class CloudPcUserProfileSnapshot extends Entity implements Parsable
     }
 
     /**
-     * Sets the createdDateTime property value. The createdDateTime property
+     * Sets the createdDateTime property value. Indicates the date and time at which the snapshot was taken. The value can't be modified and is automatically populated when the snapshot is created. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Not nullable.
      * @param DateTime|null $value Value to set for the createdDateTime property.
     */
     public function setCreatedDateTime(?DateTime $value): void {
@@ -158,7 +158,7 @@ class CloudPcUserProfileSnapshot extends Entity implements Parsable
     }
 
     /**
-     * Sets the expirationDateTime property value. The expirationDateTime property
+     * Sets the expirationDateTime property value. Indicates the date and time when the snapshot expires and is no longer available for restore or export. The value is automatically calculated by the system. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Nullable.
      * @param DateTime|null $value Value to set for the expirationDateTime property.
     */
     public function setExpirationDateTime(?DateTime $value): void {
@@ -166,7 +166,7 @@ class CloudPcUserProfileSnapshot extends Entity implements Parsable
     }
 
     /**
-     * Sets the lastRestoredDateTime property value. The lastRestoredDateTime property
+     * Sets the lastRestoredDateTime property value. Indicates the date and time when this snapshot was last used for a restore operation. The value is null if the snapshot was never restored. The timestamp type represents date and time information using ISO 8601 format and is always in UTC time. For example, midnight UTC on Jan 1, 2014 looks like this: 2014-01-01T00:00:00Z. Read-only. Nullable.
      * @param DateTime|null $value Value to set for the lastRestoredDateTime property.
     */
     public function setLastRestoredDateTime(?DateTime $value): void {
@@ -174,7 +174,7 @@ class CloudPcUserProfileSnapshot extends Entity implements Parsable
     }
 
     /**
-     * Sets the snapshotSizeInGB property value. The snapshotSizeInGB property
+     * Sets the snapshotSizeInGB property value. Indicates the size of the snapshot in gigabytes (GB). Read-only. Nullable.
      * @param int|null $value Value to set for the snapshotSizeInGB property.
     */
     public function setSnapshotSizeInGB(?int $value): void {
@@ -190,7 +190,7 @@ class CloudPcUserProfileSnapshot extends Entity implements Parsable
     }
 
     /**
-     * Sets the userPrincipalName property value. The userPrincipalName property
+     * Sets the userPrincipalName property value. Indicates the user principal name (UPN) of the user who owns the profile. Example: json@contoso.com. Read-only. Not nullable.
      * @param string|null $value Value to set for the userPrincipalName property.
     */
     public function setUserPrincipalName(?string $value): void {

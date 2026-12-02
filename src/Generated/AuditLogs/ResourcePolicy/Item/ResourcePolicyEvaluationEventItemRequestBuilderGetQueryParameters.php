@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\AuditLogs\ResourcePolicy\Item;
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Get resourcePolicy from auditLogs
+ * Get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
 */
 class ResourcePolicyEvaluationEventItemRequestBuilderGetQueryParameters 
 {

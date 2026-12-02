@@ -49,7 +49,7 @@ class ResourcePolicyAssignment implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the assignedPolicy property value. The assignedPolicy property
+     * Gets the assignedPolicy property value. The reference to the policy definition and version to assign. Supply a policyDefinitionReference and its @odata.type discriminator.
      * @return AssignedPolicyReference|null
     */
     public function getAssignedPolicy(): ?AssignedPolicyReference {
@@ -69,7 +69,7 @@ class ResourcePolicyAssignment implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the createdDateTime property value. The createdDateTime property
+     * Gets the createdDateTime property value. The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
      * @return DateTime|null
     */
     public function getCreatedDateTime(): ?DateTime {
@@ -81,7 +81,7 @@ class ResourcePolicyAssignment implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the deletedDateTime property value. The deletedDateTime property
+     * Gets the deletedDateTime property value. The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.
      * @return DateTime|null
     */
     public function getDeletedDateTime(): ?DateTime {
@@ -124,7 +124,7 @@ class ResourcePolicyAssignment implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the isEnabled property value. The isEnabled property
+     * Gets the isEnabled property value. Indicates whether the assignment is evaluated. The default is true. Supports $filter (eq).
      * @return bool|null
     */
     public function getIsEnabled(): ?bool {
@@ -136,7 +136,7 @@ class ResourcePolicyAssignment implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Gets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
      * @return DateTime|null
     */
     public function getLastModifiedDateTime(): ?DateTime {
@@ -160,7 +160,7 @@ class ResourcePolicyAssignment implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the scope property value. The scope property
+     * Gets the scope property value. The scope of the assignment. Currently, only tenant-wide scope (/) is supported. The default is /.
      * @return string|null
     */
     public function getScope(): ?string {
@@ -172,7 +172,7 @@ class ResourcePolicyAssignment implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Gets the uniqueName property value. The uniqueName property
+     * Gets the uniqueName property value. The user-supplied, immutable unique name and primary key. Required on creation. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) are reserved, regardless of case. This is the assignment's name, not the referenced definition's name.
      * @return string|null
     */
     public function getUniqueName(): ?string {
@@ -206,7 +206,7 @@ class ResourcePolicyAssignment implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the assignedPolicy property value. The assignedPolicy property
+     * Sets the assignedPolicy property value. The reference to the policy definition and version to assign. Supply a policyDefinitionReference and its @odata.type discriminator.
      * @param AssignedPolicyReference|null $value Value to set for the assignedPolicy property.
     */
     public function setAssignedPolicy(?AssignedPolicyReference $value): void {
@@ -222,7 +222,7 @@ class ResourcePolicyAssignment implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the createdDateTime property value. The createdDateTime property
+     * Sets the createdDateTime property value. The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
      * @param DateTime|null $value Value to set for the createdDateTime property.
     */
     public function setCreatedDateTime(?DateTime $value): void {
@@ -230,7 +230,7 @@ class ResourcePolicyAssignment implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the deletedDateTime property value. The deletedDateTime property
+     * Sets the deletedDateTime property value. The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.
      * @param DateTime|null $value Value to set for the deletedDateTime property.
     */
     public function setDeletedDateTime(?DateTime $value): void {
@@ -246,7 +246,7 @@ class ResourcePolicyAssignment implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the isEnabled property value. The isEnabled property
+     * Sets the isEnabled property value. Indicates whether the assignment is evaluated. The default is true. Supports $filter (eq).
      * @param bool|null $value Value to set for the isEnabled property.
     */
     public function setIsEnabled(?bool $value): void {
@@ -254,7 +254,7 @@ class ResourcePolicyAssignment implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Sets the lastModifiedDateTime property value. The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).
      * @param DateTime|null $value Value to set for the lastModifiedDateTime property.
     */
     public function setLastModifiedDateTime(?DateTime $value): void {
@@ -270,7 +270,7 @@ class ResourcePolicyAssignment implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the scope property value. The scope property
+     * Sets the scope property value. The scope of the assignment. Currently, only tenant-wide scope (/) is supported. The default is /.
      * @param string|null $value Value to set for the scope property.
     */
     public function setScope(?string $value): void {
@@ -278,7 +278,7 @@ class ResourcePolicyAssignment implements AdditionalDataHolder, BackedModel, Par
     }
 
     /**
-     * Sets the uniqueName property value. The uniqueName property
+     * Sets the uniqueName property value. The user-supplied, immutable unique name and primary key. Required on creation. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) are reserved, regardless of case. This is the assignment's name, not the referenced definition's name.
      * @param string|null $value Value to set for the uniqueName property.
     */
     public function setUniqueName(?string $value): void {

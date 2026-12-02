@@ -51,10 +51,11 @@ class BuiltInDefinitionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get builtInDefinitions from admin
+     * Get the read-only, Microsoft-authored built-in resourcePolicyDefinition objects available to the tenant.
      * @param BuiltInDefinitionsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ResourcePolicyDefinitionCollectionResponse|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/resourcepolicyroot-list-builtindefinitions?view=graph-rest-beta Find more info here
     */
     public function get(?BuiltInDefinitionsRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
@@ -65,7 +66,7 @@ class BuiltInDefinitionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get builtInDefinitions from admin
+     * Get the read-only, Microsoft-authored built-in resourcePolicyDefinition objects available to the tenant.
      * @param BuiltInDefinitionsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

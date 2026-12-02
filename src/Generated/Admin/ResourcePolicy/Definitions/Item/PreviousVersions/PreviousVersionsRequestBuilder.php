@@ -52,7 +52,7 @@ class PreviousVersionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get previousVersions from admin
+     * The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      * @param PreviousVersionsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ResourcePolicyDefinitionVersionCollectionResponse|null>
      * @throws Exception
@@ -81,7 +81,7 @@ class PreviousVersionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get previousVersions from admin
+     * The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
      * @param PreviousVersionsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

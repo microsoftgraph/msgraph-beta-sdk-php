@@ -21,6 +21,7 @@ use Microsoft\Graph\Beta\Generated\NetworkAccess\TenantStatus\TenantStatusReques
 use Microsoft\Graph\Beta\Generated\NetworkAccess\ThreatIntelligencePolicies\ThreatIntelligencePoliciesRequestBuilder;
 use Microsoft\Graph\Beta\Generated\NetworkAccess\Tls\TlsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\NetworkAccess\TlsInspectionPolicies\TlsInspectionPoliciesRequestBuilder;
+use Microsoft\Graph\Beta\Generated\NetworkAccess\WebFilteringPolicies\WebFilteringPoliciesRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
@@ -134,6 +135,13 @@ class NetworkAccessRequestBuilder extends BaseRequestBuilder
     */
     public function tlsInspectionPolicies(): TlsInspectionPoliciesRequestBuilder {
         return new TlsInspectionPoliciesRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to manage the webFilteringPolicies property of the microsoft.graph.networkaccess.networkAccessRoot entity.
+    */
+    public function webFilteringPolicies(): WebFilteringPoliciesRequestBuilder {
+        return new WebFilteringPoliciesRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

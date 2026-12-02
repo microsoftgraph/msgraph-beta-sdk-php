@@ -55,7 +55,7 @@ class ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends BaseRequestBu
     }
 
     /**
-     * Get builtInDefinitions from admin
+     * The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can't be created, updated, or deleted by callers.
      * @param ResourcePolicyDefinitionUniqueNameItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ResourcePolicyDefinition|null>
      * @throws Exception
@@ -69,7 +69,7 @@ class ResourcePolicyDefinitionUniqueNameItemRequestBuilder extends BaseRequestBu
     }
 
     /**
-     * Get builtInDefinitions from admin
+     * The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can't be created, updated, or deleted by callers.
      * @param ResourcePolicyDefinitionUniqueNameItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

@@ -31,11 +31,12 @@ class BulkExportUserProfileSnapshotRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Invoke action bulkExportUserProfileSnapshot
+     * Export selected snapshots to a customer-managed Azure storage account as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. Use Get subscriptions and Get storage accounts to discover available storage accounts before you export the snapshots.
      * @param BulkExportUserProfileSnapshotPostRequestBody $body The request body
      * @param BulkExportUserProfileSnapshotRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<CloudPcUserProfileBulkActionResult|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-bulkexportuserprofilesnapshot?view=graph-rest-beta Find more info here
     */
     public function post(BulkExportUserProfileSnapshotPostRequestBody $body, ?BulkExportUserProfileSnapshotRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
@@ -46,7 +47,7 @@ class BulkExportUserProfileSnapshotRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Invoke action bulkExportUserProfileSnapshot
+     * Export selected snapshots to a customer-managed Azure storage account as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. Use Get subscriptions and Get storage accounts to discover available storage accounts before you export the snapshots.
      * @param BulkExportUserProfileSnapshotPostRequestBody $body The request body
      * @param BulkExportUserProfileSnapshotRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

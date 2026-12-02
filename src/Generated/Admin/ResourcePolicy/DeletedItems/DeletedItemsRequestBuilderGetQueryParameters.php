@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\Admin\ResourcePolicy\DeletedItems;
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Get deletedItems from admin
+ * The container for deleted definitions and assignments.
 */
 class DeletedItemsRequestBuilderGetQueryParameters 
 {

@@ -230,7 +230,7 @@ class Admin implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the resourcePolicy property value. The resourcePolicy property
+     * Gets the resourcePolicy property value. The resource policy definitions, assignments, configuration, and evaluation functionality.
      * @return ResourcePolicyRoot|null
     */
     public function getResourcePolicy(): ?ResourcePolicyRoot {
@@ -440,7 +440,7 @@ class Admin implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the resourcePolicy property value. The resourcePolicy property
+     * Sets the resourcePolicy property value. The resource policy definitions, assignments, configuration, and evaluation functionality.
      * @param ResourcePolicyRoot|null $value Value to set for the resourcePolicy property.
     */
     public function setResourcePolicy(?ResourcePolicyRoot $value): void {

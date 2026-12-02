@@ -162,7 +162,6 @@ class ChatMessage extends Entity implements Parsable
             'etag' => fn(ParseNode $n) => $o->setEtag($n->getStringValue()),
             'eventDetail' => fn(ParseNode $n) => $o->setEventDetail($n->getObjectValue([EventMessageDetail::class, 'createFromDiscriminatorValue'])),
             'from' => fn(ParseNode $n) => $o->setFrom($n->getObjectValue([ChatMessageFromIdentitySet::class, 'createFromDiscriminatorValue'])),
-            'hasReplies' => fn(ParseNode $n) => $o->setHasReplies($n->getBooleanValue()),
             'hostedContents' => fn(ParseNode $n) => $o->setHostedContents($n->getCollectionOfObjectValues([ChatMessageHostedContent::class, 'createFromDiscriminatorValue'])),
             'importance' => fn(ParseNode $n) => $o->setImportance($n->getEnumValue(ChatMessageImportance::class)),
             'lastEditedDateTime' => fn(ParseNode $n) => $o->setLastEditedDateTime($n->getDateTimeValue()),
@@ -171,6 +170,7 @@ class ChatMessage extends Entity implements Parsable
             'mentions' => fn(ParseNode $n) => $o->setMentions($n->getCollectionOfObjectValues([ChatMessageMention::class, 'createFromDiscriminatorValue'])),
             'messageHistory' => fn(ParseNode $n) => $o->setMessageHistory($n->getCollectionOfObjectValues([ChatMessageHistoryItem::class, 'createFromDiscriminatorValue'])),
             'messageType' => fn(ParseNode $n) => $o->setMessageType($n->getEnumValue(ChatMessageType::class)),
+            'migrationDetails' => fn(ParseNode $n) => $o->setMigrationDetails($n->getObjectValue([MigrationDetails::class, 'createFromDiscriminatorValue'])),
             'onBehalfOf' => fn(ParseNode $n) => $o->setOnBehalfOf($n->getObjectValue([ChatMessageFromIdentitySet::class, 'createFromDiscriminatorValue'])),
             'policyViolation' => fn(ParseNode $n) => $o->setPolicyViolation($n->getObjectValue([ChatMessagePolicyViolation::class, 'createFromDiscriminatorValue'])),
             'reactions' => fn(ParseNode $n) => $o->setReactions($n->getCollectionOfObjectValues([ChatMessageReaction::class, 'createFromDiscriminatorValue'])),
@@ -192,18 +192,6 @@ class ChatMessage extends Entity implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'from'");
-    }
-
-    /**
-     * Gets the hasReplies property value. The hasReplies property
-     * @return bool|null
-    */
-    public function getHasReplies(): ?bool {
-        $val = $this->getBackingStore()->get('hasReplies');
-        if (is_null($val) || is_bool($val)) {
-            return $val;
-        }
-        throw new \UnexpectedValueException("Invalid type found in backing store for 'hasReplies'");
     }
 
     /**
@@ -306,6 +294,18 @@ class ChatMessage extends Entity implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'messageType'");
+    }
+
+    /**
+     * Gets the migrationDetails property value. The migrationDetails property
+     * @return MigrationDetails|null
+    */
+    public function getMigrationDetails(): ?MigrationDetails {
+        $val = $this->getBackingStore()->get('migrationDetails');
+        if (is_null($val) || $val instanceof MigrationDetails) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'migrationDetails'");
     }
 
     /**
@@ -424,7 +424,6 @@ class ChatMessage extends Entity implements Parsable
         $writer->writeStringValue('etag', $this->getEtag());
         $writer->writeObjectValue('eventDetail', $this->getEventDetail());
         $writer->writeObjectValue('from', $this->getFrom());
-        $writer->writeBooleanValue('hasReplies', $this->getHasReplies());
         $writer->writeCollectionOfObjectValues('hostedContents', $this->getHostedContents());
         $writer->writeEnumValue('importance', $this->getImportance());
         $writer->writeDateTimeValue('lastEditedDateTime', $this->getLastEditedDateTime());
@@ -433,6 +432,7 @@ class ChatMessage extends Entity implements Parsable
         $writer->writeCollectionOfObjectValues('mentions', $this->getMentions());
         $writer->writeCollectionOfObjectValues('messageHistory', $this->getMessageHistory());
         $writer->writeEnumValue('messageType', $this->getMessageType());
+        $writer->writeObjectValue('migrationDetails', $this->getMigrationDetails());
         $writer->writeObjectValue('onBehalfOf', $this->getOnBehalfOf());
         $writer->writeObjectValue('policyViolation', $this->getPolicyViolation());
         $writer->writeCollectionOfObjectValues('reactions', $this->getReactions());
@@ -524,14 +524,6 @@ class ChatMessage extends Entity implements Parsable
     }
 
     /**
-     * Sets the hasReplies property value. The hasReplies property
-     * @param bool|null $value Value to set for the hasReplies property.
-    */
-    public function setHasReplies(?bool $value): void {
-        $this->getBackingStore()->set('hasReplies', $value);
-    }
-
-    /**
      * Sets the hostedContents property value. Content in a message hosted by Microsoft Teams - for example, images or code snippets.
      * @param array<ChatMessageHostedContent>|null $value Value to set for the hostedContents property.
     */
@@ -593,6 +585,14 @@ class ChatMessage extends Entity implements Parsable
     */
     public function setMessageType(?ChatMessageType $value): void {
         $this->getBackingStore()->set('messageType', $value);
+    }
+
+    /**
+     * Sets the migrationDetails property value. The migrationDetails property
+     * @param MigrationDetails|null $value Value to set for the migrationDetails property.
+    */
+    public function setMigrationDetails(?MigrationDetails $value): void {
+        $this->getBackingStore()->set('migrationDetails', $value);
     }
 
     /**

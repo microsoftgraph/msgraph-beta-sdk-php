@@ -6,7 +6,6 @@ use Exception;
 use Http\Promise\Promise;
 use Microsoft\Graph\Beta\Generated\Models\AgentRun;
 use Microsoft\Graph\Beta\Generated\Models\ODataErrors\ODataError;
-use Microsoft\Graph\Beta\Generated\Security\AgenticSecurity\Sessions\Item\AgentRuns\Item\Messages\MessagesRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
@@ -17,13 +16,6 @@ use Microsoft\Kiota\Abstractions\RequestInformation;
 */
 class AgentRunItemRequestBuilder extends BaseRequestBuilder 
 {
-    /**
-     * Provides operations to manage the messages property of the microsoft.graph.agentRun entity.
-    */
-    public function messages(): MessagesRequestBuilder {
-        return new MessagesRequestBuilder($this->pathParameters, $this->requestAdapter);
-    }
-    
     /**
      * Instantiates a new AgentRunItemRequestBuilder and sets the default values.
      * @param array<string, mixed>|string $pathParametersOrRawUrl Path parameters for the request or a String representing the raw URL.

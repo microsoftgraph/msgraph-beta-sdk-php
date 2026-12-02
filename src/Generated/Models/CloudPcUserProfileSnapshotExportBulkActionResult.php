@@ -27,7 +27,7 @@ class CloudPcUserProfileSnapshotExportBulkActionResult extends CloudPcUserProfil
     }
 
     /**
-     * Gets the failedSnapshotIds property value. The failedSnapshotIds property
+     * Gets the failedSnapshotIds property value. Indicates the snapshot IDs that were rejected by the backend service due to input validation and didn't launch. The collection is always present but is empty when no snapshot IDs failed. Read-Only.
      * @return array<string>|null
     */
     public function getFailedSnapshotIds(): ?array {
@@ -68,7 +68,7 @@ class CloudPcUserProfileSnapshotExportBulkActionResult extends CloudPcUserProfil
     }
 
     /**
-     * Sets the failedSnapshotIds property value. The failedSnapshotIds property
+     * Sets the failedSnapshotIds property value. Indicates the snapshot IDs that were rejected by the backend service due to input validation and didn't launch. The collection is always present but is empty when no snapshot IDs failed. Read-Only.
      * @param array<string>|null $value Value to set for the failedSnapshotIds property.
     */
     public function setFailedSnapshotIds(?array $value): void {

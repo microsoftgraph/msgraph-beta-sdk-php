@@ -26,7 +26,7 @@ class ResourcePolicyRoot extends Entity implements Parsable
     }
 
     /**
-     * Gets the assignments property value. The assignments property
+     * Gets the assignments property value. The policy assignments in the tenant.
      * @return array<ResourcePolicyAssignment>|null
     */
     public function getAssignments(): ?array {
@@ -40,7 +40,7 @@ class ResourcePolicyRoot extends Entity implements Parsable
     }
 
     /**
-     * Gets the builtInDefinitions property value. The builtInDefinitions property
+     * Gets the builtInDefinitions property value. The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can't be created, updated, or deleted by callers.
      * @return array<ResourcePolicyDefinition>|null
     */
     public function getBuiltInDefinitions(): ?array {
@@ -54,7 +54,7 @@ class ResourcePolicyRoot extends Entity implements Parsable
     }
 
     /**
-     * Gets the configuration property value. The configuration property
+     * Gets the configuration property value. The tenant-wide resource policy configuration singleton.
      * @return ResourcePolicyConfiguration|null
     */
     public function getConfiguration(): ?ResourcePolicyConfiguration {
@@ -66,7 +66,7 @@ class ResourcePolicyRoot extends Entity implements Parsable
     }
 
     /**
-     * Gets the definitions property value. The definitions property
+     * Gets the definitions property value. The customer-authored policy definitions.
      * @return array<ResourcePolicyDefinition>|null
     */
     public function getDefinitions(): ?array {
@@ -80,7 +80,7 @@ class ResourcePolicyRoot extends Entity implements Parsable
     }
 
     /**
-     * Gets the deletedItems property value. The deletedItems property
+     * Gets the deletedItems property value. The container for deleted definitions and assignments.
      * @return ResourcePolicyDeletableRoot|null
     */
     public function getDeletedItems(): ?ResourcePolicyDeletableRoot {
@@ -120,7 +120,7 @@ class ResourcePolicyRoot extends Entity implements Parsable
     }
 
     /**
-     * Sets the assignments property value. The assignments property
+     * Sets the assignments property value. The policy assignments in the tenant.
      * @param array<ResourcePolicyAssignment>|null $value Value to set for the assignments property.
     */
     public function setAssignments(?array $value): void {
@@ -128,7 +128,7 @@ class ResourcePolicyRoot extends Entity implements Parsable
     }
 
     /**
-     * Sets the builtInDefinitions property value. The builtInDefinitions property
+     * Sets the builtInDefinitions property value. The read-only Microsoft-authored policy definitions available to the tenant. Built-in definitions and their previous versions can't be created, updated, or deleted by callers.
      * @param array<ResourcePolicyDefinition>|null $value Value to set for the builtInDefinitions property.
     */
     public function setBuiltInDefinitions(?array $value): void {
@@ -136,7 +136,7 @@ class ResourcePolicyRoot extends Entity implements Parsable
     }
 
     /**
-     * Sets the configuration property value. The configuration property
+     * Sets the configuration property value. The tenant-wide resource policy configuration singleton.
      * @param ResourcePolicyConfiguration|null $value Value to set for the configuration property.
     */
     public function setConfiguration(?ResourcePolicyConfiguration $value): void {
@@ -144,7 +144,7 @@ class ResourcePolicyRoot extends Entity implements Parsable
     }
 
     /**
-     * Sets the definitions property value. The definitions property
+     * Sets the definitions property value. The customer-authored policy definitions.
      * @param array<ResourcePolicyDefinition>|null $value Value to set for the definitions property.
     */
     public function setDefinitions(?array $value): void {
@@ -152,7 +152,7 @@ class ResourcePolicyRoot extends Entity implements Parsable
     }
 
     /**
-     * Sets the deletedItems property value. The deletedItems property
+     * Sets the deletedItems property value. The container for deleted definitions and assignments.
      * @param ResourcePolicyDeletableRoot|null $value Value to set for the deletedItems property.
     */
     public function setDeletedItems(?ResourcePolicyDeletableRoot $value): void {

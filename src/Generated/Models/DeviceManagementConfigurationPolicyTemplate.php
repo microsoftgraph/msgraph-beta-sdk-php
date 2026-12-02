@@ -119,6 +119,7 @@ class DeviceManagementConfigurationPolicyTemplate extends Entity implements Pars
             'settingTemplates' => fn(ParseNode $n) => $o->setSettingTemplates($n->getCollectionOfObjectValues([DeviceManagementConfigurationSettingTemplate::class, 'createFromDiscriminatorValue'])),
             'technologies' => fn(ParseNode $n) => $o->setTechnologies($n->getEnumValue(DeviceManagementConfigurationTechnologies::class)),
             'templateFamily' => fn(ParseNode $n) => $o->setTemplateFamily($n->getEnumValue(DeviceManagementConfigurationTemplateFamily::class)),
+            'templatePublisher' => fn(ParseNode $n) => $o->setTemplatePublisher($n->getStringValue()),
             'version' => fn(ParseNode $n) => $o->setVersion($n->getIntegerValue()),
         ]);
     }
@@ -198,6 +199,18 @@ class DeviceManagementConfigurationPolicyTemplate extends Entity implements Pars
     }
 
     /**
+     * Gets the templatePublisher property value. Indicates the publisher of the template.
+     * @return string|null
+    */
+    public function getTemplatePublisher(): ?string {
+        $val = $this->getBackingStore()->get('templatePublisher');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'templatePublisher'");
+    }
+
+    /**
      * Gets the version property value. Template version. Valid values 1 to 2147483647. This property is read-only.
      * @return int|null
     */
@@ -226,6 +239,7 @@ class DeviceManagementConfigurationPolicyTemplate extends Entity implements Pars
         $writer->writeCollectionOfObjectValues('settingTemplates', $this->getSettingTemplates());
         $writer->writeEnumValue('technologies', $this->getTechnologies());
         $writer->writeEnumValue('templateFamily', $this->getTemplateFamily());
+        $writer->writeStringValue('templatePublisher', $this->getTemplatePublisher());
     }
 
     /**
@@ -322,6 +336,14 @@ class DeviceManagementConfigurationPolicyTemplate extends Entity implements Pars
     */
     public function setTemplateFamily(?DeviceManagementConfigurationTemplateFamily $value): void {
         $this->getBackingStore()->set('templateFamily', $value);
+    }
+
+    /**
+     * Sets the templatePublisher property value. Indicates the publisher of the template.
+     * @param string|null $value Value to set for the templatePublisher property.
+    */
+    public function setTemplatePublisher(?string $value): void {
+        $this->getBackingStore()->set('templatePublisher', $value);
     }
 
     /**

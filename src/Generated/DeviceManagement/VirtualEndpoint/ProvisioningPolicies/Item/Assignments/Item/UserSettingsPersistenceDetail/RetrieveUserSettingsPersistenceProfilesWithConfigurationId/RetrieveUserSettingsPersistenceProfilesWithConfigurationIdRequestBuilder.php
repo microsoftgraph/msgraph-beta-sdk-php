@@ -33,10 +33,11 @@ class RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilder e
     }
 
     /**
-     * Invoke function retrieveUserSettingsPersistenceProfiles
+     * Retrieve the user storage list for Cloud PC user settings persistence under the selected Cloud PC policy assignment.
      * @param RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<RetrieveUserSettingsPersistenceProfilesWithConfigurationIdGetResponse|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-retrieveusersettingspersistenceprofiles?view=graph-rest-beta Find more info here
     */
     public function get(?RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
@@ -47,7 +48,7 @@ class RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilder e
     }
 
     /**
-     * Invoke function retrieveUserSettingsPersistenceProfiles
+     * Retrieve the user storage list for Cloud PC user settings persistence under the selected Cloud PC policy assignment.
      * @param RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
