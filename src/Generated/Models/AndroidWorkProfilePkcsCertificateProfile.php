@@ -103,10 +103,23 @@ class AndroidWorkProfilePkcsCertificateProfile extends AndroidWorkProfileCertifi
             'certificationAuthority' => fn(ParseNode $n) => $o->setCertificationAuthority($n->getStringValue()),
             'certificationAuthorityName' => fn(ParseNode $n) => $o->setCertificationAuthorityName($n->getStringValue()),
             'customSubjectAlternativeNames' => fn(ParseNode $n) => $o->setCustomSubjectAlternativeNames($n->getCollectionOfObjectValues([CustomSubjectAlternativeName::class, 'createFromDiscriminatorValue'])),
+            'keyAlgorithm' => fn(ParseNode $n) => $o->setKeyAlgorithm($n->getEnumValue(CertificateProfileKeyAlgorithm::class)),
             'managedDeviceCertificateStates' => fn(ParseNode $n) => $o->setManagedDeviceCertificateStates($n->getCollectionOfObjectValues([ManagedDeviceCertificateState::class, 'createFromDiscriminatorValue'])),
             'subjectAlternativeNameFormatString' => fn(ParseNode $n) => $o->setSubjectAlternativeNameFormatString($n->getStringValue()),
             'subjectNameFormatString' => fn(ParseNode $n) => $o->setSubjectNameFormatString($n->getStringValue()),
         ]);
+    }
+
+    /**
+     * Gets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+     * @return CertificateProfileKeyAlgorithm|null
+    */
+    public function getKeyAlgorithm(): ?CertificateProfileKeyAlgorithm {
+        $val = $this->getBackingStore()->get('keyAlgorithm');
+        if (is_null($val) || $val instanceof CertificateProfileKeyAlgorithm) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'keyAlgorithm'");
     }
 
     /**
@@ -158,6 +171,7 @@ class AndroidWorkProfilePkcsCertificateProfile extends AndroidWorkProfileCertifi
         $writer->writeStringValue('certificationAuthority', $this->getCertificationAuthority());
         $writer->writeStringValue('certificationAuthorityName', $this->getCertificationAuthorityName());
         $writer->writeCollectionOfObjectValues('customSubjectAlternativeNames', $this->getCustomSubjectAlternativeNames());
+        $writer->writeEnumValue('keyAlgorithm', $this->getKeyAlgorithm());
         $writer->writeCollectionOfObjectValues('managedDeviceCertificateStates', $this->getManagedDeviceCertificateStates());
         $writer->writeStringValue('subjectAlternativeNameFormatString', $this->getSubjectAlternativeNameFormatString());
         $writer->writeStringValue('subjectNameFormatString', $this->getSubjectNameFormatString());
@@ -201,6 +215,14 @@ class AndroidWorkProfilePkcsCertificateProfile extends AndroidWorkProfileCertifi
     */
     public function setCustomSubjectAlternativeNames(?array $value): void {
         $this->getBackingStore()->set('customSubjectAlternativeNames', $value);
+    }
+
+    /**
+     * Sets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+     * @param CertificateProfileKeyAlgorithm|null $value Value to set for the keyAlgorithm property.
+    */
+    public function setKeyAlgorithm(?CertificateProfileKeyAlgorithm $value): void {
+        $this->getBackingStore()->set('keyAlgorithm', $value);
     }
 
     /**

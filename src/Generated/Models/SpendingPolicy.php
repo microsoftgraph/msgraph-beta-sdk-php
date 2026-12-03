@@ -38,6 +38,18 @@ class SpendingPolicy extends Entity implements Parsable
     }
 
     /**
+     * Gets the billingInstrument property value. The complete provisioning target for pay-as-you-go billing. Optional at creation; omissionpreserves the existing billing behavior. A supplied object must contain all three billingcoordinates. Null, empty, and partial objects do not select defaults or clear the instrument.Applies only when the resulting billingMethods includes payAsYouGo; otherwise the coordinatesare ignored after schema validation. Required when PATCH changes stored funding fromnon-pay-as-you-go to pay-as-you-go, including combined prepaid and pay-as-you-go funding.Supplying this object does not define a partial-update or already-pay-as-you-go replacement API.
+     * @return CostManagementBillingInstrument|null
+    */
+    public function getBillingInstrument(): ?CostManagementBillingInstrument {
+        $val = $this->getBackingStore()->get('billingInstrument');
+        if (is_null($val) || $val instanceof CostManagementBillingInstrument) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'billingInstrument'");
+    }
+
+    /**
      * Gets the billingMethods property value. How Copilot consumption is billed when more than one method may apply. This is a flags enum,so combined values such as prepaidCredits,payAsYouGo are valid.
      * @return CostManagementBillingMethods|null
     */
@@ -104,6 +116,7 @@ class SpendingPolicy extends Entity implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return array_merge(parent::getFieldDeserializers(), [
+            'billingInstrument' => fn(ParseNode $n) => $o->setBillingInstrument($n->getObjectValue([CostManagementBillingInstrument::class, 'createFromDiscriminatorValue'])),
             'billingMethods' => fn(ParseNode $n) => $o->setBillingMethods($n->getEnumValue(CostManagementBillingMethods::class)),
             'createdBy' => fn(ParseNode $n) => $o->setCreatedBy($n->getObjectValue([IdentitySet::class, 'createFromDiscriminatorValue'])),
             'createdDateTime' => fn(ParseNode $n) => $o->setCreatedDateTime($n->getDateTimeValue()),
@@ -198,6 +211,7 @@ class SpendingPolicy extends Entity implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         parent::serialize($writer);
+        $writer->writeObjectValue('billingInstrument', $this->getBillingInstrument());
         $writer->writeEnumValue('billingMethods', $this->getBillingMethods());
         $writer->writeObjectValue('createdBy', $this->getCreatedBy());
         $writer->writeStringValue('displayName', $this->getDisplayName());
@@ -207,6 +221,14 @@ class SpendingPolicy extends Entity implements Parsable
         $writer->writeObjectValue('perUserLimit', $this->getPerUserLimit());
         $writer->writeCollectionOfObjectValues('serviceSettings', $this->getServiceSettings());
         $writer->writeEnumValue('status', $this->getStatus());
+    }
+
+    /**
+     * Sets the billingInstrument property value. The complete provisioning target for pay-as-you-go billing. Optional at creation; omissionpreserves the existing billing behavior. A supplied object must contain all three billingcoordinates. Null, empty, and partial objects do not select defaults or clear the instrument.Applies only when the resulting billingMethods includes payAsYouGo; otherwise the coordinatesare ignored after schema validation. Required when PATCH changes stored funding fromnon-pay-as-you-go to pay-as-you-go, including combined prepaid and pay-as-you-go funding.Supplying this object does not define a partial-update or already-pay-as-you-go replacement API.
+     * @param CostManagementBillingInstrument|null $value Value to set for the billingInstrument property.
+    */
+    public function setBillingInstrument(?CostManagementBillingInstrument $value): void {
+        $this->getBackingStore()->set('billingInstrument', $value);
     }
 
     /**

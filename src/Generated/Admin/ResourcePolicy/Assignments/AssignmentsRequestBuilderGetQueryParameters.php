@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\Admin\ResourcePolicy\Assignments;
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Get assignments from admin
+ * Get the resourcePolicyAssignment objects in the tenant.
 */
 class AssignmentsRequestBuilderGetQueryParameters 
 {

@@ -80,6 +80,18 @@ class MacOSScepCertificateProfile extends MacOSCertificateProfileBase implements
     }
 
     /**
+     * Gets the eccCurve property value. Elliptic curve requested when keyAlgorithm is ecc. The property must be null for RSA certificates.
+     * @return EccCurve|null
+    */
+    public function getEccCurve(): ?EccCurve {
+        $val = $this->getBackingStore()->get('eccCurve');
+        if (is_null($val) || $val instanceof EccCurve) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'eccCurve'");
+    }
+
+    /**
      * Gets the extendedKeyUsages property value. Extended Key Usage (EKU) settings. This collection can contain a maximum of 500 elements.
      * @return array<ExtendedKeyUsage>|null
     */
@@ -104,8 +116,10 @@ class MacOSScepCertificateProfile extends MacOSCertificateProfileBase implements
             'certificateStore' => fn(ParseNode $n) => $o->setCertificateStore($n->getEnumValue(CertificateStore::class)),
             'customSubjectAlternativeNames' => fn(ParseNode $n) => $o->setCustomSubjectAlternativeNames($n->getCollectionOfObjectValues([CustomSubjectAlternativeName::class, 'createFromDiscriminatorValue'])),
             'deploymentChannel' => fn(ParseNode $n) => $o->setDeploymentChannel($n->getEnumValue(AppleDeploymentChannel::class)),
+            'eccCurve' => fn(ParseNode $n) => $o->setEccCurve($n->getEnumValue(EccCurve::class)),
             'extendedKeyUsages' => fn(ParseNode $n) => $o->setExtendedKeyUsages($n->getCollectionOfObjectValues([ExtendedKeyUsage::class, 'createFromDiscriminatorValue'])),
             'hashAlgorithm' => fn(ParseNode $n) => $o->setHashAlgorithm($n->getEnumValue(HashAlgorithms::class)),
+            'keyAlgorithm' => fn(ParseNode $n) => $o->setKeyAlgorithm($n->getEnumValue(CertificateProfileKeyAlgorithm::class)),
             'keySize' => fn(ParseNode $n) => $o->setKeySize($n->getEnumValue(KeySize::class)),
             'keyUsage' => fn(ParseNode $n) => $o->setKeyUsage($n->getEnumValue(KeyUsages::class)),
             'managedDeviceCertificateStates' => fn(ParseNode $n) => $o->setManagedDeviceCertificateStates($n->getCollectionOfObjectValues([ManagedDeviceCertificateState::class, 'createFromDiscriminatorValue'])),
@@ -136,7 +150,19 @@ class MacOSScepCertificateProfile extends MacOSCertificateProfileBase implements
     }
 
     /**
-     * Gets the keySize property value. Key Size Options.
+     * Gets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+     * @return CertificateProfileKeyAlgorithm|null
+    */
+    public function getKeyAlgorithm(): ?CertificateProfileKeyAlgorithm {
+        $val = $this->getBackingStore()->get('keyAlgorithm');
+        if (is_null($val) || $val instanceof CertificateProfileKeyAlgorithm) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'keyAlgorithm'");
+    }
+
+    /**
+     * Gets the keySize property value. SCEP Key Size. Possible values are: size1024, size2048, size4096.
      * @return KeySize|null
     */
     public function getKeySize(): ?KeySize {
@@ -233,8 +259,10 @@ class MacOSScepCertificateProfile extends MacOSCertificateProfileBase implements
         $writer->writeEnumValue('certificateStore', $this->getCertificateStore());
         $writer->writeCollectionOfObjectValues('customSubjectAlternativeNames', $this->getCustomSubjectAlternativeNames());
         $writer->writeEnumValue('deploymentChannel', $this->getDeploymentChannel());
+        $writer->writeEnumValue('eccCurve', $this->getEccCurve());
         $writer->writeCollectionOfObjectValues('extendedKeyUsages', $this->getExtendedKeyUsages());
         $writer->writeEnumValue('hashAlgorithm', $this->getHashAlgorithm());
+        $writer->writeEnumValue('keyAlgorithm', $this->getKeyAlgorithm());
         $writer->writeEnumValue('keySize', $this->getKeySize());
         $writer->writeEnumValue('keyUsage', $this->getKeyUsage());
         $writer->writeCollectionOfObjectValues('managedDeviceCertificateStates', $this->getManagedDeviceCertificateStates());
@@ -277,6 +305,14 @@ class MacOSScepCertificateProfile extends MacOSCertificateProfileBase implements
     }
 
     /**
+     * Sets the eccCurve property value. Elliptic curve requested when keyAlgorithm is ecc. The property must be null for RSA certificates.
+     * @param EccCurve|null $value Value to set for the eccCurve property.
+    */
+    public function setEccCurve(?EccCurve $value): void {
+        $this->getBackingStore()->set('eccCurve', $value);
+    }
+
+    /**
      * Sets the extendedKeyUsages property value. Extended Key Usage (EKU) settings. This collection can contain a maximum of 500 elements.
      * @param array<ExtendedKeyUsage>|null $value Value to set for the extendedKeyUsages property.
     */
@@ -293,7 +329,15 @@ class MacOSScepCertificateProfile extends MacOSCertificateProfileBase implements
     }
 
     /**
-     * Sets the keySize property value. Key Size Options.
+     * Sets the keyAlgorithm property value. Key algorithm requested for the certificate. If omitted, the service uses RSA for backward compatibility. The value cannot be changed after creation.
+     * @param CertificateProfileKeyAlgorithm|null $value Value to set for the keyAlgorithm property.
+    */
+    public function setKeyAlgorithm(?CertificateProfileKeyAlgorithm $value): void {
+        $this->getBackingStore()->set('keyAlgorithm', $value);
+    }
+
+    /**
+     * Sets the keySize property value. SCEP Key Size. Possible values are: size1024, size2048, size4096.
      * @param KeySize|null $value Value to set for the keySize property.
     */
     public function setKeySize(?KeySize $value): void {

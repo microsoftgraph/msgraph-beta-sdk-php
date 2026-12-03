@@ -80,7 +80,6 @@ class InvestigationSession extends Entity implements Parsable
             'initiatedBy' => fn(ParseNode $n) => $o->setInitiatedBy($n->getObjectValue([InvestigationIdentitySet::class, 'createFromDiscriminatorValue'])),
             'inputs' => fn(ParseNode $n) => $o->setInputs($n->getCollectionOfObjectValues([InvestigationInput::class, 'createFromDiscriminatorValue'])),
             'lastModifiedDateTime' => fn(ParseNode $n) => $o->setLastModifiedDateTime($n->getDateTimeValue()),
-            'messages' => fn(ParseNode $n) => $o->setMessages($n->getCollectionOfObjectValues([InvestigationMessage::class, 'createFromDiscriminatorValue'])),
             'outputs' => fn(ParseNode $n) => $o->setOutputs($n->getCollectionOfObjectValues([InvestigationOutput::class, 'createFromDiscriminatorValue'])),
             'playbookDefinition' => fn(ParseNode $n) => $o->setPlaybookDefinition($n->getObjectValue([PlaybookDefinition::class, 'createFromDiscriminatorValue'])),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(LongRunningOperationStatus::class)),
@@ -132,20 +131,6 @@ class InvestigationSession extends Entity implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'lastModifiedDateTime'");
-    }
-
-    /**
-     * Gets the messages property value. Read-only aggregate references to the same investigation messages contained by this session's agent runs. id maps backend messageId and is unique across the session; the canonical identity belongs to the owning run. The provider preserves owning-run authorization, list/keyed GET with $select and server-driven paging. No direct or deep insert; this schema requirement does not attest runtime implementation.
-     * @return array<InvestigationMessage>|null
-    */
-    public function getMessages(): ?array {
-        $val = $this->getBackingStore()->get('messages');
-        if (is_array($val) || is_null($val)) {
-            TypeUtils::validateCollectionValues($val, InvestigationMessage::class);
-            /** @var array<InvestigationMessage>|null $val */
-            return $val;
-        }
-        throw new \UnexpectedValueException("Invalid type found in backing store for 'messages'");
     }
 
     /**
@@ -220,7 +205,6 @@ class InvestigationSession extends Entity implements Parsable
         parent::serialize($writer);
         $writer->writeCollectionOfObjectValues('agentRuns', $this->getAgentRuns());
         $writer->writeCollectionOfObjectValues('inputs', $this->getInputs());
-        $writer->writeCollectionOfObjectValues('messages', $this->getMessages());
         $writer->writeCollectionOfObjectValues('outputs', $this->getOutputs());
         $writer->writeObjectValue('playbookDefinition', $this->getPlaybookDefinition());
         $writer->writeEnumValue('status', $this->getStatus());
@@ -272,14 +256,6 @@ class InvestigationSession extends Entity implements Parsable
     */
     public function setLastModifiedDateTime(?DateTime $value): void {
         $this->getBackingStore()->set('lastModifiedDateTime', $value);
-    }
-
-    /**
-     * Sets the messages property value. Read-only aggregate references to the same investigation messages contained by this session's agent runs. id maps backend messageId and is unique across the session; the canonical identity belongs to the owning run. The provider preserves owning-run authorization, list/keyed GET with $select and server-driven paging. No direct or deep insert; this schema requirement does not attest runtime implementation.
-     * @param array<InvestigationMessage>|null $value Value to set for the messages property.
-    */
-    public function setMessages(?array $value): void {
-        $this->getBackingStore()->set('messages', $value);
     }
 
     /**

@@ -6,6 +6,8 @@ use Exception;
 use Http\Promise\Promise;
 use Microsoft\Graph\Beta\Generated\DeviceManagement\VirtualEndpoint\ManagedLicenses\Count\CountRequestBuilder;
 use Microsoft\Graph\Beta\Generated\DeviceManagement\VirtualEndpoint\ManagedLicenses\Item\CloudPcManagedLicenseItemRequestBuilder;
+use Microsoft\Graph\Beta\Generated\DeviceManagement\VirtualEndpoint\ManagedLicenses\RetrieveManagedLicenseOperationWithOperationRequestId\RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder;
+use Microsoft\Graph\Beta\Generated\DeviceManagement\VirtualEndpoint\ManagedLicenses\SubmitManagedLicenseOperation\SubmitManagedLicenseOperationRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Models\CloudPcManagedLicense;
 use Microsoft\Graph\Beta\Generated\Models\CloudPcManagedLicenseCollectionResponse;
 use Microsoft\Graph\Beta\Generated\Models\ODataErrors\ODataError;
@@ -24,6 +26,13 @@ class ManagedLicensesRequestBuilder extends BaseRequestBuilder
     */
     public function count(): CountRequestBuilder {
         return new CountRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to call the submitManagedLicenseOperation method.
+    */
+    public function submitManagedLicenseOperation(): SubmitManagedLicenseOperationRequestBuilder {
+        return new SubmitManagedLicenseOperationRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**
@@ -79,6 +88,15 @@ class ManagedLicensesRequestBuilder extends BaseRequestBuilder
                 'XXX' => [ODataError::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [CloudPcManagedLicense::class, 'createFromDiscriminatorValue'], $errorMappings);
+    }
+
+    /**
+     * Provides operations to call the retrieveManagedLicenseOperation method.
+     * @param string $operationRequestId Usage: operationRequestId='{operationRequestId}'
+     * @return RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder
+    */
+    public function retrieveManagedLicenseOperationWithOperationRequestId(string $operationRequestId): RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder {
+        return new RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder($this->pathParameters, $this->requestAdapter, $operationRequestId);
     }
 
     /**

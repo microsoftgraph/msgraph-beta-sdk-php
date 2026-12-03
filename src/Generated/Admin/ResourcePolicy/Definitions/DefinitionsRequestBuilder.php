@@ -52,10 +52,11 @@ class DefinitionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get definitions from admin
+     * Get the customer-authored resourcePolicyDefinition objects in the tenant.
      * @param DefinitionsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ResourcePolicyDefinitionCollectionResponse|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/resourcepolicyroot-list-definitions?view=graph-rest-beta Find more info here
     */
     public function get(?DefinitionsRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
@@ -66,11 +67,12 @@ class DefinitionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Create new navigation property to definitions for admin
+     * Create a new resourcePolicyDefinition object. Supply a customer-authored Rego policy as JSON or plain text. For JSON requests, supply uniqueName and the JSON-escaped Rego text in rule.policy. For plain-text create requests, supply the Rego policy as the entire body; the service derives uniqueName from the package name. The service extracts the definition's unique name and semantic version from the Rego package name, and its descriptive metadata, parameter schema, and applicability information from metadata. Microsoft-authored built-in definitions are read-only. Creating a definition doesn't activate it. To apply the policy, create a resourcePolicyAssignment that references a specific definition version and specifies parameter values, enabled status, and enforcement mode. For policy structure, metadata, parameters, and examples, see Author policies with Rego.
      * @param ResourcePolicyDefinition $body The request body
      * @param DefinitionsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ResourcePolicyDefinition|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/resourcepolicydefinition-create?view=graph-rest-beta Find more info here
     */
     public function post(ResourcePolicyDefinition $body, ?DefinitionsRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
@@ -81,7 +83,7 @@ class DefinitionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get definitions from admin
+     * Get the customer-authored resourcePolicyDefinition objects in the tenant.
      * @param DefinitionsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
@@ -102,7 +104,7 @@ class DefinitionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Create new navigation property to definitions for admin
+     * Create a new resourcePolicyDefinition object. Supply a customer-authored Rego policy as JSON or plain text. For JSON requests, supply uniqueName and the JSON-escaped Rego text in rule.policy. For plain-text create requests, supply the Rego policy as the entire body; the service derives uniqueName from the package name. The service extracts the definition's unique name and semantic version from the Rego package name, and its descriptive metadata, parameter schema, and applicability information from metadata. Microsoft-authored built-in definitions are read-only. Creating a definition doesn't activate it. To apply the policy, create a resourcePolicyAssignment that references a specific definition version and specifies parameter values, enabled status, and enforcement mode. For policy structure, metadata, parameters, and examples, see Author policies with Rego.
      * @param ResourcePolicyDefinition $body The request body
      * @param DefinitionsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

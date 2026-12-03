@@ -13,4 +13,5 @@ class WiFiSecurityType extends Enum {
     public const WPA2_ENTERPRISE = "wpa2Enterprise";
     public const UNKNOWN_FUTURE_VALUE = "unknownFutureValue";
     public const WPA3_PERSONAL = "wpa3Personal";
+    public const WPA3_ENTERPRISE192_BIT = "wpa3Enterprise192Bit";
 }

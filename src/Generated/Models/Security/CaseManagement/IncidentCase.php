@@ -162,6 +162,18 @@ class IncidentCase extends EscapedCase implements Parsable
     }
 
     /**
+     * Gets the description property value. The description of the incident case. Nullable. Separate from summary.
+     * @return string|null
+    */
+    public function getDescription(): ?string {
+        $val = $this->getBackingStore()->get('description');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'description'");
+    }
+
+    /**
      * Gets the detectionSources property value. The detection sources that identified the incident. Supports $filter.
      * @return array<string>|null
     */
@@ -279,6 +291,7 @@ class IncidentCase extends EscapedCase implements Parsable
                 /** @var array<string>|null $val */
                 $this->setDataStreams($val);
             },
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'detectionSources' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
                 if (is_array($val)) {
@@ -670,6 +683,7 @@ class IncidentCase extends EscapedCase implements Parsable
         $writer->writeCollectionOfPrimitiveValues('cloudScopes', $this->getCloudScopes());
         $writer->writeCollectionOfPrimitiveValues('dataSensitivityLabels', $this->getDataSensitivityLabels());
         $writer->writeCollectionOfPrimitiveValues('dataStreams', $this->getDataStreams());
+        $writer->writeStringValue('description', $this->getDescription());
         $writer->writeCollectionOfPrimitiveValues('detectionSources', $this->getDetectionSources());
         $writer->writeEnumValue('determination', $this->getDetermination());
         $writer->writeDateTimeValue('dueDateTime', $this->getDueDateTime());
@@ -775,6 +789,14 @@ class IncidentCase extends EscapedCase implements Parsable
     */
     public function setDataStreams(?array $value): void {
         $this->getBackingStore()->set('dataStreams', $value);
+    }
+
+    /**
+     * Sets the description property value. The description of the incident case. Nullable. Separate from summary.
+     * @param string|null $value Value to set for the description property.
+    */
+    public function setDescription(?string $value): void {
+        $this->getBackingStore()->set('description', $value);
     }
 
     /**

@@ -75,7 +75,7 @@ class PrintJob extends Entity implements Parsable
     }
 
     /**
-     * Gets the createdDateTime property value. The DateTimeOffset when the job was created. Read-only.
+     * Gets the createdDateTime property value. The date and time when the job was created. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. Read-only.
      * @return DateTime|null
     */
     public function getCreatedDateTime(): ?DateTime {
@@ -142,6 +142,7 @@ class PrintJob extends Entity implements Parsable
             'isFetchable' => fn(ParseNode $n) => $o->setIsFetchable($n->getBooleanValue()),
             'redirectedFrom' => fn(ParseNode $n) => $o->setRedirectedFrom($n->getStringValue()),
             'redirectedTo' => fn(ParseNode $n) => $o->setRedirectedTo($n->getStringValue()),
+            'releasedDateTime' => fn(ParseNode $n) => $o->setReleasedDateTime($n->getDateTimeValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getObjectValue([PrintJobStatus::class, 'createFromDiscriminatorValue'])),
             'tasks' => fn(ParseNode $n) => $o->setTasks($n->getCollectionOfObjectValues([PrintTask::class, 'createFromDiscriminatorValue'])),
         ]);
@@ -181,6 +182,18 @@ class PrintJob extends Entity implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'redirectedTo'");
+    }
+
+    /**
+     * Gets the releasedDateTime property value. The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z.
+     * @return DateTime|null
+    */
+    public function getReleasedDateTime(): ?DateTime {
+        $val = $this->getBackingStore()->get('releasedDateTime');
+        if (is_null($val) || $val instanceof DateTime) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'releasedDateTime'");
     }
 
     /**
@@ -226,6 +239,7 @@ class PrintJob extends Entity implements Parsable
         $writer->writeBooleanValue('isFetchable', $this->getIsFetchable());
         $writer->writeStringValue('redirectedFrom', $this->getRedirectedFrom());
         $writer->writeStringValue('redirectedTo', $this->getRedirectedTo());
+        $writer->writeDateTimeValue('releasedDateTime', $this->getReleasedDateTime());
         $writer->writeObjectValue('status', $this->getStatus());
         $writer->writeCollectionOfObjectValues('tasks', $this->getTasks());
     }
@@ -263,7 +277,7 @@ class PrintJob extends Entity implements Parsable
     }
 
     /**
-     * Sets the createdDateTime property value. The DateTimeOffset when the job was created. Read-only.
+     * Sets the createdDateTime property value. The date and time when the job was created. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z. Read-only.
      * @param DateTime|null $value Value to set for the createdDateTime property.
     */
     public function setCreatedDateTime(?DateTime $value): void {
@@ -316,6 +330,14 @@ class PrintJob extends Entity implements Parsable
     */
     public function setRedirectedTo(?string $value): void {
         $this->getBackingStore()->set('redirectedTo', $value);
+    }
+
+    /**
+     * Sets the releasedDateTime property value. The date and time when the print job was released for printing. This property can be absent for jobs that aren't released. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z.
+     * @param DateTime|null $value Value to set for the releasedDateTime property.
+    */
+    public function setReleasedDateTime(?DateTime $value): void {
+        $this->getBackingStore()->set('releasedDateTime', $value);
     }
 
     /**

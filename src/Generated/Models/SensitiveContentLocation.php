@@ -32,6 +32,13 @@ class SensitiveContentLocation implements AdditionalDataHolder, BackedModel, Par
      * @return SensitiveContentLocation
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): SensitiveContentLocation {
+        $mappingValueNode = $parseNode->getChildNode("@odata.type");
+        if ($mappingValueNode !== null) {
+            $mappingValue = $mappingValueNode->getStringValue();
+            switch ($mappingValue) {
+                case '#microsoft.graph.classificationGradingContentLocation': return new ClassificationGradingContentLocation();
+            }
+        }
         return new SensitiveContentLocation();
     }
 

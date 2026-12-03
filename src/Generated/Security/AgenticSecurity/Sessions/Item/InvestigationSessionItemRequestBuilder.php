@@ -9,7 +9,6 @@ use Microsoft\Graph\Beta\Generated\Models\ODataErrors\ODataError;
 use Microsoft\Graph\Beta\Generated\Security\AgenticSecurity\Sessions\Item\AgentRuns\AgentRunsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Security\AgenticSecurity\Sessions\Item\Cancel\CancelRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Security\AgenticSecurity\Sessions\Item\Inputs\InputsRequestBuilder;
-use Microsoft\Graph\Beta\Generated\Security\AgenticSecurity\Sessions\Item\Messages\MessagesRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Security\AgenticSecurity\Sessions\Item\Outputs\OutputsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Security\AgenticSecurity\Sessions\Item\PlaybookDefinition\PlaybookDefinitionRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
@@ -41,13 +40,6 @@ class InvestigationSessionItemRequestBuilder extends BaseRequestBuilder
     */
     public function inputs(): InputsRequestBuilder {
         return new InputsRequestBuilder($this->pathParameters, $this->requestAdapter);
-    }
-    
-    /**
-     * Provides operations to manage the messages property of the microsoft.graph.investigationSession entity.
-    */
-    public function messages(): MessagesRequestBuilder {
-        return new MessagesRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

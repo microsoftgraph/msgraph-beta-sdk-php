@@ -27,7 +27,7 @@ class CloudPcUserProfileSnapshotCreateBulkActionResult extends CloudPcUserProfil
     }
 
     /**
-     * Gets the failedCloudProfileIds property value. The failedCloudProfileIds property
+     * Gets the failedCloudProfileIds property value. Indicates the cloud profile IDs that were rejected by the backend service due to input validation and did not launch. The collection is always present but is empty when no cloud profile IDs failed. Read-Only.
      * @return array<string>|null
     */
     public function getFailedCloudProfileIds(): ?array {
@@ -68,7 +68,7 @@ class CloudPcUserProfileSnapshotCreateBulkActionResult extends CloudPcUserProfil
     }
 
     /**
-     * Sets the failedCloudProfileIds property value. The failedCloudProfileIds property
+     * Sets the failedCloudProfileIds property value. Indicates the cloud profile IDs that were rejected by the backend service due to input validation and did not launch. The collection is always present but is empty when no cloud profile IDs failed. Read-Only.
      * @param array<string>|null $value Value to set for the failedCloudProfileIds property.
     */
     public function setFailedCloudProfileIds(?array $value): void {

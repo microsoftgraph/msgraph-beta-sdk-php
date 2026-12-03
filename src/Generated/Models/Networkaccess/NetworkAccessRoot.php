@@ -87,6 +87,7 @@ class NetworkAccessRoot extends Entity implements Parsable
             'threatIntelligencePolicies' => fn(ParseNode $n) => $o->setThreatIntelligencePolicies($n->getCollectionOfObjectValues([ThreatIntelligencePolicy::class, 'createFromDiscriminatorValue'])),
             'tls' => fn(ParseNode $n) => $o->setTls($n->getObjectValue([TlsTermination::class, 'createFromDiscriminatorValue'])),
             'tlsInspectionPolicies' => fn(ParseNode $n) => $o->setTlsInspectionPolicies($n->getCollectionOfObjectValues([TlsInspectionPolicy::class, 'createFromDiscriminatorValue'])),
+            'webFilteringPolicies' => fn(ParseNode $n) => $o->setWebFilteringPolicies($n->getCollectionOfObjectValues([WebFilteringPolicy::class, 'createFromDiscriminatorValue'])),
         ]);
     }
 
@@ -235,6 +236,20 @@ class NetworkAccessRoot extends Entity implements Parsable
     }
 
     /**
+     * Gets the webFilteringPolicies property value. The web filtering policies that define how Global Secure Access allows or blocks web traffic.
+     * @return array<WebFilteringPolicy>|null
+    */
+    public function getWebFilteringPolicies(): ?array {
+        $val = $this->getBackingStore()->get('webFilteringPolicies');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, WebFilteringPolicy::class);
+            /** @var array<WebFilteringPolicy>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'webFilteringPolicies'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -254,6 +269,7 @@ class NetworkAccessRoot extends Entity implements Parsable
         $writer->writeCollectionOfObjectValues('threatIntelligencePolicies', $this->getThreatIntelligencePolicies());
         $writer->writeObjectValue('tls', $this->getTls());
         $writer->writeCollectionOfObjectValues('tlsInspectionPolicies', $this->getTlsInspectionPolicies());
+        $writer->writeCollectionOfObjectValues('webFilteringPolicies', $this->getWebFilteringPolicies());
     }
 
     /**
@@ -366,6 +382,14 @@ class NetworkAccessRoot extends Entity implements Parsable
     */
     public function setTlsInspectionPolicies(?array $value): void {
         $this->getBackingStore()->set('tlsInspectionPolicies', $value);
+    }
+
+    /**
+     * Sets the webFilteringPolicies property value. The web filtering policies that define how Global Secure Access allows or blocks web traffic.
+     * @param array<WebFilteringPolicy>|null $value Value to set for the webFilteringPolicies property.
+    */
+    public function setWebFilteringPolicies(?array $value): void {
+        $this->getBackingStore()->set('webFilteringPolicies', $value);
     }
 
 }

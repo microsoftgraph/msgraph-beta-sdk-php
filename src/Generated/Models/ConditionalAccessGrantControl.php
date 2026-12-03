@@ -14,4 +14,5 @@ class ConditionalAccessGrantControl extends Enum {
     public const PASSWORD_CHANGE = "passwordChange";
     public const UNKNOWN_FUTURE_VALUE = "unknownFutureValue";
     public const RISK_REMEDIATION = "riskRemediation";
+    public const VERIFIED_I_D = "verifiedID";
 }

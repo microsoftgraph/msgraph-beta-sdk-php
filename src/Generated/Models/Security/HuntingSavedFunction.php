@@ -1,0 +1,332 @@
+<?php
+
+namespace Microsoft\Graph\Beta\Generated\Models\Security;
+
+use DateTime;
+use Microsoft\Graph\Beta\Generated\Models\Entity;
+use Microsoft\Kiota\Abstractions\Serialization\Parsable;
+use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
+use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
+
+class HuntingSavedFunction extends Entity implements Parsable 
+{
+    /**
+     * Instantiates a new HuntingSavedFunction and sets the default values.
+    */
+    public function __construct() {
+        parent::__construct();
+    }
+
+    /**
+     * Creates a new instance of the appropriate class based on discriminator value
+     * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
+     * @return HuntingSavedFunction
+    */
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): HuntingSavedFunction {
+        return new HuntingSavedFunction();
+    }
+
+    /**
+     * Gets the body property value. The body property
+     * @return string|null
+    */
+    public function getBody(): ?string {
+        $val = $this->getBackingStore()->get('body');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'body'");
+    }
+
+    /**
+     * Gets the createdBy property value. The createdBy property
+     * @return string|null
+    */
+    public function getCreatedBy(): ?string {
+        $val = $this->getBackingStore()->get('createdBy');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'createdBy'");
+    }
+
+    /**
+     * Gets the description property value. The description property
+     * @return string|null
+    */
+    public function getDescription(): ?string {
+        $val = $this->getBackingStore()->get('description');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'description'");
+    }
+
+    /**
+     * The deserialization information for the current model
+     * @return array<string, callable(ParseNode): void>
+    */
+    public function getFieldDeserializers(): array {
+        $o = $this;
+        return array_merge(parent::getFieldDeserializers(), [
+            'body' => fn(ParseNode $n) => $o->setBody($n->getStringValue()),
+            'createdBy' => fn(ParseNode $n) => $o->setCreatedBy($n->getStringValue()),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
+            'functionType' => fn(ParseNode $n) => $o->setFunctionType($n->getEnumValue(HuntingFunctionType::class)),
+            'inputParameters' => fn(ParseNode $n) => $o->setInputParameters($n->getCollectionOfObjectValues([HuntingSchemaFunctionParameter::class, 'createFromDiscriminatorValue'])),
+            'isReadOnly' => fn(ParseNode $n) => $o->setIsReadOnly($n->getBooleanValue()),
+            'isShared' => fn(ParseNode $n) => $o->setIsShared($n->getBooleanValue()),
+            'lastModifiedBy' => fn(ParseNode $n) => $o->setLastModifiedBy($n->getStringValue()),
+            'lastModifiedDateTime' => fn(ParseNode $n) => $o->setLastModifiedDateTime($n->getDateTimeValue()),
+            'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
+            'outputColumns' => fn(ParseNode $n) => $o->setOutputColumns($n->getCollectionOfObjectValues([HuntingSchemaTableColumn::class, 'createFromDiscriminatorValue'])),
+            'path' => fn(ParseNode $n) => $o->setPath($n->getStringValue()),
+            'resourceId' => fn(ParseNode $n) => $o->setResourceId($n->getStringValue()),
+        ]);
+    }
+
+    /**
+     * Gets the functionType property value. The functionType property
+     * @return HuntingFunctionType|null
+    */
+    public function getFunctionType(): ?HuntingFunctionType {
+        $val = $this->getBackingStore()->get('functionType');
+        if (is_null($val) || $val instanceof HuntingFunctionType) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'functionType'");
+    }
+
+    /**
+     * Gets the inputParameters property value. The inputParameters property
+     * @return array<HuntingSchemaFunctionParameter>|null
+    */
+    public function getInputParameters(): ?array {
+        $val = $this->getBackingStore()->get('inputParameters');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, HuntingSchemaFunctionParameter::class);
+            /** @var array<HuntingSchemaFunctionParameter>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'inputParameters'");
+    }
+
+    /**
+     * Gets the isReadOnly property value. The isReadOnly property
+     * @return bool|null
+    */
+    public function getIsReadOnly(): ?bool {
+        $val = $this->getBackingStore()->get('isReadOnly');
+        if (is_null($val) || is_bool($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'isReadOnly'");
+    }
+
+    /**
+     * Gets the isShared property value. The isShared property
+     * @return bool|null
+    */
+    public function getIsShared(): ?bool {
+        $val = $this->getBackingStore()->get('isShared');
+        if (is_null($val) || is_bool($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'isShared'");
+    }
+
+    /**
+     * Gets the lastModifiedBy property value. The lastModifiedBy property
+     * @return string|null
+    */
+    public function getLastModifiedBy(): ?string {
+        $val = $this->getBackingStore()->get('lastModifiedBy');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'lastModifiedBy'");
+    }
+
+    /**
+     * Gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * @return DateTime|null
+    */
+    public function getLastModifiedDateTime(): ?DateTime {
+        $val = $this->getBackingStore()->get('lastModifiedDateTime');
+        if (is_null($val) || $val instanceof DateTime) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'lastModifiedDateTime'");
+    }
+
+    /**
+     * Gets the name property value. The name property
+     * @return string|null
+    */
+    public function getName(): ?string {
+        $val = $this->getBackingStore()->get('name');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'name'");
+    }
+
+    /**
+     * Gets the outputColumns property value. The outputColumns property
+     * @return array<HuntingSchemaTableColumn>|null
+    */
+    public function getOutputColumns(): ?array {
+        $val = $this->getBackingStore()->get('outputColumns');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, HuntingSchemaTableColumn::class);
+            /** @var array<HuntingSchemaTableColumn>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'outputColumns'");
+    }
+
+    /**
+     * Gets the path property value. The path property
+     * @return string|null
+    */
+    public function getPath(): ?string {
+        $val = $this->getBackingStore()->get('path');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'path'");
+    }
+
+    /**
+     * Gets the resourceId property value. The resourceId property
+     * @return string|null
+    */
+    public function getResourceId(): ?string {
+        $val = $this->getBackingStore()->get('resourceId');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'resourceId'");
+    }
+
+    /**
+     * Serializes information the current object
+     * @param SerializationWriter $writer Serialization writer to use to serialize this model
+    */
+    public function serialize(SerializationWriter $writer): void {
+        parent::serialize($writer);
+        $writer->writeStringValue('body', $this->getBody());
+        $writer->writeStringValue('description', $this->getDescription());
+        $writer->writeEnumValue('functionType', $this->getFunctionType());
+        $writer->writeCollectionOfObjectValues('inputParameters', $this->getInputParameters());
+        $writer->writeBooleanValue('isShared', $this->getIsShared());
+        $writer->writeStringValue('name', $this->getName());
+        $writer->writeStringValue('path', $this->getPath());
+    }
+
+    /**
+     * Sets the body property value. The body property
+     * @param string|null $value Value to set for the body property.
+    */
+    public function setBody(?string $value): void {
+        $this->getBackingStore()->set('body', $value);
+    }
+
+    /**
+     * Sets the createdBy property value. The createdBy property
+     * @param string|null $value Value to set for the createdBy property.
+    */
+    public function setCreatedBy(?string $value): void {
+        $this->getBackingStore()->set('createdBy', $value);
+    }
+
+    /**
+     * Sets the description property value. The description property
+     * @param string|null $value Value to set for the description property.
+    */
+    public function setDescription(?string $value): void {
+        $this->getBackingStore()->set('description', $value);
+    }
+
+    /**
+     * Sets the functionType property value. The functionType property
+     * @param HuntingFunctionType|null $value Value to set for the functionType property.
+    */
+    public function setFunctionType(?HuntingFunctionType $value): void {
+        $this->getBackingStore()->set('functionType', $value);
+    }
+
+    /**
+     * Sets the inputParameters property value. The inputParameters property
+     * @param array<HuntingSchemaFunctionParameter>|null $value Value to set for the inputParameters property.
+    */
+    public function setInputParameters(?array $value): void {
+        $this->getBackingStore()->set('inputParameters', $value);
+    }
+
+    /**
+     * Sets the isReadOnly property value. The isReadOnly property
+     * @param bool|null $value Value to set for the isReadOnly property.
+    */
+    public function setIsReadOnly(?bool $value): void {
+        $this->getBackingStore()->set('isReadOnly', $value);
+    }
+
+    /**
+     * Sets the isShared property value. The isShared property
+     * @param bool|null $value Value to set for the isShared property.
+    */
+    public function setIsShared(?bool $value): void {
+        $this->getBackingStore()->set('isShared', $value);
+    }
+
+    /**
+     * Sets the lastModifiedBy property value. The lastModifiedBy property
+     * @param string|null $value Value to set for the lastModifiedBy property.
+    */
+    public function setLastModifiedBy(?string $value): void {
+        $this->getBackingStore()->set('lastModifiedBy', $value);
+    }
+
+    /**
+     * Sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * @param DateTime|null $value Value to set for the lastModifiedDateTime property.
+    */
+    public function setLastModifiedDateTime(?DateTime $value): void {
+        $this->getBackingStore()->set('lastModifiedDateTime', $value);
+    }
+
+    /**
+     * Sets the name property value. The name property
+     * @param string|null $value Value to set for the name property.
+    */
+    public function setName(?string $value): void {
+        $this->getBackingStore()->set('name', $value);
+    }
+
+    /**
+     * Sets the outputColumns property value. The outputColumns property
+     * @param array<HuntingSchemaTableColumn>|null $value Value to set for the outputColumns property.
+    */
+    public function setOutputColumns(?array $value): void {
+        $this->getBackingStore()->set('outputColumns', $value);
+    }
+
+    /**
+     * Sets the path property value. The path property
+     * @param string|null $value Value to set for the path property.
+    */
+    public function setPath(?string $value): void {
+        $this->getBackingStore()->set('path', $value);
+    }
+
+    /**
+     * Sets the resourceId property value. The resourceId property
+     * @param string|null $value Value to set for the resourceId property.
+    */
+    public function setResourceId(?string $value): void {
+        $this->getBackingStore()->set('resourceId', $value);
+    }
+
+}

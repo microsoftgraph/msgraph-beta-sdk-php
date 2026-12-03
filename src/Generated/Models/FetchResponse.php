@@ -56,7 +56,7 @@ class FetchResponse implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the code property value. The code property
+     * Gets the code property value. The HTTP status code returned by the simulated fetch.
      * @return int|null
     */
     public function getCode(): ?int {
@@ -93,7 +93,7 @@ class FetchResponse implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the relativePathUri property value. The relativePathUri property
+     * Gets the relativePathUri property value. The exact relative URI used to match a simulated fetch call.
      * @return string|null
     */
     public function getRelativePathUri(): ?string {
@@ -132,7 +132,7 @@ class FetchResponse implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the code property value. The code property
+     * Sets the code property value. The HTTP status code returned by the simulated fetch.
      * @param int|null $value Value to set for the code property.
     */
     public function setCode(?int $value): void {
@@ -148,7 +148,7 @@ class FetchResponse implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the relativePathUri property value. The relativePathUri property
+     * Sets the relativePathUri property value. The exact relative URI used to match a simulated fetch call.
      * @param string|null $value Value to set for the relativePathUri property.
     */
     public function setRelativePathUri(?string $value): void {

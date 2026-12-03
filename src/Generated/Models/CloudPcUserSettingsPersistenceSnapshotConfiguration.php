@@ -48,7 +48,7 @@ class CloudPcUserSettingsPersistenceSnapshotConfiguration implements AdditionalD
     }
 
     /**
-     * Gets the autoSnapshotFrequencyInDays property value. The autoSnapshotFrequencyInDays property
+     * Gets the autoSnapshotFrequencyInDays property value. Indicates how often automatic snapshots are taken, in days. Allowed range is 7 to 30. Default value is 30. Nullable.
      * @return int|null
     */
     public function getAutoSnapshotFrequencyInDays(): ?int {
@@ -110,7 +110,7 @@ class CloudPcUserSettingsPersistenceSnapshotConfiguration implements AdditionalD
     }
 
     /**
-     * Sets the autoSnapshotFrequencyInDays property value. The autoSnapshotFrequencyInDays property
+     * Sets the autoSnapshotFrequencyInDays property value. Indicates how often automatic snapshots are taken, in days. Allowed range is 7 to 30. Default value is 30. Nullable.
      * @param int|null $value Value to set for the autoSnapshotFrequencyInDays property.
     */
     public function setAutoSnapshotFrequencyInDays(?int $value): void {

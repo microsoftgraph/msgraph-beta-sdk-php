@@ -64,7 +64,7 @@ class CloudPcUserProfileBulkActionResult implements AdditionalDataHolder, Backed
     }
 
     /**
-     * Gets the failedCount property value. The failedCount property
+     * Gets the failedCount property value. Indicates the number of input IDs that the backend service rejected during input validation, which prevented the corresponding operations from starting. Read-only.
      * @return int|null
     */
     public function getFailedCount(): ?int {
@@ -101,7 +101,7 @@ class CloudPcUserProfileBulkActionResult implements AdditionalDataHolder, Backed
     }
 
     /**
-     * Gets the totalCount property value. The totalCount property
+     * Gets the totalCount property value. Indicates the total number of distinct input IDs the service attempted to act on. Read-Only.
      * @return int|null
     */
     public function getTotalCount(): ?int {
@@ -140,7 +140,7 @@ class CloudPcUserProfileBulkActionResult implements AdditionalDataHolder, Backed
     }
 
     /**
-     * Sets the failedCount property value. The failedCount property
+     * Sets the failedCount property value. Indicates the number of input IDs that the backend service rejected during input validation, which prevented the corresponding operations from starting. Read-only.
      * @param int|null $value Value to set for the failedCount property.
     */
     public function setFailedCount(?int $value): void {
@@ -156,7 +156,7 @@ class CloudPcUserProfileBulkActionResult implements AdditionalDataHolder, Backed
     }
 
     /**
-     * Sets the totalCount property value. The totalCount property
+     * Sets the totalCount property value. Indicates the total number of distinct input IDs the service attempted to act on. Read-Only.
      * @param int|null $value Value to set for the totalCount property.
     */
     public function setTotalCount(?int $value): void {

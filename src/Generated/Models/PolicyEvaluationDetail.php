@@ -49,7 +49,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Gets the applicabilityEvaluationError property value. The applicabilityEvaluationError property
+     * Gets the applicabilityEvaluationError property value. The applicability check error, if any, truncated to 256 characters.
      * @return string|null
     */
     public function getApplicabilityEvaluationError(): ?string {
@@ -73,7 +73,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Gets the assignedPolicyDisplayName property value. The assignedPolicyDisplayName property
+     * Gets the assignedPolicyDisplayName property value. The display name of the assigned policy.
      * @return string|null
     */
     public function getAssignedPolicyDisplayName(): ?string {
@@ -85,7 +85,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Gets the assignmentUniqueName property value. The assignmentUniqueName property
+     * Gets the assignmentUniqueName property value. The unique name of the policy assignment.
      * @return string|null
     */
     public function getAssignmentUniqueName(): ?string {
@@ -105,7 +105,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Gets the evaluationError property value. The evaluationError property
+     * Gets the evaluationError property value. The effect evaluation error, if any, truncated to 256 characters.
      * @return string|null
     */
     public function getEvaluationError(): ?string {
@@ -117,7 +117,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Gets the fetchDetails property value. The fetchDetails property
+     * Gets the fetchDetails property value. The details of side-channel Microsoft Graph reads performed during evaluation. Currently emitted as an empty collection.
      * @return array<FetchDetail>|null
     */
     public function getFetchDetails(): ?array {
@@ -154,7 +154,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Gets the isApplicable property value. The isApplicable property
+     * Gets the isApplicable property value. When true, the policy applies to the request. Not nullable.
      * @return bool|null
     */
     public function getIsApplicable(): ?bool {
@@ -166,7 +166,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Gets the isCompliant property value. The isCompliant property
+     * Gets the isCompliant property value. When true, the request complies with the policy. Not nullable.
      * @return bool|null
     */
     public function getIsCompliant(): ?bool {
@@ -178,7 +178,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Gets the isEnforced property value. The isEnforced property
+     * Gets the isEnforced property value. When true, the policy assignment uses the Enforce enforcement mode. This value doesn't indicate whether the request was denied. Not nullable.
      * @return bool|null
     */
     public function getIsEnforced(): ?bool {
@@ -202,7 +202,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Gets the policyLoadingError property value. The policyLoadingError property
+     * Gets the policyLoadingError property value. The policy loading error, if any, truncated to 256 characters.
      * @return string|null
     */
     public function getPolicyLoadingError(): ?string {
@@ -214,7 +214,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Gets the policyMessage property value. The policyMessage property
+     * Gets the policyMessage property value. The policy message, such as a deny reason, truncated to 256 characters.
      * @return string|null
     */
     public function getPolicyMessage(): ?string {
@@ -226,7 +226,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Gets the policyVersion property value. The policyVersion property
+     * Gets the policyVersion property value. The version of the policy, in major.minor.patch format.
      * @return string|null
     */
     public function getPolicyVersion(): ?string {
@@ -267,7 +267,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Sets the applicabilityEvaluationError property value. The applicabilityEvaluationError property
+     * Sets the applicabilityEvaluationError property value. The applicability check error, if any, truncated to 256 characters.
      * @param string|null $value Value to set for the applicabilityEvaluationError property.
     */
     public function setApplicabilityEvaluationError(?string $value): void {
@@ -283,7 +283,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Sets the assignedPolicyDisplayName property value. The assignedPolicyDisplayName property
+     * Sets the assignedPolicyDisplayName property value. The display name of the assigned policy.
      * @param string|null $value Value to set for the assignedPolicyDisplayName property.
     */
     public function setAssignedPolicyDisplayName(?string $value): void {
@@ -291,7 +291,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Sets the assignmentUniqueName property value. The assignmentUniqueName property
+     * Sets the assignmentUniqueName property value. The unique name of the policy assignment.
      * @param string|null $value Value to set for the assignmentUniqueName property.
     */
     public function setAssignmentUniqueName(?string $value): void {
@@ -307,7 +307,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Sets the evaluationError property value. The evaluationError property
+     * Sets the evaluationError property value. The effect evaluation error, if any, truncated to 256 characters.
      * @param string|null $value Value to set for the evaluationError property.
     */
     public function setEvaluationError(?string $value): void {
@@ -315,7 +315,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Sets the fetchDetails property value. The fetchDetails property
+     * Sets the fetchDetails property value. The details of side-channel Microsoft Graph reads performed during evaluation. Currently emitted as an empty collection.
      * @param array<FetchDetail>|null $value Value to set for the fetchDetails property.
     */
     public function setFetchDetails(?array $value): void {
@@ -323,7 +323,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Sets the isApplicable property value. The isApplicable property
+     * Sets the isApplicable property value. When true, the policy applies to the request. Not nullable.
      * @param bool|null $value Value to set for the isApplicable property.
     */
     public function setIsApplicable(?bool $value): void {
@@ -331,7 +331,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Sets the isCompliant property value. The isCompliant property
+     * Sets the isCompliant property value. When true, the request complies with the policy. Not nullable.
      * @param bool|null $value Value to set for the isCompliant property.
     */
     public function setIsCompliant(?bool $value): void {
@@ -339,7 +339,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Sets the isEnforced property value. The isEnforced property
+     * Sets the isEnforced property value. When true, the policy assignment uses the Enforce enforcement mode. This value doesn't indicate whether the request was denied. Not nullable.
      * @param bool|null $value Value to set for the isEnforced property.
     */
     public function setIsEnforced(?bool $value): void {
@@ -355,7 +355,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Sets the policyLoadingError property value. The policyLoadingError property
+     * Sets the policyLoadingError property value. The policy loading error, if any, truncated to 256 characters.
      * @param string|null $value Value to set for the policyLoadingError property.
     */
     public function setPolicyLoadingError(?string $value): void {
@@ -363,7 +363,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Sets the policyMessage property value. The policyMessage property
+     * Sets the policyMessage property value. The policy message, such as a deny reason, truncated to 256 characters.
      * @param string|null $value Value to set for the policyMessage property.
     */
     public function setPolicyMessage(?string $value): void {
@@ -371,7 +371,7 @@ class PolicyEvaluationDetail implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Sets the policyVersion property value. The policyVersion property
+     * Sets the policyVersion property value. The version of the policy, in major.minor.patch format.
      * @param string|null $value Value to set for the policyVersion property.
     */
     public function setPolicyVersion(?string $value): void {

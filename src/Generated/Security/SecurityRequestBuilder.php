@@ -21,6 +21,7 @@ use Microsoft\Graph\Beta\Generated\Security\DataSecurityAndGovernance\DataSecuri
 use Microsoft\Graph\Beta\Generated\Security\DomainSecurityProfiles\DomainSecurityProfilesRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Security\FileSecurityProfiles\FileSecurityProfilesRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Security\HostSecurityProfiles\HostSecurityProfilesRequestBuilder;
+use Microsoft\Graph\Beta\Generated\Security\HuntingSavedFunctions\HuntingSavedFunctionsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Security\Identities\IdentitiesRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Security\Incidents\IncidentsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Security\IncidentTasks\IncidentTasksRequestBuilder;
@@ -160,6 +161,13 @@ class SecurityRequestBuilder extends BaseRequestBuilder
     */
     public function hostSecurityProfiles(): HostSecurityProfilesRequestBuilder {
         return new HostSecurityProfilesRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to manage the huntingSavedFunctions property of the microsoft.graph.security entity.
+    */
+    public function huntingSavedFunctions(): HuntingSavedFunctionsRequestBuilder {
+        return new HuntingSavedFunctionsRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

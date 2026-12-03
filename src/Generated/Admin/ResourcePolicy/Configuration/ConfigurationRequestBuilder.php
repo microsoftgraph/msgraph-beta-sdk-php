@@ -46,10 +46,11 @@ class ConfigurationRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get configuration from admin
+     * Read the tenant-wide resourcePolicyConfiguration singleton.
      * @param ConfigurationRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ResourcePolicyConfiguration|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-get?view=graph-rest-beta Find more info here
     */
     public function get(?ConfigurationRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
@@ -69,11 +70,12 @@ class ConfigurationRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Update the navigation property configuration in admin
+     * Update the tenant-wide resourcePolicyConfiguration singleton. Retrieve the current configuration and supply its @odata.etag value in the If-Match header to protect against concurrent changes. A stale ETag causes 412 Precondition Failed; retrieve the latest configuration before retrying the update. When configuring the singleton for the first time, the initial GET response represents the default configuration and has no ETag.
      * @param ResourcePolicyConfiguration $body The request body
      * @param ConfigurationRequestBuilderPatchRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ResourcePolicyConfiguration|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/resourcepolicyconfiguration-update?view=graph-rest-beta Find more info here
     */
     public function patch(ResourcePolicyConfiguration $body, ?ConfigurationRequestBuilderPatchRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPatchRequestInformation($body, $requestConfiguration);
@@ -102,7 +104,7 @@ class ConfigurationRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get configuration from admin
+     * Read the tenant-wide resourcePolicyConfiguration singleton.
      * @param ConfigurationRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
@@ -123,7 +125,7 @@ class ConfigurationRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Update the navigation property configuration in admin
+     * Update the tenant-wide resourcePolicyConfiguration singleton. Retrieve the current configuration and supply its @odata.etag value in the If-Match header to protect against concurrent changes. A stale ETag causes 412 Precondition Failed; retrieve the latest configuration before retrying the update. When configuring the singleton for the first time, the initial GET response represents the default configuration and has no ETag.
      * @param ResourcePolicyConfiguration $body The request body
      * @param ConfigurationRequestBuilderPatchRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

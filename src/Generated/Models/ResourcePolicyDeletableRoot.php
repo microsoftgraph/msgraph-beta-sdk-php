@@ -26,7 +26,7 @@ class ResourcePolicyDeletableRoot extends Entity implements Parsable
     }
 
     /**
-     * Gets the assignments property value. The assignments property
+     * Gets the assignments property value. The deleted assignments retained for 30 days, during which they can be restored.
      * @return array<ResourcePolicyAssignment>|null
     */
     public function getAssignments(): ?array {
@@ -40,7 +40,7 @@ class ResourcePolicyDeletableRoot extends Entity implements Parsable
     }
 
     /**
-     * Gets the definitions property value. The definitions property
+     * Gets the definitions property value. The deleted definitions retained for 30 days, during which they can be restored.
      * @return array<ResourcePolicyDefinition>|null
     */
     public function getDefinitions(): ?array {
@@ -76,7 +76,7 @@ class ResourcePolicyDeletableRoot extends Entity implements Parsable
     }
 
     /**
-     * Sets the assignments property value. The assignments property
+     * Sets the assignments property value. The deleted assignments retained for 30 days, during which they can be restored.
      * @param array<ResourcePolicyAssignment>|null $value Value to set for the assignments property.
     */
     public function setAssignments(?array $value): void {
@@ -84,7 +84,7 @@ class ResourcePolicyDeletableRoot extends Entity implements Parsable
     }
 
     /**
-     * Sets the definitions property value. The definitions property
+     * Sets the definitions property value. The deleted definitions retained for 30 days, during which they can be restored.
      * @param array<ResourcePolicyDefinition>|null $value Value to set for the definitions property.
     */
     public function setDefinitions(?array $value): void {

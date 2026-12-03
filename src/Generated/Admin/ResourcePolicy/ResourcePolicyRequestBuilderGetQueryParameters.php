@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\Admin\ResourcePolicy;
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Get resourcePolicy from admin
+ * The resource policy definitions, assignments, configuration, and evaluation functionality.
 */
 class ResourcePolicyRequestBuilderGetQueryParameters 
 {

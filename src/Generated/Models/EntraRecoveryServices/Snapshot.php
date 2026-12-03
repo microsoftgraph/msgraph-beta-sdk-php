@@ -49,6 +49,7 @@ class Snapshot extends Entity implements Parsable
             'createdDateTime' => fn(ParseNode $n) => $o->setCreatedDateTime($n->getDateTimeValue()),
             'recoveryJobs' => fn(ParseNode $n) => $o->setRecoveryJobs($n->getCollectionOfObjectValues([RecoveryJob::class, 'createFromDiscriminatorValue'])),
             'recoveryPreviewJobs' => fn(ParseNode $n) => $o->setRecoveryPreviewJobs($n->getCollectionOfObjectValues([RecoveryPreviewJob::class, 'createFromDiscriminatorValue'])),
+            'servicePlan' => fn(ParseNode $n) => $o->setServicePlan($n->getEnumValue(SnapshotTier::class)),
             'totalChangedObjects' => fn(ParseNode $n) => $o->setTotalChangedObjects($n->getIntegerValue()),
         ]);
     }
@@ -82,6 +83,18 @@ class Snapshot extends Entity implements Parsable
     }
 
     /**
+     * Gets the servicePlan property value. The servicePlan property
+     * @return SnapshotTier|null
+    */
+    public function getServicePlan(): ?SnapshotTier {
+        $val = $this->getBackingStore()->get('servicePlan');
+        if (is_null($val) || $val instanceof SnapshotTier) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'servicePlan'");
+    }
+
+    /**
      * Gets the totalChangedObjects property value. The total number of changed objects identified in this snapshot.
      * @return int|null
     */
@@ -102,6 +115,7 @@ class Snapshot extends Entity implements Parsable
         $writer->writeDateTimeValue('createdDateTime', $this->getCreatedDateTime());
         $writer->writeCollectionOfObjectValues('recoveryJobs', $this->getRecoveryJobs());
         $writer->writeCollectionOfObjectValues('recoveryPreviewJobs', $this->getRecoveryPreviewJobs());
+        $writer->writeEnumValue('servicePlan', $this->getServicePlan());
         $writer->writeIntegerValue('totalChangedObjects', $this->getTotalChangedObjects());
     }
 
@@ -127,6 +141,14 @@ class Snapshot extends Entity implements Parsable
     */
     public function setRecoveryPreviewJobs(?array $value): void {
         $this->getBackingStore()->set('recoveryPreviewJobs', $value);
+    }
+
+    /**
+     * Sets the servicePlan property value. The servicePlan property
+     * @param SnapshotTier|null $value Value to set for the servicePlan property.
+    */
+    public function setServicePlan(?SnapshotTier $value): void {
+        $this->getBackingStore()->set('servicePlan', $value);
     }
 
     /**

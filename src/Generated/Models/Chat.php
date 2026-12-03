@@ -27,6 +27,18 @@ class Chat extends Entity implements Parsable
     }
 
     /**
+     * Gets the channelMigrationDetails property value. The channelMigrationDetails property
+     * @return ChatToChannelMigrationDetails|null
+    */
+    public function getChannelMigrationDetails(): ?ChatToChannelMigrationDetails {
+        $val = $this->getBackingStore()->get('channelMigrationDetails');
+        if (is_null($val) || $val instanceof ChatToChannelMigrationDetails) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'channelMigrationDetails'");
+    }
+
+    /**
      * Gets the chatType property value. The chatType property
      * @return ChatType|null
     */
@@ -69,6 +81,7 @@ class Chat extends Entity implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return array_merge(parent::getFieldDeserializers(), [
+            'channelMigrationDetails' => fn(ParseNode $n) => $o->setChannelMigrationDetails($n->getObjectValue([ChatToChannelMigrationDetails::class, 'createFromDiscriminatorValue'])),
             'chatType' => fn(ParseNode $n) => $o->setChatType($n->getEnumValue(ChatType::class)),
             'createdBy' => fn(ParseNode $n) => $o->setCreatedBy($n->getObjectValue([IdentitySet::class, 'createFromDiscriminatorValue'])),
             'createdDateTime' => fn(ParseNode $n) => $o->setCreatedDateTime($n->getDateTimeValue()),
@@ -331,6 +344,7 @@ class Chat extends Entity implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         parent::serialize($writer);
+        $writer->writeObjectValue('channelMigrationDetails', $this->getChannelMigrationDetails());
         $writer->writeEnumValue('chatType', $this->getChatType());
         $writer->writeObjectValue('createdBy', $this->getCreatedBy());
         $writer->writeDateTimeValue('createdDateTime', $this->getCreatedDateTime());
@@ -352,6 +366,14 @@ class Chat extends Entity implements Parsable
         $writer->writeStringValue('topic', $this->getTopic());
         $writer->writeObjectValue('viewpoint', $this->getViewpoint());
         $writer->writeStringValue('webUrl', $this->getWebUrl());
+    }
+
+    /**
+     * Sets the channelMigrationDetails property value. The channelMigrationDetails property
+     * @param ChatToChannelMigrationDetails|null $value Value to set for the channelMigrationDetails property.
+    */
+    public function setChannelMigrationDetails(?ChatToChannelMigrationDetails $value): void {
+        $this->getBackingStore()->set('channelMigrationDetails', $value);
     }
 
     /**

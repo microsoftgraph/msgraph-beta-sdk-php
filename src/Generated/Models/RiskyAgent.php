@@ -73,6 +73,18 @@ class RiskyAgent extends Entity implements Parsable
     }
 
     /**
+     * Gets the agentTypeId property value. The agentTypeId property
+     * @return string|null
+    */
+    public function getAgentTypeId(): ?string {
+        $val = $this->getBackingStore()->get('agentTypeId');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'agentTypeId'");
+    }
+
+    /**
      * Gets the associatedUserId property value. The associatedUserId property
      * @return string|null
     */
@@ -142,6 +154,7 @@ class RiskyAgent extends Entity implements Parsable
             'additionalInfo' => fn(ParseNode $n) => $o->setAdditionalInfo($n->getStringValue()),
             'agentDisplayName' => fn(ParseNode $n) => $o->setAgentDisplayName($n->getStringValue()),
             'agentPlatform' => fn(ParseNode $n) => $o->setAgentPlatform($n->getStringValue()),
+            'agentTypeId' => fn(ParseNode $n) => $o->setAgentTypeId($n->getStringValue()),
             'associatedUserId' => fn(ParseNode $n) => $o->setAssociatedUserId($n->getStringValue()),
             'blastRadiusRisk' => fn(ParseNode $n) => $o->setBlastRadiusRisk($n->getObjectValue([BlastRadiusRisk::class, 'createFromDiscriminatorValue'])),
             'blueprintId' => fn(ParseNode $n) => $o->setBlueprintId($n->getStringValue()),
@@ -311,6 +324,7 @@ class RiskyAgent extends Entity implements Parsable
         $writer->writeStringValue('additionalInfo', $this->getAdditionalInfo());
         $writer->writeStringValue('agentDisplayName', $this->getAgentDisplayName());
         $writer->writeStringValue('agentPlatform', $this->getAgentPlatform());
+        $writer->writeStringValue('agentTypeId', $this->getAgentTypeId());
         $writer->writeStringValue('associatedUserId', $this->getAssociatedUserId());
         $writer->writeObjectValue('blastRadiusRisk', $this->getBlastRadiusRisk());
         $writer->writeStringValue('blueprintId', $this->getBlueprintId());
@@ -351,6 +365,14 @@ class RiskyAgent extends Entity implements Parsable
     */
     public function setAgentPlatform(?string $value): void {
         $this->getBackingStore()->set('agentPlatform', $value);
+    }
+
+    /**
+     * Sets the agentTypeId property value. The agentTypeId property
+     * @param string|null $value Value to set for the agentTypeId property.
+    */
+    public function setAgentTypeId(?string $value): void {
+        $this->getBackingStore()->set('agentTypeId', $value);
     }
 
     /**

@@ -70,7 +70,7 @@ class CloudPCUserSettingsPersistenceProfileUsageDetail implements AdditionalData
     }
 
     /**
-     * Gets the lastUsedSizeSyncDateTime property value. The lastUsedSizeSyncDateTime property
+     * Gets the lastUsedSizeSyncDateTime property value. The last time the user settings persistence profile size was synchronized. For example, midnight UTC on Jan 1, 2025 looks like this: 2025-01-01T00:00:00Z. Read-Only.
      * @return DateTime|null
     */
     public function getLastUsedSizeSyncDateTime(): ?DateTime {
@@ -94,7 +94,7 @@ class CloudPCUserSettingsPersistenceProfileUsageDetail implements AdditionalData
     }
 
     /**
-     * Gets the profileUsedSizeInGB property value. The profileUsedSizeInGB property
+     * Gets the profileUsedSizeInGB property value. Indicates the size in gigabytes of the cloud profile for a specific user. For example, 10 GB used size returns 10 as a response. Read-Only.
      * @return float|null
     */
     public function getProfileUsedSizeInGB(): ?float {
@@ -133,7 +133,7 @@ class CloudPCUserSettingsPersistenceProfileUsageDetail implements AdditionalData
     }
 
     /**
-     * Sets the lastUsedSizeSyncDateTime property value. The lastUsedSizeSyncDateTime property
+     * Sets the lastUsedSizeSyncDateTime property value. The last time the user settings persistence profile size was synchronized. For example, midnight UTC on Jan 1, 2025 looks like this: 2025-01-01T00:00:00Z. Read-Only.
      * @param DateTime|null $value Value to set for the lastUsedSizeSyncDateTime property.
     */
     public function setLastUsedSizeSyncDateTime(?DateTime $value): void {
@@ -149,7 +149,7 @@ class CloudPCUserSettingsPersistenceProfileUsageDetail implements AdditionalData
     }
 
     /**
-     * Sets the profileUsedSizeInGB property value. The profileUsedSizeInGB property
+     * Sets the profileUsedSizeInGB property value. Indicates the size in gigabytes of the cloud profile for a specific user. For example, 10 GB used size returns 10 as a response. Read-Only.
      * @param float|null $value Value to set for the profileUsedSizeInGB property.
     */
     public function setProfileUsedSizeInGB(?float $value): void {

@@ -79,10 +79,11 @@ class UserSettingsPersistenceDetailRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * The assignment targeted user settings persistence for the provisioning policy. It allows user application data and Windows settings to be saved and applied between sessions.
+     * Get a specific cloudPCUserSettingsPersistenceDetail under the selected policy assignment.
      * @param UserSettingsPersistenceDetailRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<CloudPCUserSettingsPersistenceDetail|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-get?view=graph-rest-beta Find more info here
     */
     public function get(?UserSettingsPersistenceDetailRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
@@ -93,11 +94,12 @@ class UserSettingsPersistenceDetailRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Update the navigation property userSettingsPersistenceDetail in deviceManagement
+     * Update the specific cloudPCUserSettingsPersistenceDetail object for the selected policy assignment.
      * @param CloudPCUserSettingsPersistenceDetail $body The request body
      * @param UserSettingsPersistenceDetailRequestBuilderPatchRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<CloudPCUserSettingsPersistenceDetail|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-update?view=graph-rest-beta Find more info here
     */
     public function patch(CloudPCUserSettingsPersistenceDetail $body, ?UserSettingsPersistenceDetailRequestBuilderPatchRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPatchRequestInformation($body, $requestConfiguration);
@@ -144,7 +146,7 @@ class UserSettingsPersistenceDetailRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * The assignment targeted user settings persistence for the provisioning policy. It allows user application data and Windows settings to be saved and applied between sessions.
+     * Get a specific cloudPCUserSettingsPersistenceDetail under the selected policy assignment.
      * @param UserSettingsPersistenceDetailRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
@@ -165,7 +167,7 @@ class UserSettingsPersistenceDetailRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Update the navigation property userSettingsPersistenceDetail in deviceManagement
+     * Update the specific cloudPCUserSettingsPersistenceDetail object for the selected policy assignment.
      * @param CloudPCUserSettingsPersistenceDetail $body The request body
      * @param UserSettingsPersistenceDetailRequestBuilderPatchRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

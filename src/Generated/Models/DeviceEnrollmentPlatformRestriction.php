@@ -110,12 +110,25 @@ class DeviceEnrollmentPlatformRestriction implements AdditionalDataHolder, Backe
                 /** @var array<string>|null $val */
                 $this->setBlockedSkus($val);
             },
+            'isServerEnrollmentBlocked' => fn(ParseNode $n) => $o->setIsServerEnrollmentBlocked($n->getBooleanValue()),
             '@odata.type' => fn(ParseNode $n) => $o->setOdataType($n->getStringValue()),
             'osMaximumVersion' => fn(ParseNode $n) => $o->setOsMaximumVersion($n->getStringValue()),
             'osMinimumVersion' => fn(ParseNode $n) => $o->setOsMinimumVersion($n->getStringValue()),
             'personalDeviceEnrollmentBlocked' => fn(ParseNode $n) => $o->setPersonalDeviceEnrollmentBlocked($n->getBooleanValue()),
             'platformBlocked' => fn(ParseNode $n) => $o->setPlatformBlocked($n->getBooleanValue()),
         ];
+    }
+
+    /**
+     * Gets the isServerEnrollmentBlocked property value. Block servers from enrolling
+     * @return bool|null
+    */
+    public function getIsServerEnrollmentBlocked(): ?bool {
+        $val = $this->getBackingStore()->get('isServerEnrollmentBlocked');
+        if (is_null($val) || is_bool($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'isServerEnrollmentBlocked'");
     }
 
     /**
@@ -185,6 +198,7 @@ class DeviceEnrollmentPlatformRestriction implements AdditionalDataHolder, Backe
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfPrimitiveValues('blockedManufacturers', $this->getBlockedManufacturers());
         $writer->writeCollectionOfPrimitiveValues('blockedSkus', $this->getBlockedSkus());
+        $writer->writeBooleanValue('isServerEnrollmentBlocked', $this->getIsServerEnrollmentBlocked());
         $writer->writeStringValue('@odata.type', $this->getOdataType());
         $writer->writeStringValue('osMaximumVersion', $this->getOsMaximumVersion());
         $writer->writeStringValue('osMinimumVersion', $this->getOsMinimumVersion());
@@ -223,6 +237,14 @@ class DeviceEnrollmentPlatformRestriction implements AdditionalDataHolder, Backe
     */
     public function setBlockedSkus(?array $value): void {
         $this->getBackingStore()->set('blockedSkus', $value);
+    }
+
+    /**
+     * Sets the isServerEnrollmentBlocked property value. Block servers from enrolling
+     * @param bool|null $value Value to set for the isServerEnrollmentBlocked property.
+    */
+    public function setIsServerEnrollmentBlocked(?bool $value): void {
+        $this->getBackingStore()->set('isServerEnrollmentBlocked', $value);
     }
 
     /**

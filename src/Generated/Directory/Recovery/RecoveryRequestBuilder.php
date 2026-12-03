@@ -4,6 +4,7 @@ namespace Microsoft\Graph\Beta\Generated\Directory\Recovery;
 
 use Exception;
 use Http\Promise\Promise;
+use Microsoft\Graph\Beta\Generated\Directory\Recovery\Configuration\ConfigurationRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Directory\Recovery\Jobs\JobsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Directory\Recovery\Snapshots\SnapshotsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Models\EntraRecoveryServices\Recovery;
@@ -18,6 +19,13 @@ use Microsoft\Kiota\Abstractions\RequestInformation;
 */
 class RecoveryRequestBuilder extends BaseRequestBuilder 
 {
+    /**
+     * Provides operations to manage the configuration property of the microsoft.graph.entraRecoveryServices.recovery entity.
+    */
+    public function configuration(): ConfigurationRequestBuilder {
+        return new ConfigurationRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
     /**
      * Provides operations to manage the jobs property of the microsoft.graph.entraRecoveryServices.recovery entity.
     */

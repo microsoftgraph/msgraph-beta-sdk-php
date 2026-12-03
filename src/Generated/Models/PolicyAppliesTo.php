@@ -70,7 +70,7 @@ class PolicyAppliesTo implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the includeDerivedTypes property value. The includeDerivedTypes property
+     * Gets the includeDerivedTypes property value. Indicates whether applicability includes derived resource types. The default is true for resource targets. Action targets use exact matching; omit includeDerivedTypes from the metadata selector for action targets. Read-only.
      * @return bool|null
     */
     public function getIncludeDerivedTypes(): ?bool {
@@ -106,7 +106,7 @@ class PolicyAppliesTo implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the resourceName property value. The resourceName property
+     * Gets the resourceName property value. The entity type name or fully qualified action name extracted from metadata.selector.resourceName, such as microsoft.graph.application or microsoft.graph.application/microsoft.graph.addPassword. Supports $filter (eq) through rule/appliesTo/resourceName on policy definitions. Read-only.
      * @return string|null
     */
     public function getResourceName(): ?string {
@@ -146,7 +146,7 @@ class PolicyAppliesTo implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the includeDerivedTypes property value. The includeDerivedTypes property
+     * Sets the includeDerivedTypes property value. Indicates whether applicability includes derived resource types. The default is true for resource targets. Action targets use exact matching; omit includeDerivedTypes from the metadata selector for action targets. Read-only.
      * @param bool|null $value Value to set for the includeDerivedTypes property.
     */
     public function setIncludeDerivedTypes(?bool $value): void {
@@ -170,7 +170,7 @@ class PolicyAppliesTo implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the resourceName property value. The resourceName property
+     * Sets the resourceName property value. The entity type name or fully qualified action name extracted from metadata.selector.resourceName, such as microsoft.graph.application or microsoft.graph.application/microsoft.graph.addPassword. Supports $filter (eq) through rule/appliesTo/resourceName on policy definitions. Read-only.
      * @param string|null $value Value to set for the resourceName property.
     */
     public function setResourceName(?string $value): void {

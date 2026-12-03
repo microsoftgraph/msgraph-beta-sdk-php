@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\Admin\ResourcePolicy\DeletedItems\Defin
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Get definitions from admin
+ * The deleted definitions retained for 30 days, during which they can be restored.
 */
 class ResourcePolicyDefinitionUniqueNameItemRequestBuilderGetQueryParameters 
 {

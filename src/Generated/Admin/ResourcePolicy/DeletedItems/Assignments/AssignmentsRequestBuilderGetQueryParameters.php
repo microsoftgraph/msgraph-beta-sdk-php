@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\Admin\ResourcePolicy\DeletedItems\Assig
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Get assignments from admin
+ * Get the deleted resourcePolicyAssignment objects retained in the tenant.
 */
 class AssignmentsRequestBuilderGetQueryParameters 
 {
