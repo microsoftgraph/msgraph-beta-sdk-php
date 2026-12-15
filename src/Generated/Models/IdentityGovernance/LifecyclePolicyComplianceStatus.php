@@ -9,4 +9,5 @@ class LifecyclePolicyComplianceStatus extends Enum {
     public const COMPLIANT = "compliant";
     public const NON_COMPLIANT = "nonCompliant";
     public const UNKNOWN_FUTURE_VALUE = "unknownFutureValue";
+    public const WARNING = "warning";
 }

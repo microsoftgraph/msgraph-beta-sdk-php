@@ -17,4 +17,7 @@ class AssociatedAssignmentPayloadType extends Enum {
     public const RESOURCE_ACCESS_POLICY = "resourceAccessPolicy";
     public const WIN32APP = "win32app";
     public const DEVICE_MANAGMENT_CONFIGURATION_AND_COMPLIANCE_POLICY = "deviceManagmentConfigurationAndCompliancePolicy";
+    public const DEPLOYMENT_PLAN = "deploymentPlan";
+    public const DEPLOYMENT = "deployment";
+    public const UNKNOWN_FUTURE_VALUE = "unknownFutureValue";
 }

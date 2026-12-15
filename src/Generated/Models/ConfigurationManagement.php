@@ -110,6 +110,18 @@ class ConfigurationManagement extends Entity implements Parsable
     }
 
     /**
+     * Gets the externalTenants property value. The externalTenants property
+     * @return ExternalTenants|null
+    */
+    public function getExternalTenants(): ?ExternalTenants {
+        $val = $this->getBackingStore()->get('externalTenants');
+        if (is_null($val) || $val instanceof ExternalTenants) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'externalTenants'");
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -122,6 +134,7 @@ class ConfigurationManagement extends Entity implements Parsable
             'configurationSnapshotJobs' => fn(ParseNode $n) => $o->setConfigurationSnapshotJobs($n->getCollectionOfObjectValues([ConfigurationSnapshotJob::class, 'createFromDiscriminatorValue'])),
             'configurationSnapshots' => fn(ParseNode $n) => $o->setConfigurationSnapshots($n->getCollectionOfObjectValues([ConfigurationBaseline::class, 'createFromDiscriminatorValue'])),
             'configurationTemplates' => fn(ParseNode $n) => $o->setConfigurationTemplates($n->getCollectionOfObjectValues([ConfigurationTemplate::class, 'createFromDiscriminatorValue'])),
+            'externalTenants' => fn(ParseNode $n) => $o->setExternalTenants($n->getObjectValue([ExternalTenants::class, 'createFromDiscriminatorValue'])),
         ]);
     }
 
@@ -137,6 +150,7 @@ class ConfigurationManagement extends Entity implements Parsable
         $writer->writeCollectionOfObjectValues('configurationSnapshotJobs', $this->getConfigurationSnapshotJobs());
         $writer->writeCollectionOfObjectValues('configurationSnapshots', $this->getConfigurationSnapshots());
         $writer->writeCollectionOfObjectValues('configurationTemplates', $this->getConfigurationTemplates());
+        $writer->writeObjectValue('externalTenants', $this->getExternalTenants());
     }
 
     /**
@@ -185,6 +199,14 @@ class ConfigurationManagement extends Entity implements Parsable
     */
     public function setConfigurationTemplates(?array $value): void {
         $this->getBackingStore()->set('configurationTemplates', $value);
+    }
+
+    /**
+     * Sets the externalTenants property value. The externalTenants property
+     * @param ExternalTenants|null $value Value to set for the externalTenants property.
+    */
+    public function setExternalTenants(?ExternalTenants $value): void {
+        $this->getBackingStore()->set('externalTenants', $value);
     }
 
 }

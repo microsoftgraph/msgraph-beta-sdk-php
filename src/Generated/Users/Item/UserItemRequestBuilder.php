@@ -6,6 +6,7 @@ use Exception;
 use Http\Promise\Promise;
 use Microsoft\Graph\Beta\Generated\Models\ODataErrors\ODataError;
 use Microsoft\Graph\Beta\Generated\Models\User;
+use Microsoft\Graph\Beta\Generated\Users\Item\AccessibleTenants\AccessibleTenantsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Users\Item\Activities\ActivitiesRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Users\Item\AdhocCalls\AdhocCallsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Users\Item\AgreementAcceptances\AgreementAcceptancesRequestBuilder;
@@ -145,6 +146,13 @@ use Microsoft\Kiota\Abstractions\RequestInformation;
 */
 class UserItemRequestBuilder extends BaseRequestBuilder 
 {
+    /**
+     * Provides operations to manage the accessibleTenants property of the microsoft.graph.user entity.
+    */
+    public function accessibleTenants(): AccessibleTenantsRequestBuilder {
+        return new AccessibleTenantsRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
     /**
      * Provides operations to manage the activities property of the microsoft.graph.user entity.
     */

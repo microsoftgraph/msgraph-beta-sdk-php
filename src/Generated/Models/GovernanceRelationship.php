@@ -50,6 +50,18 @@ class GovernanceRelationship extends Entity implements Parsable
     }
 
     /**
+     * Gets the expirationDateTime property value. The date and time when the relationship expires, in ISO 8601 format and UTC. When the governed tenant accepts an initial or renewal request with a policy lifetime, the expiration is the acceptance time plus that lifetime. An early renewal replaces the prior expiration; it doesn't add time to it. This value is separate from the governance request's expiration. Nullable; older relationships might not have an expiration date. Read-only.
+     * @return DateTime|null
+    */
+    public function getExpirationDateTime(): ?DateTime {
+        $val = $this->getBackingStore()->get('expirationDateTime');
+        if (is_null($val) || $val instanceof DateTime) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'expirationDateTime'");
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -58,6 +70,7 @@ class GovernanceRelationship extends Entity implements Parsable
         return array_merge(parent::getFieldDeserializers(), [
             'createdType' => fn(ParseNode $n) => $o->setCreatedType($n->getEnumValue(RelationshipCreationType::class)),
             'creationDateTime' => fn(ParseNode $n) => $o->setCreationDateTime($n->getDateTimeValue()),
+            'expirationDateTime' => fn(ParseNode $n) => $o->setExpirationDateTime($n->getDateTimeValue()),
             'governedTenantId' => fn(ParseNode $n) => $o->setGovernedTenantId($n->getStringValue()),
             'governedTenantName' => fn(ParseNode $n) => $o->setGovernedTenantName($n->getStringValue()),
             'governingTenantId' => fn(ParseNode $n) => $o->setGoverningTenantId($n->getStringValue()),
@@ -169,6 +182,14 @@ class GovernanceRelationship extends Entity implements Parsable
     */
     public function setCreationDateTime(?DateTime $value): void {
         $this->getBackingStore()->set('creationDateTime', $value);
+    }
+
+    /**
+     * Sets the expirationDateTime property value. The date and time when the relationship expires, in ISO 8601 format and UTC. When the governed tenant accepts an initial or renewal request with a policy lifetime, the expiration is the acceptance time plus that lifetime. An early renewal replaces the prior expiration; it doesn't add time to it. This value is separate from the governance request's expiration. Nullable; older relationships might not have an expiration date. Read-only.
+     * @param DateTime|null $value Value to set for the expirationDateTime property.
+    */
+    public function setExpirationDateTime(?DateTime $value): void {
+        $this->getBackingStore()->set('expirationDateTime', $value);
     }
 
     /**

@@ -113,6 +113,7 @@ class Room extends Place implements Parsable
             'floorLabel' => fn(ParseNode $n) => $o->setFloorLabel($n->getStringValue()),
             'floorNumber' => fn(ParseNode $n) => $o->setFloorNumber($n->getIntegerValue()),
             'isTeamsEnabled' => fn(ParseNode $n) => $o->setIsTeamsEnabled($n->getBooleanValue()),
+            'mode' => fn(ParseNode $n) => $o->setMode($n->getObjectValue([PlaceMode::class, 'createFromDiscriminatorValue'])),
             'nickname' => fn(ParseNode $n) => $o->setNickname($n->getStringValue()),
             'teamsEnabledState' => fn(ParseNode $n) => $o->setTeamsEnabledState($n->getEnumValue(PlaceFeatureEnablement::class)),
             'videoDeviceName' => fn(ParseNode $n) => $o->setVideoDeviceName($n->getStringValue()),
@@ -153,6 +154,18 @@ class Room extends Place implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'isTeamsEnabled'");
+    }
+
+    /**
+     * Gets the mode property value. The mode property
+     * @return PlaceMode|null
+    */
+    public function getMode(): ?PlaceMode {
+        $val = $this->getBackingStore()->get('mode');
+        if (is_null($val) || $val instanceof PlaceMode) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'mode'");
     }
 
     /**
@@ -206,6 +219,7 @@ class Room extends Place implements Parsable
         $writer->writeStringValue('floorLabel', $this->getFloorLabel());
         $writer->writeIntegerValue('floorNumber', $this->getFloorNumber());
         $writer->writeBooleanValue('isTeamsEnabled', $this->getIsTeamsEnabled());
+        $writer->writeObjectValue('mode', $this->getMode());
         $writer->writeStringValue('nickname', $this->getNickname());
         $writer->writeEnumValue('teamsEnabledState', $this->getTeamsEnabledState());
         $writer->writeStringValue('videoDeviceName', $this->getVideoDeviceName());
@@ -281,6 +295,14 @@ class Room extends Place implements Parsable
     */
     public function setIsTeamsEnabled(?bool $value): void {
         $this->getBackingStore()->set('isTeamsEnabled', $value);
+    }
+
+    /**
+     * Sets the mode property value. The mode property
+     * @param PlaceMode|null $value Value to set for the mode property.
+    */
+    public function setMode(?PlaceMode $value): void {
+        $this->getBackingStore()->set('mode', $value);
     }
 
     /**

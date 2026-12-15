@@ -182,7 +182,7 @@ class AgentRegistration extends Entity implements Parsable
     }
 
     /**
-     * Gets the sourceAgentId property value. Original agent identifier from source system.
+     * Gets the sourceAgentId property value. Original agent identifier from the source system.For Graph create requests, this property is required and must be a non-null,non-empty string containing a non-whitespace character. Legacy reads may return null.On PATCH, omission or null preserves the stored value; an empty string is applied.
      * @return string|null
     */
     public function getSourceAgentId(): ?string {
@@ -319,7 +319,7 @@ class AgentRegistration extends Entity implements Parsable
     }
 
     /**
-     * Sets the sourceAgentId property value. Original agent identifier from source system.
+     * Sets the sourceAgentId property value. Original agent identifier from the source system.For Graph create requests, this property is required and must be a non-null,non-empty string containing a non-whitespace character. Legacy reads may return null.On PATCH, omission or null preserves the stored value; an empty string is applied.
      * @param string|null $value Value to set for the sourceAgentId property.
     */
     public function setSourceAgentId(?string $value): void {

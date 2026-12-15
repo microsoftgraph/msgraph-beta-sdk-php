@@ -28,7 +28,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Gets the body property value. The body property
+     * Gets the body property value. KQL definition of the function. Omitted from collection responses; use Get to retrieve it.
      * @return string|null
     */
     public function getBody(): ?string {
@@ -40,7 +40,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Gets the createdBy property value. The createdBy property
+     * Gets the createdBy property value. Identity of the function's creator. Read-only.
      * @return string|null
     */
     public function getCreatedBy(): ?string {
@@ -52,7 +52,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Gets the description property value. The description property
+     * Gets the description property value. Description of the function.
      * @return string|null
     */
     public function getDescription(): ?string {
@@ -99,7 +99,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Gets the inputParameters property value. The inputParameters property
+     * Gets the inputParameters property value. Input parameter definitions owned by the function. Updated as a collection with the parent function; parameters aren't independently addressable resources.
      * @return array<HuntingSchemaFunctionParameter>|null
     */
     public function getInputParameters(): ?array {
@@ -113,7 +113,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Gets the isReadOnly property value. The isReadOnly property
+     * Gets the isReadOnly property value. Indicates whether the function is read-only for the caller. Read-only.
      * @return bool|null
     */
     public function getIsReadOnly(): ?bool {
@@ -125,7 +125,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Gets the isShared property value. The isShared property
+     * Gets the isShared property value. Indicates whether the function is shared with the organization. Set on creation and can't be changed. Application-only callers must set this property to true when creating a function.
      * @return bool|null
     */
     public function getIsShared(): ?bool {
@@ -137,7 +137,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Gets the lastModifiedBy property value. The lastModifiedBy property
+     * Gets the lastModifiedBy property value. Identity of the last caller to modify the function. Read-only.
      * @return string|null
     */
     public function getLastModifiedBy(): ?string {
@@ -149,7 +149,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Gets the lastModifiedDateTime property value. Date and time the function was last modified, in ISO 8601 format and UTC. Informational only; not a concurrency token. Read-only.
      * @return DateTime|null
     */
     public function getLastModifiedDateTime(): ?DateTime {
@@ -161,7 +161,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Gets the name property value. The name property
+     * Gets the name property value. Name of the function.
      * @return string|null
     */
     public function getName(): ?string {
@@ -173,7 +173,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Gets the outputColumns property value. The outputColumns property
+     * Gets the outputColumns property value. Output column definitions computed from the KQL body. Columns aren't independently addressable resources. Read-only.
      * @return array<HuntingSchemaTableColumn>|null
     */
     public function getOutputColumns(): ?array {
@@ -187,7 +187,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Gets the path property value. The path property
+     * Gets the path property value. Folder path used to organize the function.
      * @return string|null
     */
     public function getPath(): ?string {
@@ -199,7 +199,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Gets the resourceId property value. The resourceId property
+     * Gets the resourceId property value. Service-generated resource identifier. This value is distinct from the caller-provided id. Read-only.
      * @return string|null
     */
     public function getResourceId(): ?string {
@@ -226,7 +226,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Sets the body property value. The body property
+     * Sets the body property value. KQL definition of the function. Omitted from collection responses; use Get to retrieve it.
      * @param string|null $value Value to set for the body property.
     */
     public function setBody(?string $value): void {
@@ -234,7 +234,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Sets the createdBy property value. The createdBy property
+     * Sets the createdBy property value. Identity of the function's creator. Read-only.
      * @param string|null $value Value to set for the createdBy property.
     */
     public function setCreatedBy(?string $value): void {
@@ -242,7 +242,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Sets the description property value. The description property
+     * Sets the description property value. Description of the function.
      * @param string|null $value Value to set for the description property.
     */
     public function setDescription(?string $value): void {
@@ -258,7 +258,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Sets the inputParameters property value. The inputParameters property
+     * Sets the inputParameters property value. Input parameter definitions owned by the function. Updated as a collection with the parent function; parameters aren't independently addressable resources.
      * @param array<HuntingSchemaFunctionParameter>|null $value Value to set for the inputParameters property.
     */
     public function setInputParameters(?array $value): void {
@@ -266,7 +266,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Sets the isReadOnly property value. The isReadOnly property
+     * Sets the isReadOnly property value. Indicates whether the function is read-only for the caller. Read-only.
      * @param bool|null $value Value to set for the isReadOnly property.
     */
     public function setIsReadOnly(?bool $value): void {
@@ -274,7 +274,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Sets the isShared property value. The isShared property
+     * Sets the isShared property value. Indicates whether the function is shared with the organization. Set on creation and can't be changed. Application-only callers must set this property to true when creating a function.
      * @param bool|null $value Value to set for the isShared property.
     */
     public function setIsShared(?bool $value): void {
@@ -282,7 +282,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Sets the lastModifiedBy property value. The lastModifiedBy property
+     * Sets the lastModifiedBy property value. Identity of the last caller to modify the function. Read-only.
      * @param string|null $value Value to set for the lastModifiedBy property.
     */
     public function setLastModifiedBy(?string $value): void {
@@ -290,7 +290,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * Sets the lastModifiedDateTime property value. Date and time the function was last modified, in ISO 8601 format and UTC. Informational only; not a concurrency token. Read-only.
      * @param DateTime|null $value Value to set for the lastModifiedDateTime property.
     */
     public function setLastModifiedDateTime(?DateTime $value): void {
@@ -298,7 +298,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Sets the name property value. The name property
+     * Sets the name property value. Name of the function.
      * @param string|null $value Value to set for the name property.
     */
     public function setName(?string $value): void {
@@ -306,7 +306,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Sets the outputColumns property value. The outputColumns property
+     * Sets the outputColumns property value. Output column definitions computed from the KQL body. Columns aren't independently addressable resources. Read-only.
      * @param array<HuntingSchemaTableColumn>|null $value Value to set for the outputColumns property.
     */
     public function setOutputColumns(?array $value): void {
@@ -314,7 +314,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Sets the path property value. The path property
+     * Sets the path property value. Folder path used to organize the function.
      * @param string|null $value Value to set for the path property.
     */
     public function setPath(?string $value): void {
@@ -322,7 +322,7 @@ class HuntingSavedFunction extends Entity implements Parsable
     }
 
     /**
-     * Sets the resourceId property value. The resourceId property
+     * Sets the resourceId property value. Service-generated resource identifier. This value is distinct from the caller-provided id. Read-only.
      * @param string|null $value Value to set for the resourceId property.
     */
     public function setResourceId(?string $value): void {

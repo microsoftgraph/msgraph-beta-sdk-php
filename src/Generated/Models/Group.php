@@ -233,7 +233,7 @@ class Group extends DirectoryObject implements Parsable
     }
 
     /**
-     * Gets the disableNesting property value. Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can't be added as members. You can set this property only for security groups that have isAssignableToRole set to false. The property is read-only for Microsoft 365 groups and groups that have isAssignableToRole set to true. Not nullable. Requires $select to retrieve. Supports $filter (eq). The least privileged permission to read or write this property is Group-NestingSupport.ReadWrite.All.
+     * Gets the disableNesting property value. Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can't be added as members. You can set this property only when you create a security group that has isAssignableToRole set to false. After the group is created, this property is read-only. Not nullable. Requires $select to retrieve. Supports $filter (eq).
      * @return bool|null
     */
     public function getDisableNesting(): ?bool {
@@ -453,6 +453,7 @@ class Group extends DirectoryObject implements Parsable
             'serviceProvisioningErrors' => fn(ParseNode $n) => $o->setServiceProvisioningErrors($n->getCollectionOfObjectValues([ServiceProvisioningError::class, 'createFromDiscriminatorValue'])),
             'settings' => fn(ParseNode $n) => $o->setSettings($n->getCollectionOfObjectValues([DirectorySetting::class, 'createFromDiscriminatorValue'])),
             'sites' => fn(ParseNode $n) => $o->setSites($n->getCollectionOfObjectValues([Site::class, 'createFromDiscriminatorValue'])),
+            'sponsorOf' => fn(ParseNode $n) => $o->setSponsorOf($n->getCollectionOfObjectValues([DirectoryObject::class, 'createFromDiscriminatorValue'])),
             'team' => fn(ParseNode $n) => $o->setTeam($n->getObjectValue([Team::class, 'createFromDiscriminatorValue'])),
             'theme' => fn(ParseNode $n) => $o->setTheme($n->getStringValue()),
             'threads' => fn(ParseNode $n) => $o->setThreads($n->getCollectionOfObjectValues([ConversationThread::class, 'createFromDiscriminatorValue'])),
@@ -1115,6 +1116,20 @@ class Group extends DirectoryObject implements Parsable
     }
 
     /**
+     * Gets the sponsorOf property value. The directory objects that the group directly sponsors. Can include applications, service principals, users, and their derived types. Doesn't include objects sponsored separately by group members. Read-only.
+     * @return array<DirectoryObject>|null
+    */
+    public function getSponsorOf(): ?array {
+        $val = $this->getBackingStore()->get('sponsorOf');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, DirectoryObject::class);
+            /** @var array<DirectoryObject>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'sponsorOf'");
+    }
+
+    /**
      * Gets the team property value. The team associated with this group.
      * @return Team|null
     */
@@ -1345,6 +1360,7 @@ class Group extends DirectoryObject implements Parsable
         $writer->writeCollectionOfObjectValues('serviceProvisioningErrors', $this->getServiceProvisioningErrors());
         $writer->writeCollectionOfObjectValues('settings', $this->getSettings());
         $writer->writeCollectionOfObjectValues('sites', $this->getSites());
+        $writer->writeCollectionOfObjectValues('sponsorOf', $this->getSponsorOf());
         $writer->writeObjectValue('team', $this->getTeam());
         $writer->writeStringValue('theme', $this->getTheme());
         $writer->writeCollectionOfObjectValues('threads', $this->getThreads());
@@ -1488,7 +1504,7 @@ class Group extends DirectoryObject implements Parsable
     }
 
     /**
-     * Sets the disableNesting property value. Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can't be added as members. You can set this property only for security groups that have isAssignableToRole set to false. The property is read-only for Microsoft 365 groups and groups that have isAssignableToRole set to true. Not nullable. Requires $select to retrieve. Supports $filter (eq). The least privileged permission to read or write this property is Group-NestingSupport.ReadWrite.All.
+     * Sets the disableNesting property value. Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can't be added as members. You can set this property only when you create a security group that has isAssignableToRole set to false. After the group is created, this property is read-only. Not nullable. Requires $select to retrieve. Supports $filter (eq).
      * @param bool|null $value Value to set for the disableNesting property.
     */
     public function setDisableNesting(?bool $value): void {
@@ -1957,6 +1973,14 @@ class Group extends DirectoryObject implements Parsable
     */
     public function setSites(?array $value): void {
         $this->getBackingStore()->set('sites', $value);
+    }
+
+    /**
+     * Sets the sponsorOf property value. The directory objects that the group directly sponsors. Can include applications, service principals, users, and their derived types. Doesn't include objects sponsored separately by group members. Read-only.
+     * @param array<DirectoryObject>|null $value Value to set for the sponsorOf property.
+    */
+    public function setSponsorOf(?array $value): void {
+        $this->getBackingStore()->set('sponsorOf', $value);
     }
 
     /**

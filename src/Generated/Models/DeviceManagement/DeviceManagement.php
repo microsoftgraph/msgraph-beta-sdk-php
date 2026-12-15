@@ -42,6 +42,7 @@ use Microsoft\Graph\Beta\Generated\Models\DeviceConfigurationDeviceStateSummary;
 use Microsoft\Graph\Beta\Generated\Models\DeviceConfigurationUserStateSummary;
 use Microsoft\Graph\Beta\Generated\Models\DeviceCustomAttributeShellScript;
 use Microsoft\Graph\Beta\Generated\Models\DeviceEnrollmentConfiguration;
+use Microsoft\Graph\Beta\Generated\Models\DeviceESimStatus;
 use Microsoft\Graph\Beta\Generated\Models\DeviceHealthScript;
 use Microsoft\Graph\Beta\Generated\Models\DeviceManagementAutopilotEvent;
 use Microsoft\Graph\Beta\Generated\Models\DeviceManagementCompliancePolicy;
@@ -935,6 +936,20 @@ class DeviceManagement extends Entity implements Parsable
     }
 
     /**
+     * Gets the deviceESimStatuses property value. The collection of eSIM statuses for managed devices.
+     * @return array<DeviceESimStatus>|null
+    */
+    public function getDeviceESimStatuses(): ?array {
+        $val = $this->getBackingStore()->get('deviceESimStatuses');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, DeviceESimStatus::class);
+            /** @var array<DeviceESimStatus>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'deviceESimStatuses'");
+    }
+
+    /**
      * Gets the deviceHealthScripts property value. The list of device health scripts associated with the tenant.
      * @return array<DeviceHealthScript>|null
     */
@@ -1157,6 +1172,7 @@ class DeviceManagement extends Entity implements Parsable
             'deviceConfigurationUserStateSummaries' => fn(ParseNode $n) => $o->setDeviceConfigurationUserStateSummaries($n->getObjectValue([DeviceConfigurationUserStateSummary::class, 'createFromDiscriminatorValue'])),
             'deviceCustomAttributeShellScripts' => fn(ParseNode $n) => $o->setDeviceCustomAttributeShellScripts($n->getCollectionOfObjectValues([DeviceCustomAttributeShellScript::class, 'createFromDiscriminatorValue'])),
             'deviceEnrollmentConfigurations' => fn(ParseNode $n) => $o->setDeviceEnrollmentConfigurations($n->getCollectionOfObjectValues([DeviceEnrollmentConfiguration::class, 'createFromDiscriminatorValue'])),
+            'deviceESimStatuses' => fn(ParseNode $n) => $o->setDeviceESimStatuses($n->getCollectionOfObjectValues([DeviceESimStatus::class, 'createFromDiscriminatorValue'])),
             'deviceHealthScripts' => fn(ParseNode $n) => $o->setDeviceHealthScripts($n->getCollectionOfObjectValues([DeviceHealthScript::class, 'createFromDiscriminatorValue'])),
             'deviceManagementPartners' => fn(ParseNode $n) => $o->setDeviceManagementPartners($n->getCollectionOfObjectValues([DeviceManagementPartner::class, 'createFromDiscriminatorValue'])),
             'deviceManagementScripts' => fn(ParseNode $n) => $o->setDeviceManagementScripts($n->getCollectionOfObjectValues([DeviceManagementScript::class, 'createFromDiscriminatorValue'])),
@@ -3080,6 +3096,7 @@ class DeviceManagement extends Entity implements Parsable
         $writer->writeObjectValue('deviceConfigurationUserStateSummaries', $this->getDeviceConfigurationUserStateSummaries());
         $writer->writeCollectionOfObjectValues('deviceCustomAttributeShellScripts', $this->getDeviceCustomAttributeShellScripts());
         $writer->writeCollectionOfObjectValues('deviceEnrollmentConfigurations', $this->getDeviceEnrollmentConfigurations());
+        $writer->writeCollectionOfObjectValues('deviceESimStatuses', $this->getDeviceESimStatuses());
         $writer->writeCollectionOfObjectValues('deviceHealthScripts', $this->getDeviceHealthScripts());
         $writer->writeCollectionOfObjectValues('deviceManagementPartners', $this->getDeviceManagementPartners());
         $writer->writeCollectionOfObjectValues('deviceManagementScripts', $this->getDeviceManagementScripts());
@@ -3648,6 +3665,14 @@ class DeviceManagement extends Entity implements Parsable
     */
     public function setDeviceEnrollmentConfigurations(?array $value): void {
         $this->getBackingStore()->set('deviceEnrollmentConfigurations', $value);
+    }
+
+    /**
+     * Sets the deviceESimStatuses property value. The collection of eSIM statuses for managed devices.
+     * @param array<DeviceESimStatus>|null $value Value to set for the deviceESimStatuses property.
+    */
+    public function setDeviceESimStatuses(?array $value): void {
+        $this->getBackingStore()->set('deviceESimStatuses', $value);
     }
 
     /**

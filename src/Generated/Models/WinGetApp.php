@@ -38,6 +38,8 @@ class WinGetApp extends MobileApp implements Parsable
             'installExperience' => fn(ParseNode $n) => $o->setInstallExperience($n->getObjectValue([WinGetAppInstallExperience::class, 'createFromDiscriminatorValue'])),
             'manifestHash' => fn(ParseNode $n) => $o->setManifestHash($n->getStringValue()),
             'packageIdentifier' => fn(ParseNode $n) => $o->setPackageIdentifier($n->getStringValue()),
+            'repositoryDetail' => fn(ParseNode $n) => $o->setRepositoryDetail($n->getStringValue()),
+            'repositoryType' => fn(ParseNode $n) => $o->setRepositoryType($n->getEnumValue(WinGetRepositoryType::class)),
         ]);
     }
 
@@ -78,6 +80,30 @@ class WinGetApp extends MobileApp implements Parsable
     }
 
     /**
+     * Gets the repositoryDetail property value. Additional repository-specific information interpreted according to repositoryType. For microsoftStore, this is a two-character market code, such as US. For windowsPackageManagerCommunity, this property is not used and is null.
+     * @return string|null
+    */
+    public function getRepositoryDetail(): ?string {
+        $val = $this->getBackingStore()->get('repositoryDetail');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'repositoryDetail'");
+    }
+
+    /**
+     * Gets the repositoryType property value. The source repository type for a WinGet app.
+     * @return WinGetRepositoryType|null
+    */
+    public function getRepositoryType(): ?WinGetRepositoryType {
+        $val = $this->getBackingStore()->get('repositoryType');
+        if (is_null($val) || $val instanceof WinGetRepositoryType) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'repositoryType'");
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -86,6 +112,8 @@ class WinGetApp extends MobileApp implements Parsable
         $writer->writeObjectValue('installExperience', $this->getInstallExperience());
         $writer->writeStringValue('manifestHash', $this->getManifestHash());
         $writer->writeStringValue('packageIdentifier', $this->getPackageIdentifier());
+        $writer->writeStringValue('repositoryDetail', $this->getRepositoryDetail());
+        $writer->writeEnumValue('repositoryType', $this->getRepositoryType());
     }
 
     /**
@@ -110,6 +138,22 @@ class WinGetApp extends MobileApp implements Parsable
     */
     public function setPackageIdentifier(?string $value): void {
         $this->getBackingStore()->set('packageIdentifier', $value);
+    }
+
+    /**
+     * Sets the repositoryDetail property value. Additional repository-specific information interpreted according to repositoryType. For microsoftStore, this is a two-character market code, such as US. For windowsPackageManagerCommunity, this property is not used and is null.
+     * @param string|null $value Value to set for the repositoryDetail property.
+    */
+    public function setRepositoryDetail(?string $value): void {
+        $this->getBackingStore()->set('repositoryDetail', $value);
+    }
+
+    /**
+     * Sets the repositoryType property value. The source repository type for a WinGet app.
+     * @param WinGetRepositoryType|null $value Value to set for the repositoryType property.
+    */
+    public function setRepositoryType(?WinGetRepositoryType $value): void {
+        $this->getBackingStore()->set('repositoryType', $value);
     }
 
 }

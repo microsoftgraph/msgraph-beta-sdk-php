@@ -68,7 +68,7 @@ class GovernanceRequestItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status.
+     * Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status. Accepting an initial request creates a governance relationship. Accepting a renewal request renews the existing relationship. If the policy defines a lifetime, the relationship expiration is calculated from the time of acceptance, not the previous expiration. To read the expiration, get the governance relationship.
      * @param GovernanceRequest $body The request body
      * @param GovernanceRequestItemRequestBuilderPatchRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<GovernanceRequest|null>
@@ -123,7 +123,7 @@ class GovernanceRequestItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status.
+     * Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status. Accepting an initial request creates a governance relationship. Accepting a renewal request renews the existing relationship. If the policy defines a lifetime, the relationship expiration is calculated from the time of acceptance, not the previous expiration. To read the expiration, get the governance relationship.
      * @param GovernanceRequest $body The request body
      * @param GovernanceRequestItemRequestBuilderPatchRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

@@ -11,6 +11,7 @@ use Microsoft\Graph\Beta\Generated\Groups\Item\Team\PrimaryChannel\DoesUserHaveA
 use Microsoft\Graph\Beta\Generated\Groups\Item\Team\PrimaryChannel\EnabledApps\EnabledAppsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Groups\Item\Team\PrimaryChannel\FilesFolder\FilesFolderRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Groups\Item\Team\PrimaryChannel\JoinedUsers\JoinedUsersRequestBuilder;
+use Microsoft\Graph\Beta\Generated\Groups\Item\Team\PrimaryChannel\JoinRequests\JoinRequestsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Groups\Item\Team\PrimaryChannel\Members\MembersRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Groups\Item\Team\PrimaryChannel\Messages\MessagesRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Groups\Item\Team\PrimaryChannel\Planner\PlannerRequestBuilder;
@@ -80,6 +81,13 @@ class PrimaryChannelRequestBuilder extends BaseRequestBuilder
     */
     public function joinedUsers(): JoinedUsersRequestBuilder {
         return new JoinedUsersRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to manage the joinRequests property of the microsoft.graph.channel entity.
+    */
+    public function joinRequests(): JoinRequestsRequestBuilder {
+        return new JoinRequestsRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

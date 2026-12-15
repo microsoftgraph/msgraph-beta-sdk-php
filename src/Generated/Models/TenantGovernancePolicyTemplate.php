@@ -90,6 +90,7 @@ class TenantGovernancePolicyTemplate extends Entity implements Parsable
             'governedTenantCanTerminate' => fn(ParseNode $n) => $o->setGovernedTenantCanTerminate($n->getBooleanValue()),
             'lastModifiedDateTime' => fn(ParseNode $n) => $o->setLastModifiedDateTime($n->getDateTimeValue()),
             'multiTenantApplicationsToProvision' => fn(ParseNode $n) => $o->setMultiTenantApplicationsToProvision($n->getCollectionOfObjectValues([MultiTenantApplicationsToProvision::class, 'createFromDiscriminatorValue'])),
+            'relationshipLifetimeInDays' => fn(ParseNode $n) => $o->setRelationshipLifetimeInDays($n->getIntegerValue()),
             'version' => fn(ParseNode $n) => $o->setVersion($n->getStringValue()),
         ]);
     }
@@ -133,6 +134,18 @@ class TenantGovernancePolicyTemplate extends Entity implements Parsable
     }
 
     /**
+     * Gets the relationshipLifetimeInDays property value. The relationship lifetime in whole days, from 1 through 730, inclusive. Nullable.
+     * @return int|null
+    */
+    public function getRelationshipLifetimeInDays(): ?int {
+        $val = $this->getBackingStore()->get('relationshipLifetimeInDays');
+        if (is_null($val) || is_int($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'relationshipLifetimeInDays'");
+    }
+
+    /**
      * Gets the version property value. The version of the policy template. Version count increased by 1 when updated. Supports $filter (lt, le, gt, ge, eq, ne) and $orderBy.
      * @return string|null
     */
@@ -157,6 +170,7 @@ class TenantGovernancePolicyTemplate extends Entity implements Parsable
         $writer->writeBooleanValue('governedTenantCanTerminate', $this->getGovernedTenantCanTerminate());
         $writer->writeDateTimeValue('lastModifiedDateTime', $this->getLastModifiedDateTime());
         $writer->writeCollectionOfObjectValues('multiTenantApplicationsToProvision', $this->getMultiTenantApplicationsToProvision());
+        $writer->writeIntegerValue('relationshipLifetimeInDays', $this->getRelationshipLifetimeInDays());
         $writer->writeStringValue('version', $this->getVersion());
     }
 
@@ -214,6 +228,14 @@ class TenantGovernancePolicyTemplate extends Entity implements Parsable
     */
     public function setMultiTenantApplicationsToProvision(?array $value): void {
         $this->getBackingStore()->set('multiTenantApplicationsToProvision', $value);
+    }
+
+    /**
+     * Sets the relationshipLifetimeInDays property value. The relationship lifetime in whole days, from 1 through 730, inclusive. Nullable.
+     * @param int|null $value Value to set for the relationshipLifetimeInDays property.
+    */
+    public function setRelationshipLifetimeInDays(?int $value): void {
+        $this->getBackingStore()->set('relationshipLifetimeInDays', $value);
     }
 
     /**

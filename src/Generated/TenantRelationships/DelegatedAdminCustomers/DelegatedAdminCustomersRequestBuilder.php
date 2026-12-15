@@ -8,6 +8,7 @@ use Microsoft\Graph\Beta\Generated\Models\DelegatedAdminCustomer;
 use Microsoft\Graph\Beta\Generated\Models\DelegatedAdminCustomerCollectionResponse;
 use Microsoft\Graph\Beta\Generated\Models\ODataErrors\ODataError;
 use Microsoft\Graph\Beta\Generated\TenantRelationships\DelegatedAdminCustomers\Count\CountRequestBuilder;
+use Microsoft\Graph\Beta\Generated\TenantRelationships\DelegatedAdminCustomers\FilterByCurrentUser\FilterByCurrentUserRequestBuilder;
 use Microsoft\Graph\Beta\Generated\TenantRelationships\DelegatedAdminCustomers\Item\DelegatedAdminCustomerItemRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
@@ -24,6 +25,13 @@ class DelegatedAdminCustomersRequestBuilder extends BaseRequestBuilder
     */
     public function count(): CountRequestBuilder {
         return new CountRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to call the filterByCurrentUser method.
+    */
+    public function filterByCurrentUser(): FilterByCurrentUserRequestBuilder {
+        return new FilterByCurrentUserRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

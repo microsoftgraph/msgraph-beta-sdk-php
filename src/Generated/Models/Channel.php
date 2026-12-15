@@ -132,6 +132,7 @@ class Channel extends Entity implements Parsable
             'isArchived' => fn(ParseNode $n) => $o->setIsArchived($n->getBooleanValue()),
             'isFavoriteByDefault' => fn(ParseNode $n) => $o->setIsFavoriteByDefault($n->getBooleanValue()),
             'joinedUsers' => fn(ParseNode $n) => $o->setJoinedUsers($n->getCollectionOfObjectValues([ConversationMember::class, 'createFromDiscriminatorValue'])),
+            'joinRequests' => fn(ParseNode $n) => $o->setJoinRequests($n->getCollectionOfObjectValues([ChannelJoinRequest::class, 'createFromDiscriminatorValue'])),
             'layoutType' => fn(ParseNode $n) => $o->setLayoutType($n->getEnumValue(ChannelLayoutType::class)),
             'members' => fn(ParseNode $n) => $o->setMembers($n->getCollectionOfObjectValues([ConversationMember::class, 'createFromDiscriminatorValue'])),
             'membershipType' => fn(ParseNode $n) => $o->setMembershipType($n->getEnumValue(ChannelMembershipType::class)),
@@ -197,6 +198,20 @@ class Channel extends Entity implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'joinedUsers'");
+    }
+
+    /**
+     * Gets the joinRequests property value. The joinRequests property
+     * @return array<ChannelJoinRequest>|null
+    */
+    public function getJoinRequests(): ?array {
+        $val = $this->getBackingStore()->get('joinRequests');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, ChannelJoinRequest::class);
+            /** @var array<ChannelJoinRequest>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'joinRequests'");
     }
 
     /**
@@ -394,6 +409,7 @@ class Channel extends Entity implements Parsable
         $writer->writeBooleanValue('isArchived', $this->getIsArchived());
         $writer->writeBooleanValue('isFavoriteByDefault', $this->getIsFavoriteByDefault());
         $writer->writeCollectionOfObjectValues('joinedUsers', $this->getJoinedUsers());
+        $writer->writeCollectionOfObjectValues('joinRequests', $this->getJoinRequests());
         $writer->writeEnumValue('layoutType', $this->getLayoutType());
         $writer->writeCollectionOfObjectValues('members', $this->getMembers());
         $writer->writeEnumValue('membershipType', $this->getMembershipType());
@@ -496,6 +512,14 @@ class Channel extends Entity implements Parsable
     */
     public function setJoinedUsers(?array $value): void {
         $this->getBackingStore()->set('joinedUsers', $value);
+    }
+
+    /**
+     * Sets the joinRequests property value. The joinRequests property
+     * @param array<ChannelJoinRequest>|null $value Value to set for the joinRequests property.
+    */
+    public function setJoinRequests(?array $value): void {
+        $this->getBackingStore()->set('joinRequests', $value);
     }
 
     /**

@@ -23,6 +23,13 @@ class ConfigurationMonitoringResult extends Entity implements Parsable
      * @return ConfigurationMonitoringResult
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): ConfigurationMonitoringResult {
+        $mappingValueNode = $parseNode->getChildNode("@odata.type");
+        if ($mappingValueNode !== null) {
+            $mappingValue = $mappingValueNode->getStringValue();
+            switch ($mappingValue) {
+                case '#microsoft.graph.externalConfigurationMonitoringResult': return new ExternalConfigurationMonitoringResult();
+            }
+        }
         return new ConfigurationMonitoringResult();
     }
 

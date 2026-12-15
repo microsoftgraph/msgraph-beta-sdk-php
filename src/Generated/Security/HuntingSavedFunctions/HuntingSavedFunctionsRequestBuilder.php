@@ -52,10 +52,11 @@ class HuntingSavedFunctionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get huntingSavedFunctions from security
+     * Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function's Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
      * @param HuntingSavedFunctionsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<HuntingSavedFunctionCollectionResponse|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/security-list-huntingsavedfunctions?view=graph-rest-beta Find more info here
     */
     public function get(?HuntingSavedFunctionsRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
@@ -66,11 +67,12 @@ class HuntingSavedFunctionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Create new navigation property to huntingSavedFunctions for security
+     * Create a huntingSavedFunction with a caller-provided, immutable ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can create only shared organizational functions and must set isShared to true.
      * @param HuntingSavedFunction $body The request body
      * @param HuntingSavedFunctionsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<HuntingSavedFunction|null>
      * @throws Exception
+     * @link https://learn.microsoft.com/graph/api/security-post-huntingsavedfunctions?view=graph-rest-beta Find more info here
     */
     public function post(HuntingSavedFunction $body, ?HuntingSavedFunctionsRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
@@ -81,7 +83,7 @@ class HuntingSavedFunctionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get huntingSavedFunctions from security
+     * Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function's Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
      * @param HuntingSavedFunctionsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
@@ -102,7 +104,7 @@ class HuntingSavedFunctionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Create new navigation property to huntingSavedFunctions for security
+     * Create a huntingSavedFunction with a caller-provided, immutable ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can create only shared organizational functions and must set isShared to true.
      * @param HuntingSavedFunction $body The request body
      * @param HuntingSavedFunctionsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

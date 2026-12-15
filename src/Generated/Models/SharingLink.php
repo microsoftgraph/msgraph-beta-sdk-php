@@ -2,6 +2,7 @@
 
 namespace Microsoft\Graph\Beta\Generated\Models;
 
+use DateTime;
 use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
@@ -80,6 +81,30 @@ class SharingLink implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
+     * Gets the createdBy property value. The createdBy property
+     * @return SharePointIdentitySet|null
+    */
+    public function getCreatedBy(): ?SharePointIdentitySet {
+        $val = $this->getBackingStore()->get('createdBy');
+        if (is_null($val) || $val instanceof SharePointIdentitySet) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'createdBy'");
+    }
+
+    /**
+     * Gets the createdDateTime property value. The createdDateTime property
+     * @return DateTime|null
+    */
+    public function getCreatedDateTime(): ?DateTime {
+        $val = $this->getBackingStore()->get('createdDateTime');
+        if (is_null($val) || $val instanceof DateTime) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'createdDateTime'");
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -88,6 +113,10 @@ class SharingLink implements AdditionalDataHolder, BackedModel, Parsable
         return  [
             'application' => fn(ParseNode $n) => $o->setApplication($n->getObjectValue([Identity::class, 'createFromDiscriminatorValue'])),
             'configuratorUrl' => fn(ParseNode $n) => $o->setConfiguratorUrl($n->getStringValue()),
+            'createdBy' => fn(ParseNode $n) => $o->setCreatedBy($n->getObjectValue([SharePointIdentitySet::class, 'createFromDiscriminatorValue'])),
+            'createdDateTime' => fn(ParseNode $n) => $o->setCreatedDateTime($n->getDateTimeValue()),
+            'lastModifiedBy' => fn(ParseNode $n) => $o->setLastModifiedBy($n->getObjectValue([SharePointIdentitySet::class, 'createFromDiscriminatorValue'])),
+            'lastModifiedDateTime' => fn(ParseNode $n) => $o->setLastModifiedDateTime($n->getDateTimeValue()),
             '@odata.type' => fn(ParseNode $n) => $o->setOdataType($n->getStringValue()),
             'preventsDownload' => fn(ParseNode $n) => $o->setPreventsDownload($n->getBooleanValue()),
             'scope' => fn(ParseNode $n) => $o->setScope($n->getStringValue()),
@@ -95,6 +124,30 @@ class SharingLink implements AdditionalDataHolder, BackedModel, Parsable
             'webHtml' => fn(ParseNode $n) => $o->setWebHtml($n->getStringValue()),
             'webUrl' => fn(ParseNode $n) => $o->setWebUrl($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the lastModifiedBy property value. The lastModifiedBy property
+     * @return SharePointIdentitySet|null
+    */
+    public function getLastModifiedBy(): ?SharePointIdentitySet {
+        $val = $this->getBackingStore()->get('lastModifiedBy');
+        if (is_null($val) || $val instanceof SharePointIdentitySet) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'lastModifiedBy'");
+    }
+
+    /**
+     * Gets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * @return DateTime|null
+    */
+    public function getLastModifiedDateTime(): ?DateTime {
+        $val = $this->getBackingStore()->get('lastModifiedDateTime');
+        if (is_null($val) || $val instanceof DateTime) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'lastModifiedDateTime'");
     }
 
     /**
@@ -176,6 +229,10 @@ class SharingLink implements AdditionalDataHolder, BackedModel, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeObjectValue('application', $this->getApplication());
         $writer->writeStringValue('configuratorUrl', $this->getConfiguratorUrl());
+        $writer->writeObjectValue('createdBy', $this->getCreatedBy());
+        $writer->writeDateTimeValue('createdDateTime', $this->getCreatedDateTime());
+        $writer->writeObjectValue('lastModifiedBy', $this->getLastModifiedBy());
+        $writer->writeDateTimeValue('lastModifiedDateTime', $this->getLastModifiedDateTime());
         $writer->writeStringValue('@odata.type', $this->getOdataType());
         $writer->writeBooleanValue('preventsDownload', $this->getPreventsDownload());
         $writer->writeStringValue('scope', $this->getScope());
@@ -215,6 +272,38 @@ class SharingLink implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setConfiguratorUrl(?string $value): void {
         $this->getBackingStore()->set('configuratorUrl', $value);
+    }
+
+    /**
+     * Sets the createdBy property value. The createdBy property
+     * @param SharePointIdentitySet|null $value Value to set for the createdBy property.
+    */
+    public function setCreatedBy(?SharePointIdentitySet $value): void {
+        $this->getBackingStore()->set('createdBy', $value);
+    }
+
+    /**
+     * Sets the createdDateTime property value. The createdDateTime property
+     * @param DateTime|null $value Value to set for the createdDateTime property.
+    */
+    public function setCreatedDateTime(?DateTime $value): void {
+        $this->getBackingStore()->set('createdDateTime', $value);
+    }
+
+    /**
+     * Sets the lastModifiedBy property value. The lastModifiedBy property
+     * @param SharePointIdentitySet|null $value Value to set for the lastModifiedBy property.
+    */
+    public function setLastModifiedBy(?SharePointIdentitySet $value): void {
+        $this->getBackingStore()->set('lastModifiedBy', $value);
+    }
+
+    /**
+     * Sets the lastModifiedDateTime property value. The lastModifiedDateTime property
+     * @param DateTime|null $value Value to set for the lastModifiedDateTime property.
+    */
+    public function setLastModifiedDateTime(?DateTime $value): void {
+        $this->getBackingStore()->set('lastModifiedDateTime', $value);
     }
 
     /**

@@ -23,6 +23,13 @@ class ConfigurationDrift extends Entity implements Parsable
      * @return ConfigurationDrift
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): ConfigurationDrift {
+        $mappingValueNode = $parseNode->getChildNode("@odata.type");
+        if ($mappingValueNode !== null) {
+            $mappingValue = $mappingValueNode->getStringValue();
+            switch ($mappingValue) {
+                case '#microsoft.graph.externalConfigurationDrift': return new ExternalConfigurationDrift();
+            }
+        }
         return new ConfigurationDrift();
     }
 

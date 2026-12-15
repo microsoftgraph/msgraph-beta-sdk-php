@@ -52,6 +52,7 @@ class GovernanceRequest extends Entity implements Parsable
             'governingTenantName' => fn(ParseNode $n) => $o->setGoverningTenantName($n->getStringValue()),
             'policySnapshot' => fn(ParseNode $n) => $o->setPolicySnapshot($n->getObjectValue([RelationshipPolicy::class, 'createFromDiscriminatorValue'])),
             'requestDateTime' => fn(ParseNode $n) => $o->setRequestDateTime($n->getDateTimeValue()),
+            'requestType' => fn(ParseNode $n) => $o->setRequestType($n->getEnumValue(GovernanceRequestType::class)),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(RequestStatus::class)),
         ]);
     }
@@ -141,6 +142,18 @@ class GovernanceRequest extends Entity implements Parsable
     }
 
     /**
+     * Gets the requestType property value. The requestType property
+     * @return GovernanceRequestType|null
+    */
+    public function getRequestType(): ?GovernanceRequestType {
+        $val = $this->getBackingStore()->get('requestType');
+        if (is_null($val) || $val instanceof GovernanceRequestType) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'requestType'");
+    }
+
+    /**
      * Gets the status property value. The status property
      * @return RequestStatus|null
     */
@@ -166,6 +179,7 @@ class GovernanceRequest extends Entity implements Parsable
         $writer->writeStringValue('governingTenantName', $this->getGoverningTenantName());
         $writer->writeObjectValue('policySnapshot', $this->getPolicySnapshot());
         $writer->writeDateTimeValue('requestDateTime', $this->getRequestDateTime());
+        $writer->writeEnumValue('requestType', $this->getRequestType());
         $writer->writeEnumValue('status', $this->getStatus());
     }
 
@@ -231,6 +245,14 @@ class GovernanceRequest extends Entity implements Parsable
     */
     public function setRequestDateTime(?DateTime $value): void {
         $this->getBackingStore()->set('requestDateTime', $value);
+    }
+
+    /**
+     * Sets the requestType property value. The requestType property
+     * @param GovernanceRequestType|null $value Value to set for the requestType property.
+    */
+    public function setRequestType(?GovernanceRequestType $value): void {
+        $this->getBackingStore()->set('requestType', $value);
     }
 
     /**
