@@ -47,6 +47,7 @@ class DelegatedAdminCustomer extends Entity implements Parsable
             'displayName' => fn(ParseNode $n) => $o->setDisplayName($n->getStringValue()),
             'serviceManagementDetails' => fn(ParseNode $n) => $o->setServiceManagementDetails($n->getCollectionOfObjectValues([DelegatedAdminServiceManagementDetail::class, 'createFromDiscriminatorValue'])),
             'tenantId' => fn(ParseNode $n) => $o->setTenantId($n->getStringValue()),
+            'viewpoint' => fn(ParseNode $n) => $o->setViewpoint($n->getObjectValue([DelegatedAdminCustomerViewpoint::class, 'createFromDiscriminatorValue'])),
         ]);
     }
 
@@ -74,6 +75,18 @@ class DelegatedAdminCustomer extends Entity implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'tenantId'");
+    }
+
+    /**
+     * Gets the viewpoint property value. The signed-in user's assigned GDAP roles for this customer. Read-only. Nullable. Returned only when explicitly selected with $select. Populated by filterByCurrentUser; null when selected on ordinary customer list or get requests. Supports $filter (any with eq on unifiedRoles/roleDefinitionId) only through filterByCurrentUser.
+     * @return DelegatedAdminCustomerViewpoint|null
+    */
+    public function getViewpoint(): ?DelegatedAdminCustomerViewpoint {
+        $val = $this->getBackingStore()->get('viewpoint');
+        if (is_null($val) || $val instanceof DelegatedAdminCustomerViewpoint) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'viewpoint'");
     }
 
     /**
@@ -109,6 +122,14 @@ class DelegatedAdminCustomer extends Entity implements Parsable
     */
     public function setTenantId(?string $value): void {
         $this->getBackingStore()->set('tenantId', $value);
+    }
+
+    /**
+     * Sets the viewpoint property value. The signed-in user's assigned GDAP roles for this customer. Read-only. Nullable. Returned only when explicitly selected with $select. Populated by filterByCurrentUser; null when selected on ordinary customer list or get requests. Supports $filter (any with eq on unifiedRoles/roleDefinitionId) only through filterByCurrentUser.
+     * @param DelegatedAdminCustomerViewpoint|null $value Value to set for the viewpoint property.
+    */
+    public function setViewpoint(?DelegatedAdminCustomerViewpoint $value): void {
+        $this->getBackingStore()->set('viewpoint', $value);
     }
 
 }

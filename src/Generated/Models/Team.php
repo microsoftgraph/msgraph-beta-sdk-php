@@ -137,6 +137,7 @@ class Team extends Entity implements Parsable
             'internalId' => fn(ParseNode $n) => $o->setInternalId($n->getStringValue()),
             'isArchived' => fn(ParseNode $n) => $o->setIsArchived($n->getBooleanValue()),
             'isMembershipLimitedToOwners' => fn(ParseNode $n) => $o->setIsMembershipLimitedToOwners($n->getBooleanValue()),
+            'joinRequests' => fn(ParseNode $n) => $o->setJoinRequests($n->getCollectionOfObjectValues([TeamJoinRequest::class, 'createFromDiscriminatorValue'])),
             'members' => fn(ParseNode $n) => $o->setMembers($n->getCollectionOfObjectValues([ConversationMember::class, 'createFromDiscriminatorValue'])),
             'memberSettings' => fn(ParseNode $n) => $o->setMemberSettings($n->getObjectValue([TeamMemberSettings::class, 'createFromDiscriminatorValue'])),
             'messagingSettings' => fn(ParseNode $n) => $o->setMessagingSettings($n->getObjectValue([TeamMessagingSettings::class, 'createFromDiscriminatorValue'])),
@@ -267,6 +268,20 @@ class Team extends Entity implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'isMembershipLimitedToOwners'");
+    }
+
+    /**
+     * Gets the joinRequests property value. The joinRequests property
+     * @return array<TeamJoinRequest>|null
+    */
+    public function getJoinRequests(): ?array {
+        $val = $this->getBackingStore()->get('joinRequests');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, TeamJoinRequest::class);
+            /** @var array<TeamJoinRequest>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'joinRequests'");
     }
 
     /**
@@ -505,6 +520,7 @@ class Team extends Entity implements Parsable
         $writer->writeStringValue('internalId', $this->getInternalId());
         $writer->writeBooleanValue('isArchived', $this->getIsArchived());
         $writer->writeBooleanValue('isMembershipLimitedToOwners', $this->getIsMembershipLimitedToOwners());
+        $writer->writeCollectionOfObjectValues('joinRequests', $this->getJoinRequests());
         $writer->writeCollectionOfObjectValues('members', $this->getMembers());
         $writer->writeObjectValue('memberSettings', $this->getMemberSettings());
         $writer->writeObjectValue('messagingSettings', $this->getMessagingSettings());
@@ -650,6 +666,14 @@ class Team extends Entity implements Parsable
     */
     public function setIsMembershipLimitedToOwners(?bool $value): void {
         $this->getBackingStore()->set('isMembershipLimitedToOwners', $value);
+    }
+
+    /**
+     * Sets the joinRequests property value. The joinRequests property
+     * @param array<TeamJoinRequest>|null $value Value to set for the joinRequests property.
+    */
+    public function setJoinRequests(?array $value): void {
+        $this->getBackingStore()->set('joinRequests', $value);
     }
 
     /**

@@ -8,6 +8,7 @@ use Microsoft\Graph\Beta\Generated\Admin\ConfigurationManagement\ConfigurationMo
 use Microsoft\Graph\Beta\Generated\Admin\ConfigurationManagement\ConfigurationSnapshotJobs\ConfigurationSnapshotJobsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Admin\ConfigurationManagement\ConfigurationSnapshots\ConfigurationSnapshotsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Admin\ConfigurationManagement\ConfigurationTemplates\ConfigurationTemplatesRequestBuilder;
+use Microsoft\Graph\Beta\Generated\Admin\ConfigurationManagement\ExternalTenants\ExternalTenantsRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 
@@ -56,6 +57,13 @@ class ConfigurationManagementRequestBuilder extends BaseRequestBuilder
     */
     public function configurationTemplates(): ConfigurationTemplatesRequestBuilder {
         return new ConfigurationTemplatesRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to manage the externalTenants property of the microsoft.graph.configurationManagement entity.
+    */
+    public function externalTenants(): ExternalTenantsRequestBuilder {
+        return new ExternalTenantsRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

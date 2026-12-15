@@ -71,7 +71,7 @@ class MigrationDetails implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the migratedAtDateTime property value. The migratedAtDateTime property
+     * Gets the migratedAtDateTime property value. Date and time of the migration, in UTC. The timestamp uses ISO 8601 format. Read-only.
      * @return DateTime|null
     */
     public function getMigratedAtDateTime(): ?DateTime {
@@ -95,7 +95,7 @@ class MigrationDetails implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the migrationSource property value. The migrationSource property
+     * Gets the migrationSource property value. The source of the migration. Read-only.
      * @return MigrationSource|null
     */
     public function getMigrationSource(): ?MigrationSource {
@@ -147,7 +147,7 @@ class MigrationDetails implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the migratedAtDateTime property value. The migratedAtDateTime property
+     * Sets the migratedAtDateTime property value. Date and time of the migration, in UTC. The timestamp uses ISO 8601 format. Read-only.
      * @param DateTime|null $value Value to set for the migratedAtDateTime property.
     */
     public function setMigratedAtDateTime(?DateTime $value): void {
@@ -163,7 +163,7 @@ class MigrationDetails implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the migrationSource property value. The migrationSource property
+     * Sets the migrationSource property value. The source of the migration. Read-only.
      * @param MigrationSource|null $value Value to set for the migrationSource property.
     */
     public function setMigrationSource(?MigrationSource $value): void {

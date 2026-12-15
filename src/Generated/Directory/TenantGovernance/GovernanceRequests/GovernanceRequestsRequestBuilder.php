@@ -67,7 +67,7 @@ class GovernanceRequestsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Create a new governanceRequest to establish a governance relationship with a governed tenant. The governed tenant can then accept or reject the request.
+     * Create a governanceRequest to establish a governance relationship with a governed tenant or request renewal of an active relationship. The governed tenant can then accept or reject the request.
      * @param GovernanceRequest $body The request body
      * @param GovernanceRequestsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<GovernanceRequest|null>
@@ -104,7 +104,7 @@ class GovernanceRequestsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Create a new governanceRequest to establish a governance relationship with a governed tenant. The governed tenant can then accept or reject the request.
+     * Create a governanceRequest to establish a governance relationship with a governed tenant or request renewal of an active relationship. The governed tenant can then accept or reject the request.
      * @param GovernanceRequest $body The request body
      * @param GovernanceRequestsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

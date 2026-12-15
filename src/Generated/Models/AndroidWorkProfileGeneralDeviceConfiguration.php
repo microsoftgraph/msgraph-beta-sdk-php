@@ -71,6 +71,7 @@ class AndroidWorkProfileGeneralDeviceConfiguration extends DeviceConfiguration i
                 $this->setAllowedGoogleAccountDomains($val);
             },
             'blockUnifiedPasswordForWorkProfile' => fn(ParseNode $n) => $o->setBlockUnifiedPasswordForWorkProfile($n->getBooleanValue()),
+            'isAppInventoryCollectionEnabled' => fn(ParseNode $n) => $o->setIsAppInventoryCollectionEnabled($n->getBooleanValue()),
             'passwordBlockFaceUnlock' => fn(ParseNode $n) => $o->setPasswordBlockFaceUnlock($n->getBooleanValue()),
             'passwordBlockFingerprintUnlock' => fn(ParseNode $n) => $o->setPasswordBlockFingerprintUnlock($n->getBooleanValue()),
             'passwordBlockIrisUnlock' => fn(ParseNode $n) => $o->setPasswordBlockIrisUnlock($n->getBooleanValue()),
@@ -119,6 +120,18 @@ class AndroidWorkProfileGeneralDeviceConfiguration extends DeviceConfiguration i
             'workProfileRequiredPasswordComplexity' => fn(ParseNode $n) => $o->setWorkProfileRequiredPasswordComplexity($n->getEnumValue(AndroidRequiredPasswordComplexity::class)),
             'workProfileRequirePassword' => fn(ParseNode $n) => $o->setWorkProfileRequirePassword($n->getBooleanValue()),
         ]);
+    }
+
+    /**
+     * Gets the isAppInventoryCollectionEnabled property value. Indicates whether Intune collects and reports inventory for apps installed in the work profile. When true, Intune collects work profile app inventory and system or OEM-preinstalled apps exposed by Android. Apps installed in the personal profile are never collected. The default is false.
+     * @return bool|null
+    */
+    public function getIsAppInventoryCollectionEnabled(): ?bool {
+        $val = $this->getBackingStore()->get('isAppInventoryCollectionEnabled');
+        if (is_null($val) || is_bool($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'isAppInventoryCollectionEnabled'");
     }
 
     /**
@@ -693,6 +706,7 @@ class AndroidWorkProfileGeneralDeviceConfiguration extends DeviceConfiguration i
         parent::serialize($writer);
         $writer->writeCollectionOfPrimitiveValues('allowedGoogleAccountDomains', $this->getAllowedGoogleAccountDomains());
         $writer->writeBooleanValue('blockUnifiedPasswordForWorkProfile', $this->getBlockUnifiedPasswordForWorkProfile());
+        $writer->writeBooleanValue('isAppInventoryCollectionEnabled', $this->getIsAppInventoryCollectionEnabled());
         $writer->writeBooleanValue('passwordBlockFaceUnlock', $this->getPasswordBlockFaceUnlock());
         $writer->writeBooleanValue('passwordBlockFingerprintUnlock', $this->getPasswordBlockFingerprintUnlock());
         $writer->writeBooleanValue('passwordBlockIrisUnlock', $this->getPasswordBlockIrisUnlock());
@@ -756,6 +770,14 @@ class AndroidWorkProfileGeneralDeviceConfiguration extends DeviceConfiguration i
     */
     public function setBlockUnifiedPasswordForWorkProfile(?bool $value): void {
         $this->getBackingStore()->set('blockUnifiedPasswordForWorkProfile', $value);
+    }
+
+    /**
+     * Sets the isAppInventoryCollectionEnabled property value. Indicates whether Intune collects and reports inventory for apps installed in the work profile. When true, Intune collects work profile app inventory and system or OEM-preinstalled apps exposed by Android. Apps installed in the personal profile are never collected. The default is false.
+     * @param bool|null $value Value to set for the isAppInventoryCollectionEnabled property.
+    */
+    public function setIsAppInventoryCollectionEnabled(?bool $value): void {
+        $this->getBackingStore()->set('isAppInventoryCollectionEnabled', $value);
     }
 
     /**

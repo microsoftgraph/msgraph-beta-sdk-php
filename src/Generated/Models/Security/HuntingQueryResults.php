@@ -82,7 +82,7 @@ class HuntingQueryResults implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the results property value. The results of the hunting query.
+     * Gets the results property value. The rows returned by the query.
      * @return array<HuntingRowResult>|null
     */
     public function getResults(): ?array {
@@ -96,7 +96,7 @@ class HuntingQueryResults implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the schema property value. The schema for the response.
+     * Gets the schema property value. The name and data type of each result column.
      * @return array<SinglePropertySchema>|null
     */
     public function getSchema(): ?array {
@@ -145,7 +145,7 @@ class HuntingQueryResults implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the results property value. The results of the hunting query.
+     * Sets the results property value. The rows returned by the query.
      * @param array<HuntingRowResult>|null $value Value to set for the results property.
     */
     public function setResults(?array $value): void {
@@ -153,7 +153,7 @@ class HuntingQueryResults implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the schema property value. The schema for the response.
+     * Sets the schema property value. The name and data type of each result column.
      * @param array<SinglePropertySchema>|null $value Value to set for the schema property.
     */
     public function setSchema(?array $value): void {

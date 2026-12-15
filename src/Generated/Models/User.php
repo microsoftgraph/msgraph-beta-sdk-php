@@ -50,6 +50,20 @@ class User extends DirectoryObject implements Parsable
     }
 
     /**
+     * Gets the accessibleTenants property value. The accessibleTenants property
+     * @return array<AccessibleTenant>|null
+    */
+    public function getAccessibleTenants(): ?array {
+        $val = $this->getBackingStore()->get('accessibleTenants');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, AccessibleTenant::class);
+            /** @var array<AccessibleTenant>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'accessibleTenants'");
+    }
+
+    /**
      * Gets the accountEnabled property value. true if the account is enabled; otherwise, false. This property is required when creating the object. Supports $filter (eq, ne, not, and in). This property is subject to sensitive action restrictions; only specific privileged administrator roles can update it.
      * @return bool|null
     */
@@ -406,7 +420,7 @@ class User extends DirectoryObject implements Parsable
     }
 
     /**
-     * Gets the communications property value. The user's communications settings on Teams.
+     * Gets the communications property value. The user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
      * @return UserCloudCommunication|null
     */
     public function getCommunications(): ?UserCloudCommunication {
@@ -845,6 +859,7 @@ class User extends DirectoryObject implements Parsable
         $o = $this;
         return array_merge(parent::getFieldDeserializers(), [
             'aboutMe' => fn(ParseNode $n) => $o->setAboutMe($n->getStringValue()),
+            'accessibleTenants' => fn(ParseNode $n) => $o->setAccessibleTenants($n->getCollectionOfObjectValues([AccessibleTenant::class, 'createFromDiscriminatorValue'])),
             'accountEnabled' => fn(ParseNode $n) => $o->setAccountEnabled($n->getBooleanValue()),
             'activities' => fn(ParseNode $n) => $o->setActivities($n->getCollectionOfObjectValues([UserActivity::class, 'createFromDiscriminatorValue'])),
             'adhocCalls' => fn(ParseNode $n) => $o->setAdhocCalls($n->getCollectionOfObjectValues([AdhocCall::class, 'createFromDiscriminatorValue'])),
@@ -2265,7 +2280,7 @@ class User extends DirectoryObject implements Parsable
     }
 
     /**
-     * Gets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, $top, and $skip.
+     * Gets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, and $top.
      * @return array<DirectoryObject>|null
     */
     public function getSponsorOf(): ?array {
@@ -2463,6 +2478,7 @@ class User extends DirectoryObject implements Parsable
     public function serialize(SerializationWriter $writer): void {
         parent::serialize($writer);
         $writer->writeStringValue('aboutMe', $this->getAboutMe());
+        $writer->writeCollectionOfObjectValues('accessibleTenants', $this->getAccessibleTenants());
         $writer->writeBooleanValue('accountEnabled', $this->getAccountEnabled());
         $writer->writeCollectionOfObjectValues('activities', $this->getActivities());
         $writer->writeCollectionOfObjectValues('adhocCalls', $this->getAdhocCalls());
@@ -2639,6 +2655,14 @@ class User extends DirectoryObject implements Parsable
     */
     public function setAboutMe(?string $value): void {
         $this->getBackingStore()->set('aboutMe', $value);
+    }
+
+    /**
+     * Sets the accessibleTenants property value. The accessibleTenants property
+     * @param array<AccessibleTenant>|null $value Value to set for the accessibleTenants property.
+    */
+    public function setAccessibleTenants(?array $value): void {
+        $this->getBackingStore()->set('accessibleTenants', $value);
     }
 
     /**
@@ -2858,7 +2882,7 @@ class User extends DirectoryObject implements Parsable
     }
 
     /**
-     * Sets the communications property value. The user's communications settings on Teams.
+     * Sets the communications property value. The user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
      * @param UserCloudCommunication|null $value Value to set for the communications property.
     */
     public function setCommunications(?UserCloudCommunication $value): void {
@@ -3866,7 +3890,7 @@ class User extends DirectoryObject implements Parsable
     }
 
     /**
-     * Sets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, $top, and $skip.
+     * Sets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, and $top.
      * @param array<DirectoryObject>|null $value Value to set for the sponsorOf property.
     */
     public function setSponsorOf(?array $value): void {

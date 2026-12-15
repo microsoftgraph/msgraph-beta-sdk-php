@@ -45,6 +45,7 @@ use Microsoft\Graph\Beta\Generated\Groups\Item\RetryServiceProvisioning\RetrySer
 use Microsoft\Graph\Beta\Generated\Groups\Item\ServiceProvisioningErrors\ServiceProvisioningErrorsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Groups\Item\Settings\SettingsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Groups\Item\Sites\SitesRequestBuilder;
+use Microsoft\Graph\Beta\Generated\Groups\Item\SponsorOf\SponsorOfRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Groups\Item\SubscribeByMail\SubscribeByMailRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Groups\Item\Team\TeamRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Groups\Item\Threads\ThreadsRequestBuilder;
@@ -349,6 +350,13 @@ class GroupItemRequestBuilder extends BaseRequestBuilder
     */
     public function sites(): SitesRequestBuilder {
         return new SitesRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to manage the sponsorOf property of the microsoft.graph.group entity.
+    */
+    public function sponsorOf(): SponsorOfRequestBuilder {
+        return new SponsorOfRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

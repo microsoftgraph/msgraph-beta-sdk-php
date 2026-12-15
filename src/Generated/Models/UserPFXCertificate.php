@@ -89,6 +89,7 @@ class UserPFXCertificate extends Entity implements Parsable
             'encryptedPfxPassword' => fn(ParseNode $n) => $o->setEncryptedPfxPassword($n->getStringValue()),
             'expirationDateTime' => fn(ParseNode $n) => $o->setExpirationDateTime($n->getDateTimeValue()),
             'intendedPurpose' => fn(ParseNode $n) => $o->setIntendedPurpose($n->getEnumValue(UserPfxIntendedPurpose::class)),
+            'keyAlgorithm' => fn(ParseNode $n) => $o->setKeyAlgorithm($n->getEnumValue(UserPfxCertificateKeyAlgorithm::class)),
             'keyName' => fn(ParseNode $n) => $o->setKeyName($n->getStringValue()),
             'lastModifiedDateTime' => fn(ParseNode $n) => $o->setLastModifiedDateTime($n->getDateTimeValue()),
             'paddingScheme' => fn(ParseNode $n) => $o->setPaddingScheme($n->getEnumValue(UserPfxPaddingScheme::class)),
@@ -109,6 +110,18 @@ class UserPFXCertificate extends Entity implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'intendedPurpose'");
+    }
+
+    /**
+     * Gets the keyAlgorithm property value. Public key algorithm inferred from the imported PFX certificate. Existing records default to unknown until evaluated by the service.
+     * @return UserPfxCertificateKeyAlgorithm|null
+    */
+    public function getKeyAlgorithm(): ?UserPfxCertificateKeyAlgorithm {
+        $val = $this->getBackingStore()->get('keyAlgorithm');
+        if (is_null($val) || $val instanceof UserPfxCertificateKeyAlgorithm) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'keyAlgorithm'");
     }
 
     /**
@@ -253,6 +266,14 @@ class UserPFXCertificate extends Entity implements Parsable
     */
     public function setIntendedPurpose(?UserPfxIntendedPurpose $value): void {
         $this->getBackingStore()->set('intendedPurpose', $value);
+    }
+
+    /**
+     * Sets the keyAlgorithm property value. Public key algorithm inferred from the imported PFX certificate. Existing records default to unknown until evaluated by the service.
+     * @param UserPfxCertificateKeyAlgorithm|null $value Value to set for the keyAlgorithm property.
+    */
+    public function setKeyAlgorithm(?UserPfxCertificateKeyAlgorithm $value): void {
+        $this->getBackingStore()->set('keyAlgorithm', $value);
     }
 
     /**

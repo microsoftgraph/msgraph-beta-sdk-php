@@ -30,6 +30,30 @@ class CloudCertificationAuthorityLeafCertificate extends Entity implements Parsa
     }
 
     /**
+     * Gets the certificateAlgorithm property value. The certificateAlgorithm property
+     * @return CloudCertificationAuthorityCertificateAlgorithm|null
+    */
+    public function getCertificateAlgorithm(): ?CloudCertificationAuthorityCertificateAlgorithm {
+        $val = $this->getBackingStore()->get('certificateAlgorithm');
+        if (is_null($val) || $val instanceof CloudCertificationAuthorityCertificateAlgorithm) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'certificateAlgorithm'");
+    }
+
+    /**
+     * Gets the certificateKeySize property value. Enum of possible cloud certification authority certificate cryptography and key size combinations.
+     * @return CloudCertificationAuthorityCertificateKeySize|null
+    */
+    public function getCertificateKeySize(): ?CloudCertificationAuthorityCertificateKeySize {
+        $val = $this->getBackingStore()->get('certificateKeySize');
+        if (is_null($val) || $val instanceof CloudCertificationAuthorityCertificateKeySize) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'certificateKeySize'");
+    }
+
+    /**
      * Gets the certificateStatus property value. Enum type of possible leaf certificate statuses. These statuses indicate whether certificates are active and usable or unusable if they have been revoked or expired.
      * @return CloudCertificationAuthorityLeafCertificateStatus|null
     */
@@ -146,6 +170,8 @@ class CloudCertificationAuthorityLeafCertificate extends Entity implements Parsa
     public function getFieldDeserializers(): array {
         $o = $this;
         return array_merge(parent::getFieldDeserializers(), [
+            'certificateAlgorithm' => fn(ParseNode $n) => $o->setCertificateAlgorithm($n->getEnumValue(CloudCertificationAuthorityCertificateAlgorithm::class)),
+            'certificateKeySize' => fn(ParseNode $n) => $o->setCertificateKeySize($n->getEnumValue(CloudCertificationAuthorityCertificateKeySize::class)),
             'certificateStatus' => fn(ParseNode $n) => $o->setCertificateStatus($n->getEnumValue(CloudCertificationAuthorityLeafCertificateStatus::class)),
             'certificationAuthorityIssuerUri' => fn(ParseNode $n) => $o->setCertificationAuthorityIssuerUri($n->getStringValue()),
             'certificationAuthorityVersionNumber' => fn(ParseNode $n) => $o->setCertificationAuthorityVersionNumber($n->getIntegerValue()),
@@ -162,6 +188,7 @@ class CloudCertificationAuthorityLeafCertificate extends Entity implements Parsa
                 /** @var array<string>|null $val */
                 $this->setExtendedKeyUsages($val);
             },
+            'hashingAlgorithm' => fn(ParseNode $n) => $o->setHashingAlgorithm($n->getEnumValue(CloudCertificationAuthorityHashingAlgorithm::class)),
             'issuerId' => fn(ParseNode $n) => $o->setIssuerId($n->getStringValue()),
             'issuerName' => fn(ParseNode $n) => $o->setIssuerName($n->getStringValue()),
             'keyUsages' => function (ParseNode $n) {
@@ -182,6 +209,18 @@ class CloudCertificationAuthorityLeafCertificate extends Entity implements Parsa
             'validityEndDateTime' => fn(ParseNode $n) => $o->setValidityEndDateTime($n->getDateTimeValue()),
             'validityStartDateTime' => fn(ParseNode $n) => $o->setValidityStartDateTime($n->getDateTimeValue()),
         ]);
+    }
+
+    /**
+     * Gets the hashingAlgorithm property value. Enum type of possible certificate hashing algorithms used by the certification authority to create certificates.
+     * @return CloudCertificationAuthorityHashingAlgorithm|null
+    */
+    public function getHashingAlgorithm(): ?CloudCertificationAuthorityHashingAlgorithm {
+        $val = $this->getBackingStore()->get('hashingAlgorithm');
+        if (is_null($val) || $val instanceof CloudCertificationAuthorityHashingAlgorithm) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'hashingAlgorithm'");
     }
 
     /**
@@ -336,6 +375,8 @@ class CloudCertificationAuthorityLeafCertificate extends Entity implements Parsa
     */
     public function serialize(SerializationWriter $writer): void {
         parent::serialize($writer);
+        $writer->writeEnumValue('certificateAlgorithm', $this->getCertificateAlgorithm());
+        $writer->writeEnumValue('certificateKeySize', $this->getCertificateKeySize());
         $writer->writeEnumValue('certificateStatus', $this->getCertificateStatus());
         $writer->writeStringValue('certificationAuthorityIssuerUri', $this->getCertificationAuthorityIssuerUri());
         $writer->writeIntegerValue('certificationAuthorityVersionNumber', $this->getCertificationAuthorityVersionNumber());
@@ -345,6 +386,7 @@ class CloudCertificationAuthorityLeafCertificate extends Entity implements Parsa
         $writer->writeStringValue('deviceName', $this->getDeviceName());
         $writer->writeStringValue('devicePlatform', $this->getDevicePlatform());
         $writer->writeCollectionOfPrimitiveValues('extendedKeyUsages', $this->getExtendedKeyUsages());
+        $writer->writeEnumValue('hashingAlgorithm', $this->getHashingAlgorithm());
         $writer->writeStringValue('issuerId', $this->getIssuerId());
         $writer->writeStringValue('issuerName', $this->getIssuerName());
         $writer->writeCollectionOfPrimitiveValues('keyUsages', $this->getKeyUsages());
@@ -357,6 +399,22 @@ class CloudCertificationAuthorityLeafCertificate extends Entity implements Parsa
         $writer->writeStringValue('userPrincipalName', $this->getUserPrincipalName());
         $writer->writeDateTimeValue('validityEndDateTime', $this->getValidityEndDateTime());
         $writer->writeDateTimeValue('validityStartDateTime', $this->getValidityStartDateTime());
+    }
+
+    /**
+     * Sets the certificateAlgorithm property value. The certificateAlgorithm property
+     * @param CloudCertificationAuthorityCertificateAlgorithm|null $value Value to set for the certificateAlgorithm property.
+    */
+    public function setCertificateAlgorithm(?CloudCertificationAuthorityCertificateAlgorithm $value): void {
+        $this->getBackingStore()->set('certificateAlgorithm', $value);
+    }
+
+    /**
+     * Sets the certificateKeySize property value. Enum of possible cloud certification authority certificate cryptography and key size combinations.
+     * @param CloudCertificationAuthorityCertificateKeySize|null $value Value to set for the certificateKeySize property.
+    */
+    public function setCertificateKeySize(?CloudCertificationAuthorityCertificateKeySize $value): void {
+        $this->getBackingStore()->set('certificateKeySize', $value);
     }
 
     /**
@@ -429,6 +487,14 @@ class CloudCertificationAuthorityLeafCertificate extends Entity implements Parsa
     */
     public function setExtendedKeyUsages(?array $value): void {
         $this->getBackingStore()->set('extendedKeyUsages', $value);
+    }
+
+    /**
+     * Sets the hashingAlgorithm property value. Enum type of possible certificate hashing algorithms used by the certification authority to create certificates.
+     * @param CloudCertificationAuthorityHashingAlgorithm|null $value Value to set for the hashingAlgorithm property.
+    */
+    public function setHashingAlgorithm(?CloudCertificationAuthorityHashingAlgorithm $value): void {
+        $this->getBackingStore()->set('hashingAlgorithm', $value);
     }
 
     /**

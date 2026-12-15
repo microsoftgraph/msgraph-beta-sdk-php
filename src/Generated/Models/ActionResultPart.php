@@ -36,7 +36,9 @@ class ActionResultPart implements AdditionalDataHolder, BackedModel, Parsable
             $mappingValue = $mappingValueNode->getStringValue();
             switch ($mappingValue) {
                 case '#microsoft.graph.aadUserConversationMemberResult': return new AadUserConversationMemberResult();
+                case '#microsoft.graph.channelJoinRequestActionResult': return new ChannelJoinRequestActionResult();
                 case '#microsoft.graph.forwardToChatResult': return new ForwardToChatResult();
+                case '#microsoft.graph.teamJoinRequestActionResult': return new TeamJoinRequestActionResult();
             }
         }
         return new ActionResultPart();

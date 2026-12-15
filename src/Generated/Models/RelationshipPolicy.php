@@ -82,6 +82,7 @@ class RelationshipPolicy implements AdditionalDataHolder, BackedModel, Parsable
             'multiTenantApplicationsToProvision' => fn(ParseNode $n) => $o->setMultiTenantApplicationsToProvision($n->getCollectionOfObjectValues([MultiTenantApplicationsToProvisionSnapshot::class, 'createFromDiscriminatorValue'])),
             '@odata.type' => fn(ParseNode $n) => $o->setOdataType($n->getStringValue()),
             'policyId' => fn(ParseNode $n) => $o->setPolicyId($n->getStringValue()),
+            'relationshipLifetimeInDays' => fn(ParseNode $n) => $o->setRelationshipLifetimeInDays($n->getIntegerValue()),
             'version' => fn(ParseNode $n) => $o->setVersion($n->getIntegerValue()),
         ];
     }
@@ -134,6 +135,18 @@ class RelationshipPolicy implements AdditionalDataHolder, BackedModel, Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'policyId'");
+    }
+
+    /**
+     * Gets the relationshipLifetimeInDays property value. The relationship lifetime in whole days captured from the policy template when the snapshot was taken. Nullable. Read-only.
+     * @return int|null
+    */
+    public function getRelationshipLifetimeInDays(): ?int {
+        $val = $this->getBackingStore()->get('relationshipLifetimeInDays');
+        if (is_null($val) || is_int($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'relationshipLifetimeInDays'");
     }
 
     /**
@@ -215,6 +228,14 @@ class RelationshipPolicy implements AdditionalDataHolder, BackedModel, Parsable
     */
     public function setPolicyId(?string $value): void {
         $this->getBackingStore()->set('policyId', $value);
+    }
+
+    /**
+     * Sets the relationshipLifetimeInDays property value. The relationship lifetime in whole days captured from the policy template when the snapshot was taken. Nullable. Read-only.
+     * @param int|null $value Value to set for the relationshipLifetimeInDays property.
+    */
+    public function setRelationshipLifetimeInDays(?int $value): void {
+        $this->getBackingStore()->set('relationshipLifetimeInDays', $value);
     }
 
     /**

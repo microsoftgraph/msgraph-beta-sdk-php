@@ -27,7 +27,7 @@ class Chat extends Entity implements Parsable
     }
 
     /**
-     * Gets the channelMigrationDetails property value. The channelMigrationDetails property
+     * Gets the channelMigrationDetails property value. Details about the migration of the chat to a channel, including the destination channel and team, when the migration occurred, and who initiated it. null if the chat wasn't migrated. Read-only. Returned by the Get chat and List chats operations. Supports $select. Doesn't support $filter.
      * @return ChatToChannelMigrationDetails|null
     */
     public function getChannelMigrationDetails(): ?ChatToChannelMigrationDetails {
@@ -369,7 +369,7 @@ class Chat extends Entity implements Parsable
     }
 
     /**
-     * Sets the channelMigrationDetails property value. The channelMigrationDetails property
+     * Sets the channelMigrationDetails property value. Details about the migration of the chat to a channel, including the destination channel and team, when the migration occurred, and who initiated it. null if the chat wasn't migrated. Read-only. Returned by the Get chat and List chats operations. Supports $select. Doesn't support $filter.
      * @param ChatToChannelMigrationDetails|null $value Value to set for the channelMigrationDetails property.
     */
     public function setChannelMigrationDetails(?ChatToChannelMigrationDetails $value): void {

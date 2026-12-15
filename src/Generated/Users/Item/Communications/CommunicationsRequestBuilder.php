@@ -53,7 +53,7 @@ class CommunicationsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * The user's communications settings on Teams.
+     * The user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
      * @param CommunicationsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<UserCloudCommunication|null>
      * @throws Exception
@@ -100,7 +100,7 @@ class CommunicationsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * The user's communications settings on Teams.
+     * The user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
      * @param CommunicationsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

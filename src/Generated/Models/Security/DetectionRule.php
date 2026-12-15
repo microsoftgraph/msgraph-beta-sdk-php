@@ -27,6 +27,18 @@ class DetectionRule extends Entity implements Parsable
     }
 
     /**
+     * Gets the contentProvenance property value. The contentProvenance property
+     * @return ContentProvenance|null
+    */
+    public function getContentProvenance(): ?ContentProvenance {
+        $val = $this->getBackingStore()->get('contentProvenance');
+        if (is_null($val) || $val instanceof ContentProvenance) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'contentProvenance'");
+    }
+
+    /**
      * Gets the createdBy property value. Name of the user or application that created the rule. Read-only. Supports $filter (eq, ne, not, in, startsWith, endsWith, contains).
      * @return string|null
     */
@@ -105,6 +117,7 @@ class DetectionRule extends Entity implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return array_merge(parent::getFieldDeserializers(), [
+            'contentProvenance' => fn(ParseNode $n) => $o->setContentProvenance($n->getObjectValue([ContentProvenance::class, 'createFromDiscriminatorValue'])),
             'createdBy' => fn(ParseNode $n) => $o->setCreatedBy($n->getStringValue()),
             'createdDateTime' => fn(ParseNode $n) => $o->setCreatedDateTime($n->getDateTimeValue()),
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
@@ -211,6 +224,7 @@ class DetectionRule extends Entity implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         parent::serialize($writer);
+        $writer->writeObjectValue('contentProvenance', $this->getContentProvenance());
         $writer->writeStringValue('createdBy', $this->getCreatedBy());
         $writer->writeDateTimeValue('createdDateTime', $this->getCreatedDateTime());
         $writer->writeStringValue('description', $this->getDescription());
@@ -224,6 +238,14 @@ class DetectionRule extends Entity implements Parsable
         $writer->writeObjectValue('queryCondition', $this->getQueryCondition());
         $writer->writeObjectValue('schedule', $this->getSchedule());
         $writer->writeEnumValue('status', $this->getStatus());
+    }
+
+    /**
+     * Sets the contentProvenance property value. The contentProvenance property
+     * @param ContentProvenance|null $value Value to set for the contentProvenance property.
+    */
+    public function setContentProvenance(?ContentProvenance $value): void {
+        $this->getBackingStore()->set('contentProvenance', $value);
     }
 
     /**

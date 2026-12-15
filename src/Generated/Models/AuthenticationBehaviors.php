@@ -80,6 +80,18 @@ class AuthenticationBehaviors implements AdditionalDataHolder, BackedModel, Pars
     }
 
     /**
+     * Gets the extendRefreshTokenLifetime property value. If true, the maximum refresh token lifetime is unlimited. Every new refresh token issued from an older refresh token receives a fresh 90-day lifetime. If false, the maximum refresh token lifetime is 7 days. After 7 days from the issuance of the first refresh token, refresh tokens can no longer extend their lifetime through re-issuance because the original request timestamp is preserved. If this flag is not set, the default behavior depends on the type: For applications, the maximum lifetime of refresh tokens is unlimited. For Agent Identities, the maximum lifetime of refresh tokens is limited to 7 days.
+     * @return bool|null
+    */
+    public function getExtendRefreshTokenLifetime(): ?bool {
+        $val = $this->getBackingStore()->get('extendRefreshTokenLifetime');
+        if (is_null($val) || is_bool($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'extendRefreshTokenLifetime'");
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -88,6 +100,7 @@ class AuthenticationBehaviors implements AdditionalDataHolder, BackedModel, Pars
         return  [
             'blockAzureADGraphAccess' => fn(ParseNode $n) => $o->setBlockAzureADGraphAccess($n->getBooleanValue()),
             'coopEnforcement' => fn(ParseNode $n) => $o->setCoopEnforcement($n->getBooleanValue()),
+            'extendRefreshTokenLifetime' => fn(ParseNode $n) => $o->setExtendRefreshTokenLifetime($n->getBooleanValue()),
             '@odata.type' => fn(ParseNode $n) => $o->setOdataType($n->getStringValue()),
             'removeUnverifiedEmailClaim' => fn(ParseNode $n) => $o->setRemoveUnverifiedEmailClaim($n->getBooleanValue()),
             'requireClientServicePrincipal' => fn(ParseNode $n) => $o->setRequireClientServicePrincipal($n->getBooleanValue()),
@@ -137,6 +150,7 @@ class AuthenticationBehaviors implements AdditionalDataHolder, BackedModel, Pars
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('blockAzureADGraphAccess', $this->getBlockAzureADGraphAccess());
         $writer->writeBooleanValue('coopEnforcement', $this->getCoopEnforcement());
+        $writer->writeBooleanValue('extendRefreshTokenLifetime', $this->getExtendRefreshTokenLifetime());
         $writer->writeStringValue('@odata.type', $this->getOdataType());
         $writer->writeBooleanValue('removeUnverifiedEmailClaim', $this->getRemoveUnverifiedEmailClaim());
         $writer->writeBooleanValue('requireClientServicePrincipal', $this->getRequireClientServicePrincipal());
@@ -173,6 +187,14 @@ class AuthenticationBehaviors implements AdditionalDataHolder, BackedModel, Pars
     */
     public function setCoopEnforcement(?bool $value): void {
         $this->getBackingStore()->set('coopEnforcement', $value);
+    }
+
+    /**
+     * Sets the extendRefreshTokenLifetime property value. If true, the maximum refresh token lifetime is unlimited. Every new refresh token issued from an older refresh token receives a fresh 90-day lifetime. If false, the maximum refresh token lifetime is 7 days. After 7 days from the issuance of the first refresh token, refresh tokens can no longer extend their lifetime through re-issuance because the original request timestamp is preserved. If this flag is not set, the default behavior depends on the type: For applications, the maximum lifetime of refresh tokens is unlimited. For Agent Identities, the maximum lifetime of refresh tokens is limited to 7 days.
+     * @param bool|null $value Value to set for the extendRefreshTokenLifetime property.
+    */
+    public function setExtendRefreshTokenLifetime(?bool $value): void {
+        $this->getBackingStore()->set('extendRefreshTokenLifetime', $value);
     }
 
     /**

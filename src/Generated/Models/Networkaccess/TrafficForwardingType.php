@@ -9,4 +9,5 @@ class TrafficForwardingType extends Enum {
     public const INTERNET = "internet";
     public const PRIVATE = "private";
     public const UNKNOWN_FUTURE_VALUE = "unknownFutureValue";
+    public const ENTRA = "entra";
 }

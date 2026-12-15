@@ -14,6 +14,7 @@ use Microsoft\Graph\Beta\Generated\Teams\Item\EscapedClone\CloneRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Teams\Item\Group\GroupRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Teams\Item\IncomingChannels\IncomingChannelsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Teams\Item\InstalledApps\InstalledAppsRequestBuilder;
+use Microsoft\Graph\Beta\Generated\Teams\Item\JoinRequests\JoinRequestsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Teams\Item\Members\MembersRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Teams\Item\Operations\OperationsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Teams\Item\Owners\OwnersRequestBuilder;
@@ -91,6 +92,13 @@ class TeamItemRequestBuilder extends BaseRequestBuilder
     */
     public function installedApps(): InstalledAppsRequestBuilder {
         return new InstalledAppsRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to manage the joinRequests property of the microsoft.graph.team entity.
+    */
+    public function joinRequests(): JoinRequestsRequestBuilder {
+        return new JoinRequestsRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

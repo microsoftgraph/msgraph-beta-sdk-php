@@ -41,7 +41,7 @@ class ChatToChannelMigrationEventMessageDetail extends EventMessageDetail implem
     }
 
     /**
-     * Gets the initiator property value. The initiator property
+     * Gets the initiator property value. Identity of the user who initiated the migration. Read-only.
      * @return IdentitySet|null
     */
     public function getInitiator(): ?IdentitySet {
@@ -53,7 +53,7 @@ class ChatToChannelMigrationEventMessageDetail extends EventMessageDetail implem
     }
 
     /**
-     * Gets the migratedAtDateTime property value. The migratedAtDateTime property
+     * Gets the migratedAtDateTime property value. Date and time when the chat was migrated, in UTC. The timestamp uses ISO 8601 format. Read-only.
      * @return DateTime|null
     */
     public function getMigratedAtDateTime(): ?DateTime {
@@ -65,7 +65,7 @@ class ChatToChannelMigrationEventMessageDetail extends EventMessageDetail implem
     }
 
     /**
-     * Gets the sourceChatId property value. The sourceChatId property
+     * Gets the sourceChatId property value. ID of the chat that was migrated. Read-only.
      * @return string|null
     */
     public function getSourceChatId(): ?string {
@@ -77,7 +77,7 @@ class ChatToChannelMigrationEventMessageDetail extends EventMessageDetail implem
     }
 
     /**
-     * Gets the targetChannel property value. The targetChannel property
+     * Gets the targetChannel property value. Identity of the channel that the chat was migrated to, and the team that contains it. Read-only.
      * @return ChannelIdentity|null
     */
     public function getTargetChannel(): ?ChannelIdentity {
@@ -101,7 +101,7 @@ class ChatToChannelMigrationEventMessageDetail extends EventMessageDetail implem
     }
 
     /**
-     * Sets the initiator property value. The initiator property
+     * Sets the initiator property value. Identity of the user who initiated the migration. Read-only.
      * @param IdentitySet|null $value Value to set for the initiator property.
     */
     public function setInitiator(?IdentitySet $value): void {
@@ -109,7 +109,7 @@ class ChatToChannelMigrationEventMessageDetail extends EventMessageDetail implem
     }
 
     /**
-     * Sets the migratedAtDateTime property value. The migratedAtDateTime property
+     * Sets the migratedAtDateTime property value. Date and time when the chat was migrated, in UTC. The timestamp uses ISO 8601 format. Read-only.
      * @param DateTime|null $value Value to set for the migratedAtDateTime property.
     */
     public function setMigratedAtDateTime(?DateTime $value): void {
@@ -117,7 +117,7 @@ class ChatToChannelMigrationEventMessageDetail extends EventMessageDetail implem
     }
 
     /**
-     * Sets the sourceChatId property value. The sourceChatId property
+     * Sets the sourceChatId property value. ID of the chat that was migrated. Read-only.
      * @param string|null $value Value to set for the sourceChatId property.
     */
     public function setSourceChatId(?string $value): void {
@@ -125,7 +125,7 @@ class ChatToChannelMigrationEventMessageDetail extends EventMessageDetail implem
     }
 
     /**
-     * Sets the targetChannel property value. The targetChannel property
+     * Sets the targetChannel property value. Identity of the channel that the chat was migrated to, and the team that contains it. Read-only.
      * @param ChannelIdentity|null $value Value to set for the targetChannel property.
     */
     public function setTargetChannel(?ChannelIdentity $value): void {

@@ -92,7 +92,9 @@ class PlaceExecutionResult implements AdditionalDataHolder, BackedModel, Parsabl
             'children' => fn(ParseNode $n) => $o->setChildren($n->getCollectionOfObjectValues([PlaceExecutionResult::class, 'createFromDiscriminatorValue'])),
             'error' => fn(ParseNode $n) => $o->setError($n->getObjectValue([PublicError::class, 'createFromDiscriminatorValue'])),
             '@odata.type' => fn(ParseNode $n) => $o->setOdataType($n->getStringValue()),
+            'operationType' => fn(ParseNode $n) => $o->setOperationType($n->getEnumValue(PlaceOperationType::class)),
             'succeededPlace' => fn(ParseNode $n) => $o->setSucceededPlace($n->getObjectValue([Place::class, 'createFromDiscriminatorValue'])),
+            'targetId' => fn(ParseNode $n) => $o->setTargetId($n->getStringValue()),
         ];
     }
 
@@ -109,6 +111,18 @@ class PlaceExecutionResult implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
+     * Gets the operationType property value. The operationType property
+     * @return PlaceOperationType|null
+    */
+    public function getOperationType(): ?PlaceOperationType {
+        $val = $this->getBackingStore()->get('operationType');
+        if (is_null($val) || $val instanceof PlaceOperationType) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'operationType'");
+    }
+
+    /**
      * Gets the succeededPlace property value. The succeededPlace property
      * @return Place|null
     */
@@ -118,6 +132,18 @@ class PlaceExecutionResult implements AdditionalDataHolder, BackedModel, Parsabl
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'succeededPlace'");
+    }
+
+    /**
+     * Gets the targetId property value. The targetId property
+     * @return string|null
+    */
+    public function getTargetId(): ?string {
+        $val = $this->getBackingStore()->get('targetId');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'targetId'");
     }
 
     /**
@@ -173,11 +199,27 @@ class PlaceExecutionResult implements AdditionalDataHolder, BackedModel, Parsabl
     }
 
     /**
+     * Sets the operationType property value. The operationType property
+     * @param PlaceOperationType|null $value Value to set for the operationType property.
+    */
+    public function setOperationType(?PlaceOperationType $value): void {
+        $this->getBackingStore()->set('operationType', $value);
+    }
+
+    /**
      * Sets the succeededPlace property value. The succeededPlace property
      * @param Place|null $value Value to set for the succeededPlace property.
     */
     public function setSucceededPlace(?Place $value): void {
         $this->getBackingStore()->set('succeededPlace', $value);
+    }
+
+    /**
+     * Sets the targetId property value. The targetId property
+     * @param string|null $value Value to set for the targetId property.
+    */
+    public function setTargetId(?string $value): void {
+        $this->getBackingStore()->set('targetId', $value);
     }
 
 }

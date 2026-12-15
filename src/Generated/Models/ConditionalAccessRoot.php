@@ -87,6 +87,7 @@ class ConditionalAccessRoot extends Entity implements Parsable
             'authenticationStrengths' => fn(ParseNode $n) => $o->setAuthenticationStrengths($n->getObjectValue([AuthenticationStrengthRoot::class, 'createFromDiscriminatorValue'])),
             'deletedItems' => fn(ParseNode $n) => $o->setDeletedItems($n->getObjectValue([CaPoliciesDeletableRoot::class, 'createFromDiscriminatorValue'])),
             'namedLocations' => fn(ParseNode $n) => $o->setNamedLocations($n->getCollectionOfObjectValues([NamedLocation::class, 'createFromDiscriminatorValue'])),
+            'plans' => fn(ParseNode $n) => $o->setPlans($n->getCollectionOfObjectValues([ConditionalAccessPolicyPlan::class, 'createFromDiscriminatorValue'])),
             'policies' => fn(ParseNode $n) => $o->setPolicies($n->getCollectionOfObjectValues([ConditionalAccessPolicy::class, 'createFromDiscriminatorValue'])),
             'settings' => fn(ParseNode $n) => $o->setSettings($n->getObjectValue([ConditionalAccessSettings::class, 'createFromDiscriminatorValue'])),
             'templates' => fn(ParseNode $n) => $o->setTemplates($n->getCollectionOfObjectValues([ConditionalAccessTemplate::class, 'createFromDiscriminatorValue'])),
@@ -105,6 +106,20 @@ class ConditionalAccessRoot extends Entity implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'namedLocations'");
+    }
+
+    /**
+     * Gets the plans property value. Read-only. Nullable. Returns a collection of Conditional Access policy plans.
+     * @return array<ConditionalAccessPolicyPlan>|null
+    */
+    public function getPlans(): ?array {
+        $val = $this->getBackingStore()->get('plans');
+        if (is_array($val) || is_null($val)) {
+            TypeUtils::validateCollectionValues($val, ConditionalAccessPolicyPlan::class);
+            /** @var array<ConditionalAccessPolicyPlan>|null $val */
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'plans'");
     }
 
     /**
@@ -158,6 +173,7 @@ class ConditionalAccessRoot extends Entity implements Parsable
         $writer->writeObjectValue('authenticationStrengths', $this->getAuthenticationStrengths());
         $writer->writeObjectValue('deletedItems', $this->getDeletedItems());
         $writer->writeCollectionOfObjectValues('namedLocations', $this->getNamedLocations());
+        $writer->writeCollectionOfObjectValues('plans', $this->getPlans());
         $writer->writeCollectionOfObjectValues('policies', $this->getPolicies());
         $writer->writeObjectValue('settings', $this->getSettings());
         $writer->writeCollectionOfObjectValues('templates', $this->getTemplates());
@@ -201,6 +217,14 @@ class ConditionalAccessRoot extends Entity implements Parsable
     */
     public function setNamedLocations(?array $value): void {
         $this->getBackingStore()->set('namedLocations', $value);
+    }
+
+    /**
+     * Sets the plans property value. Read-only. Nullable. Returns a collection of Conditional Access policy plans.
+     * @param array<ConditionalAccessPolicyPlan>|null $value Value to set for the plans property.
+    */
+    public function setPlans(?array $value): void {
+        $this->getBackingStore()->set('plans', $value);
     }
 
     /**

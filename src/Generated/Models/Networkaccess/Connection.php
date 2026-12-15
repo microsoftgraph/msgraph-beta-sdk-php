@@ -208,6 +208,7 @@ class Connection extends Entity implements Parsable
             'networkProtocol' => fn(ParseNode $n) => $o->setNetworkProtocol($n->getEnumValue(NetworkingProtocol::class)),
             'popProcessingRegion' => fn(ParseNode $n) => $o->setPopProcessingRegion($n->getStringValue()),
             'privateAccessDetails' => fn(ParseNode $n) => $o->setPrivateAccessDetails($n->getObjectValue([PrivateAccessDetails::class, 'createFromDiscriminatorValue'])),
+            'privateSourceIp' => fn(ParseNode $n) => $o->setPrivateSourceIp($n->getStringValue()),
             'receivedBytes' => fn(ParseNode $n) => $o->setReceivedBytes($n->getIntegerValue()),
             'sentBytes' => fn(ParseNode $n) => $o->setSentBytes($n->getIntegerValue()),
             'sourceIp' => fn(ParseNode $n) => $o->setSourceIp($n->getStringValue()),
@@ -293,6 +294,18 @@ class Connection extends Entity implements Parsable
             return $val;
         }
         throw new \UnexpectedValueException("Invalid type found in backing store for 'privateAccessDetails'");
+    }
+
+    /**
+     * Gets the privateSourceIp property value. The privateSourceIp property
+     * @return string|null
+    */
+    public function getPrivateSourceIp(): ?string {
+        $val = $this->getBackingStore()->get('privateSourceIp');
+        if (is_null($val) || is_string($val)) {
+            return $val;
+        }
+        throw new \UnexpectedValueException("Invalid type found in backing store for 'privateSourceIp'");
     }
 
     /**
@@ -464,6 +477,7 @@ class Connection extends Entity implements Parsable
         $writer->writeEnumValue('networkProtocol', $this->getNetworkProtocol());
         $writer->writeStringValue('popProcessingRegion', $this->getPopProcessingRegion());
         $writer->writeObjectValue('privateAccessDetails', $this->getPrivateAccessDetails());
+        $writer->writeStringValue('privateSourceIp', $this->getPrivateSourceIp());
         $writer->writeIntegerValue('receivedBytes', $this->getReceivedBytes());
         $writer->writeIntegerValue('sentBytes', $this->getSentBytes());
         $writer->writeStringValue('sourceIp', $this->getSourceIp());
@@ -628,6 +642,14 @@ class Connection extends Entity implements Parsable
     */
     public function setPrivateAccessDetails(?PrivateAccessDetails $value): void {
         $this->getBackingStore()->set('privateAccessDetails', $value);
+    }
+
+    /**
+     * Sets the privateSourceIp property value. The privateSourceIp property
+     * @param string|null $value Value to set for the privateSourceIp property.
+    */
+    public function setPrivateSourceIp(?string $value): void {
+        $this->getBackingStore()->set('privateSourceIp', $value);
     }
 
     /**

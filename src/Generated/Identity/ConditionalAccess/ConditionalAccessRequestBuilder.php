@@ -8,6 +8,7 @@ use Microsoft\Graph\Beta\Generated\Identity\ConditionalAccess\AuthenticationStre
 use Microsoft\Graph\Beta\Generated\Identity\ConditionalAccess\DeletedItems\DeletedItemsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Identity\ConditionalAccess\Evaluate\EvaluateRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Identity\ConditionalAccess\NamedLocations\NamedLocationsRequestBuilder;
+use Microsoft\Graph\Beta\Generated\Identity\ConditionalAccess\Plans\PlansRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Identity\ConditionalAccess\Policies\PoliciesRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Identity\ConditionalAccess\Settings\SettingsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\Identity\ConditionalAccess\Templates\TemplatesRequestBuilder;
@@ -59,6 +60,13 @@ class ConditionalAccessRequestBuilder extends BaseRequestBuilder
     */
     public function namedLocations(): NamedLocationsRequestBuilder {
         return new NamedLocationsRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to manage the plans property of the microsoft.graph.conditionalAccessRoot entity.
+    */
+    public function plans(): PlansRequestBuilder {
+        return new PlansRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

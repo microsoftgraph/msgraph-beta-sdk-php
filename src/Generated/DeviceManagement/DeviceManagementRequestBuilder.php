@@ -53,6 +53,7 @@ use Microsoft\Graph\Beta\Generated\DeviceManagement\DeviceConfigurationsAllManag
 use Microsoft\Graph\Beta\Generated\DeviceManagement\DeviceConfigurationUserStateSummaries\DeviceConfigurationUserStateSummariesRequestBuilder;
 use Microsoft\Graph\Beta\Generated\DeviceManagement\DeviceCustomAttributeShellScripts\DeviceCustomAttributeShellScriptsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\DeviceManagement\DeviceEnrollmentConfigurations\DeviceEnrollmentConfigurationsRequestBuilder;
+use Microsoft\Graph\Beta\Generated\DeviceManagement\DeviceESimStatuses\DeviceESimStatusesRequestBuilder;
 use Microsoft\Graph\Beta\Generated\DeviceManagement\DeviceHealthScripts\DeviceHealthScriptsRequestBuilder;
 use Microsoft\Graph\Beta\Generated\DeviceManagement\DeviceManagementPartners\DeviceManagementPartnersRequestBuilder;
 use Microsoft\Graph\Beta\Generated\DeviceManagement\DeviceManagementScripts\DeviceManagementScriptsRequestBuilder;
@@ -550,6 +551,13 @@ class DeviceManagementRequestBuilder extends BaseRequestBuilder
     */
     public function deviceEnrollmentConfigurations(): DeviceEnrollmentConfigurationsRequestBuilder {
         return new DeviceEnrollmentConfigurationsRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * Provides operations to manage the deviceESimStatuses property of the microsoft.graph.deviceManagement entity.
+    */
+    public function deviceESimStatuses(): DeviceESimStatusesRequestBuilder {
+        return new DeviceESimStatusesRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

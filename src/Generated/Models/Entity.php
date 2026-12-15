@@ -230,6 +230,7 @@ use Microsoft\Graph\Beta\Generated\Models\Security\AuditLogQuery;
 use Microsoft\Graph\Beta\Generated\Models\Security\AuditLogRecord;
 use Microsoft\Graph\Beta\Generated\Models\Security\AuthorityTemplate;
 use Microsoft\Graph\Beta\Generated\Models\Security\AutoAuditingConfiguration;
+use Microsoft\Graph\Beta\Generated\Models\Security\AutomationRoot;
 use Microsoft\Graph\Beta\Generated\Models\Security\CaseManagement\Activity;
 use Microsoft\Graph\Beta\Generated\Models\Security\CaseManagement\Attachment;
 use Microsoft\Graph\Beta\Generated\Models\Security\CaseManagement\AuditLog;
@@ -794,6 +795,7 @@ class Entity implements AdditionalDataHolder, BackedModel, Parsable
                 case '#microsoft.graph.certificateConnectorDetails': return new CertificateConnectorDetails();
                 case '#microsoft.graph.changeTrackedEntity': return new ChangeTrackedEntity();
                 case '#microsoft.graph.channel': return new Channel();
+                case '#microsoft.graph.channelJoinRequest': return new ChannelJoinRequest();
                 case '#microsoft.graph.chat': return new Chat();
                 case '#microsoft.graph.chatActivityStatistics': return new ChatActivityStatistics();
                 case '#microsoft.graph.chatMessage': return new ChatMessage();
@@ -873,6 +875,7 @@ class Entity implements AdditionalDataHolder, BackedModel, Parsable
                 case '#microsoft.graph.community': return new Community();
                 case '#microsoft.graph.companySubscription': return new CompanySubscription();
                 case '#microsoft.graph.complianceManagementPartner': return new ComplianceManagementPartner();
+                case '#microsoft.graph.conditionalAccessPolicyRule': return new ConditionalAccessPolicyRule();
                 case '#microsoft.graph.conditionalAccessRoot': return new ConditionalAccessRoot();
                 case '#microsoft.graph.conditionalAccessSettings': return new ConditionalAccessSettings();
                 case '#microsoft.graph.conditionalAccessTemplate': return new ConditionalAccessTemplate();
@@ -1040,6 +1043,7 @@ class Entity implements AdditionalDataHolder, BackedModel, Parsable
                 case '#microsoft.graph.deviceEnrollmentPlatformRestrictionConfiguration': return new DeviceEnrollmentPlatformRestrictionConfiguration();
                 case '#microsoft.graph.deviceEnrollmentPlatformRestrictionsConfiguration': return new DeviceEnrollmentPlatformRestrictionsConfiguration();
                 case '#microsoft.graph.deviceEnrollmentWindowsHelloForBusinessConfiguration': return new DeviceEnrollmentWindowsHelloForBusinessConfiguration();
+                case '#microsoft.graph.deviceESimStatus': return new DeviceESimStatus();
                 case '#microsoft.graph.deviceHealthScript': return new DeviceHealthScript();
                 case '#microsoft.graph.deviceHealthScriptAssignment': return new DeviceHealthScriptAssignment();
                 case '#microsoft.graph.deviceHealthScriptDeviceState': return new DeviceHealthScriptDeviceState();
@@ -1276,6 +1280,9 @@ class Entity implements AdditionalDataHolder, BackedModel, Parsable
                 case '#microsoft.graph.external': return new External();
                 case '#microsoft.graph.externalAuthenticationMethod': return new ExternalAuthenticationMethod();
                 case '#microsoft.graph.externalAuthenticationMethodConfiguration': return new ExternalAuthenticationMethodConfiguration();
+                case '#microsoft.graph.externalConfigurationDrift': return new ExternalConfigurationDrift();
+                case '#microsoft.graph.externalConfigurationMonitor': return new ExternalConfigurationMonitor();
+                case '#microsoft.graph.externalConfigurationMonitoringResult': return new ExternalConfigurationMonitoringResult();
                 case '#microsoft.graph.externalConnection': return new ExternalConnection();
                 case '#microsoft.graph.externalConnectors.connectionOperation': return new ConnectionOperation();
                 case '#microsoft.graph.externalConnectors.connectionQuota': return new ConnectionQuota();
@@ -1297,6 +1304,7 @@ class Entity implements AdditionalDataHolder, BackedModel, Parsable
                 case '#microsoft.graph.externalMeetingRegistration': return new ExternalMeetingRegistration();
                 case '#microsoft.graph.externalOriginResourceConnector': return new ExternalOriginResourceConnector();
                 case '#microsoft.graph.externalProfile': return new ExternalProfile();
+                case '#microsoft.graph.externalTenants': return new ExternalTenants();
                 case '#microsoft.graph.externalUserProfile': return new ExternalUserProfile();
                 case '#microsoft.graph.externalUsersSelfServiceSignUpEventsFlow': return new ExternalUsersSelfServiceSignUpEventsFlow();
                 case '#microsoft.graph.featureRolloutPolicy': return new FeatureRolloutPolicy();
@@ -1949,6 +1957,7 @@ class Entity implements AdditionalDataHolder, BackedModel, Parsable
                 case '#microsoft.graph.passkeyAuthenticationMethodTarget': return new PasskeyAuthenticationMethodTarget();
                 case '#microsoft.graph.passkeyProfile': return new PasskeyProfile();
                 case '#microsoft.graph.passwordAuthenticationMethod': return new PasswordAuthenticationMethod();
+                case '#microsoft.graph.passwordAuthenticationMethodConfiguration': return new PasswordAuthenticationMethodConfiguration();
                 case '#microsoft.graph.passwordlessMicrosoftAuthenticatorAuthenticationMethod': return new PasswordlessMicrosoftAuthenticatorAuthenticationMethod();
                 case '#microsoft.graph.payload': return new Payload();
                 case '#microsoft.graph.payloadCompatibleAssignmentFilter': return new PayloadCompatibleAssignmentFilter();
@@ -2192,6 +2201,7 @@ class Entity implements AdditionalDataHolder, BackedModel, Parsable
                 case '#microsoft.graph.security.auditLogRecord': return new AuditLogRecord();
                 case '#microsoft.graph.security.authorityTemplate': return new AuthorityTemplate();
                 case '#microsoft.graph.security.autoAuditingConfiguration': return new AutoAuditingConfiguration();
+                case '#microsoft.graph.security.automationRoot': return new AutomationRoot();
                 case '#microsoft.graph.security.case': return new \Microsoft\Graph\Beta\Generated\Models\Security\EscapedCase();
                 case '#microsoft.graph.security.caseManagement.activity': return new Activity();
                 case '#microsoft.graph.security.caseManagement.attachment': return new Attachment();
@@ -2481,6 +2491,7 @@ class Entity implements AdditionalDataHolder, BackedModel, Parsable
                 case '#microsoft.graph.taxGroup': return new TaxGroup();
                 case '#microsoft.graph.team': return new Team();
                 case '#microsoft.graph.teamInfo': return new TeamInfo();
+                case '#microsoft.graph.teamJoinRequest': return new TeamJoinRequest();
                 case '#microsoft.graph.teamsAdministration.numberAssignment': return new NumberAssignment();
                 case '#microsoft.graph.teamsAdministration.policyIdentifierDetail': return new PolicyIdentifierDetail();
                 case '#microsoft.graph.teamsAdministration.teamsAdminRoot': return new TeamsAdminRoot();

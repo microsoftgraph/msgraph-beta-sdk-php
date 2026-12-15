@@ -297,7 +297,7 @@ class ChatMessage extends Entity implements Parsable
     }
 
     /**
-     * Gets the migrationDetails property value. The migrationDetails property
+     * Gets the migrationDetails property value. Details of a migration that this message took part in, such as when the message was copied to a channel because the chat that contained it was converted to a channel. null if the message wasn't migrated. Read-only.
      * @return MigrationDetails|null
     */
     public function getMigrationDetails(): ?MigrationDetails {
@@ -588,7 +588,7 @@ class ChatMessage extends Entity implements Parsable
     }
 
     /**
-     * Sets the migrationDetails property value. The migrationDetails property
+     * Sets the migrationDetails property value. Details of a migration that this message took part in, such as when the message was copied to a channel because the chat that contained it was converted to a channel. null if the message wasn't migrated. Read-only.
      * @param MigrationDetails|null $value Value to set for the migrationDetails property.
     */
     public function setMigrationDetails(?MigrationDetails $value): void {

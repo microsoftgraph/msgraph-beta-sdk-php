@@ -96,7 +96,7 @@ class HuntingSchemaFunctions implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Gets the savedFunctions property value. Custom functions created by users, including shared functions accessible to all tenant users and personal functions visible only to their creator.
+     * Gets the savedFunctions property value. Custom functions available to the caller. Delegated access includes tenant-shared functions and the signed-in user's personal functions. Application-only access includes tenant-shared functions, not private user functions.
      * @return array<HuntingSchemaSavedFunction>|null
     */
     public function getSavedFunctions(): ?array {
@@ -153,7 +153,7 @@ class HuntingSchemaFunctions implements AdditionalDataHolder, BackedModel, Parsa
     }
 
     /**
-     * Sets the savedFunctions property value. Custom functions created by users, including shared functions accessible to all tenant users and personal functions visible only to their creator.
+     * Sets the savedFunctions property value. Custom functions available to the caller. Delegated access includes tenant-shared functions and the signed-in user's personal functions. Application-only access includes tenant-shared functions, not private user functions.
      * @param array<HuntingSchemaSavedFunction>|null $value Value to set for the savedFunctions property.
     */
     public function setSavedFunctions(?array $value): void {
