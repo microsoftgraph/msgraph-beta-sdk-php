@@ -71,7 +71,7 @@ class ChatToChannelMigrationDetails implements AdditionalDataHolder, BackedModel
     }
 
     /**
-     * Gets the initiator property value. The initiator property
+     * Gets the initiator property value. Identity of the user who initiated the migration. Read-only.
      * @return IdentitySet|null
     */
     public function getInitiator(): ?IdentitySet {
@@ -83,7 +83,7 @@ class ChatToChannelMigrationDetails implements AdditionalDataHolder, BackedModel
     }
 
     /**
-     * Gets the migratedAtDateTime property value. The migratedAtDateTime property
+     * Gets the migratedAtDateTime property value. Date and time when the chat was migrated, in UTC. The timestamp uses ISO 8601 format. Read-only.
      * @return DateTime|null
     */
     public function getMigratedAtDateTime(): ?DateTime {
@@ -107,7 +107,7 @@ class ChatToChannelMigrationDetails implements AdditionalDataHolder, BackedModel
     }
 
     /**
-     * Gets the targetChannel property value. The targetChannel property
+     * Gets the targetChannel property value. Identity of the channel that the chat was migrated to, and the team that contains it. Read-only.
      * @return ChannelIdentity|null
     */
     public function getTargetChannel(): ?ChannelIdentity {
@@ -147,7 +147,7 @@ class ChatToChannelMigrationDetails implements AdditionalDataHolder, BackedModel
     }
 
     /**
-     * Sets the initiator property value. The initiator property
+     * Sets the initiator property value. Identity of the user who initiated the migration. Read-only.
      * @param IdentitySet|null $value Value to set for the initiator property.
     */
     public function setInitiator(?IdentitySet $value): void {
@@ -155,7 +155,7 @@ class ChatToChannelMigrationDetails implements AdditionalDataHolder, BackedModel
     }
 
     /**
-     * Sets the migratedAtDateTime property value. The migratedAtDateTime property
+     * Sets the migratedAtDateTime property value. Date and time when the chat was migrated, in UTC. The timestamp uses ISO 8601 format. Read-only.
      * @param DateTime|null $value Value to set for the migratedAtDateTime property.
     */
     public function setMigratedAtDateTime(?DateTime $value): void {
@@ -171,7 +171,7 @@ class ChatToChannelMigrationDetails implements AdditionalDataHolder, BackedModel
     }
 
     /**
-     * Sets the targetChannel property value. The targetChannel property
+     * Sets the targetChannel property value. Identity of the channel that the chat was migrated to, and the team that contains it. Read-only.
      * @param ChannelIdentity|null $value Value to set for the targetChannel property.
     */
     public function setTargetChannel(?ChannelIdentity $value): void {

@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\Users\Item\Communications;
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * The user's communications settings on Teams.
+ * The user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
 */
 class CommunicationsRequestBuilderGetQueryParameters 
 {

@@ -87,7 +87,7 @@ class MigrationSource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the tenantId property value. The tenantId property
+     * Gets the tenantId property value. ID of the tenant that contains the source. Read-only.
      * @return string|null
     */
     public function getTenantId(): ?string {
@@ -133,7 +133,7 @@ class MigrationSource implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the tenantId property value. The tenantId property
+     * Sets the tenantId property value. ID of the tenant that contains the source. Read-only.
      * @param string|null $value Value to set for the tenantId property.
     */
     public function setTenantId(?string $value): void {

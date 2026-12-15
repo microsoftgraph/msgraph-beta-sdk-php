@@ -406,7 +406,7 @@ class User extends DirectoryObject implements Parsable
     }
 
     /**
-     * Gets the communications property value. The user's communications settings on Teams.
+     * Gets the communications property value. The user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
      * @return UserCloudCommunication|null
     */
     public function getCommunications(): ?UserCloudCommunication {
@@ -2265,7 +2265,7 @@ class User extends DirectoryObject implements Parsable
     }
 
     /**
-     * Gets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, $top, and $skip.
+     * Gets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, and $top.
      * @return array<DirectoryObject>|null
     */
     public function getSponsorOf(): ?array {
@@ -2858,7 +2858,7 @@ class User extends DirectoryObject implements Parsable
     }
 
     /**
-     * Sets the communications property value. The user's communications settings on Teams.
+     * Sets the communications property value. The user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
      * @param UserCloudCommunication|null $value Value to set for the communications property.
     */
     public function setCommunications(?UserCloudCommunication $value): void {
@@ -3866,7 +3866,7 @@ class User extends DirectoryObject implements Parsable
     }
 
     /**
-     * Sets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, $top, and $skip.
+     * Sets the sponsorOf property value. Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, and $top.
      * @param array<DirectoryObject>|null $value Value to set for the sponsorOf property.
     */
     public function setSponsorOf(?array $value): void {

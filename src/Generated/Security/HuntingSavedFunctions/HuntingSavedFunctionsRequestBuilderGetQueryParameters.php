@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\Security\HuntingSavedFunctions;
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Get huntingSavedFunctions from security
+ * Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function's Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
 */
 class HuntingSavedFunctionsRequestBuilderGetQueryParameters 
 {

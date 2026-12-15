@@ -30,7 +30,7 @@ class ContentManagementRepository extends Entity implements Parsable
     }
 
     /**
-     * Gets the contentTypes property value. Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook. Use the Prefer: include-unknown-enum-members request header to get defenderWorkbook.
+     * Gets the contentTypes property value. Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration. Use the Prefer: include-unknown-enum-members request header to get the following value or values in this evolvable enum: defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration.
      * @return array<RepositoryContentType>|null
     */
     public function getContentTypes(): ?array {
@@ -213,7 +213,7 @@ class ContentManagementRepository extends Entity implements Parsable
     }
 
     /**
-     * Sets the contentTypes property value. Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook. Use the Prefer: include-unknown-enum-members request header to get defenderWorkbook.
+     * Sets the contentTypes property value. Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration. Use the Prefer: include-unknown-enum-members request header to get the following value or values in this evolvable enum: defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration.
      * @param array<RepositoryContentType>|null $value Value to set for the contentTypes property.
     */
     public function setContentTypes(?array $value): void {

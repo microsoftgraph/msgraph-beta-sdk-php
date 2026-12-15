@@ -70,7 +70,7 @@ class HuntingSchemaResult implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the functions property value. Object containing the built-in functions and saved functions available to the user.
+     * Gets the functions property value. Object containing the built-in functions and saved functions available to the caller.
      * @return HuntingSchemaFunctions|null
     */
     public function getFunctions(): ?HuntingSchemaFunctions {
@@ -94,7 +94,7 @@ class HuntingSchemaResult implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Gets the tables property value. Collection of advanced hunting tables the user is authorized to query.
+     * Gets the tables property value. Collection of advanced hunting tables the caller is authorized to query.
      * @return array<HuntingSchemaTable>|null
     */
     public function getTables(): ?array {
@@ -135,7 +135,7 @@ class HuntingSchemaResult implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the functions property value. Object containing the built-in functions and saved functions available to the user.
+     * Sets the functions property value. Object containing the built-in functions and saved functions available to the caller.
      * @param HuntingSchemaFunctions|null $value Value to set for the functions property.
     */
     public function setFunctions(?HuntingSchemaFunctions $value): void {
@@ -151,7 +151,7 @@ class HuntingSchemaResult implements AdditionalDataHolder, BackedModel, Parsable
     }
 
     /**
-     * Sets the tables property value. Collection of advanced hunting tables the user is authorized to query.
+     * Sets the tables property value. Collection of advanced hunting tables the caller is authorized to query.
      * @param array<HuntingSchemaTable>|null $value Value to set for the tables property.
     */
     public function setTables(?array $value): void {

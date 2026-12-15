@@ -5,7 +5,7 @@ namespace Microsoft\Graph\Beta\Generated\Security\HuntingSavedFunctions\Item;
 use Microsoft\Kiota\Abstractions\QueryParameter;
 
 /**
- * Get huntingSavedFunctions from security
+ * Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
 */
 class HuntingSavedFunctionItemRequestBuilderGetQueryParameters 
 {

@@ -45,7 +45,7 @@ class HuntingSavedFunctionItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get huntingSavedFunctions from security
+     * Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
      * @param HuntingSavedFunctionItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<HuntingSavedFunction|null>
      * @throws Exception
@@ -92,7 +92,7 @@ class HuntingSavedFunctionItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Get huntingSavedFunctions from security
+     * Saved advanced hunting functions accessible to the caller. Application-only callers can access only shared organizational functions.
      * @param HuntingSavedFunctionItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

@@ -26,7 +26,7 @@ class ChatMigrationSource extends MigrationSource implements Parsable
     }
 
     /**
-     * Gets the chatId property value. The chatId property
+     * Gets the chatId property value. ID of the source chat. Read-only.
      * @return string|null
     */
     public function getChatId(): ?string {
@@ -58,7 +58,7 @@ class ChatMigrationSource extends MigrationSource implements Parsable
     }
 
     /**
-     * Sets the chatId property value. The chatId property
+     * Sets the chatId property value. ID of the source chat. Read-only.
      * @param string|null $value Value to set for the chatId property.
     */
     public function setChatId(?string $value): void {
